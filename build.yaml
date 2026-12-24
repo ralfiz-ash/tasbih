@@ -1,0 +1,11 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # Used by `dart run drift_dev make-migrations`.
+          databases:
+            app_database: lib/core/database/app_database.dart
+          # ISO-8601 text keeps UTC information; changing this later would
+          # require a data migration.
+          store_date_time_values_as_text: true

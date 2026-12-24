@@ -1,0 +1,14 @@
+{
+  "@@locale": "ar",
+  "appTitle": "تسبيح",
+  "navDhikr": "الذكر",
+  "navQuran": "القرآن",
+  "navAnalytics": "الإحصائيات",
+  "navSettings": "الإعدادات",
+  "dhikrPlaceholder": "ستظهر عدّادات الذكر هنا.",
+  "quranPlaceholder": "ستظهر هنا قراءة القرآن ومتابعة الختمة.",
+  "analyticsPlaceholder": "سيظهر هنا سجل أذكارك والرسوم البيانية.",
+  "settingsPlaceholder": "ستظهر هنا خيارات اللغة والمظهر والتذكيرات.",
+  "pageNotFound": "تعذّر العثور على هذه الصفحة.",
+  "backToHome": "العودة إلى الذكر"
+}
