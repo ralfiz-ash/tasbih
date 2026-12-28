@@ -1,0 +1,36 @@
+/// First day of each Hijri year and its month lengths (L = 30, s = 29).
+///
+/// Taken from Java's HijrahChronology, which matches Apple's Umm al-Qura
+/// calendar for all of these years.
+const referenceUmmAlQura = {
+  1421: ('2000-04-06', 'ssLsssLLLLsL'),
+  1422: ('2001-03-26', 'LssLsssLLLsL'),
+  1423: ('2002-03-15', 'LsLsLssLsLsL'),
+  1424: ('2003-03-04', 'LsLLsLssLsLs'),
+  1425: ('2004-02-21', 'LsLLsLsLLsLs'),
+  1426: ('2005-02-10', 'sLsLsLLsLLsL'),
+  1427: ('2006-01-31', 'ssLsLsLLsLLs'),
+  1428: ('2007-01-20', 'LssLssLLLsLL'),
+  1429: ('2008-01-10', 'sLssLssLLsLL'),
+  1430: ('2008-12-29', 'sLLssLsLsLsL'),
+  1431: ('2009-12-18', 'sLLsLsLsLssL'),
+  1432: ('2010-12-07', 'sLLLsLsLsLss'),
+  1433: ('2011-11-26', 'LsLLsLLsLsLs'),
+  1434: ('2012-11-15', 'sLsLsLLsLLss'),
+  1435: ('2013-11-04', 'LsLsLsLsLLsL'),
+  1436: ('2014-10-25', 'sLsLsLsLsLsL'),
+  1437: ('2015-10-14', 'LsLLssLsLssL'),
+  1438: ('2016-10-02', 'LsLLLssLssLs'),
+  1439: ('2017-09-21', 'LsLLLsLsLssL'),
+  1440: ('2018-09-11', 'sLsLLLsLsLss'),
+  1441: ('2019-08-31', 'LsLsLLsLLsLs'),
+  1442: ('2020-08-20', 'sLsLsLsLLsLs'),
+  1443: ('2021-08-09', 'LsLsLsLsLsLL'),
+  1444: ('2022-07-30', 'sLsLLssLsLsL'),
+  1445: ('2023-07-19', 'sLLLsLssLssL'),
+  1446: ('2024-07-07', 'sLLLsLLssLss'),
+  1447: ('2025-06-26', 'LsLLLsLsLsLs'),
+  1448: ('2026-06-16', 'sLsLLsLLsLsL'),
+  1449: ('2027-06-06', 'ssLsLsLLsLLs'),
+  1450: ('2028-05-25', 'LsLssLsLsLLs'),
+};

@@ -1,0 +1,267 @@
+import 'dart:io';
+
+import 'package:drift/drift.dart' hide isNull;
+import 'package:drift/native.dart';
+import 'package:drift_dev/api/migrations_native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tasbih/core/database/app_database.dart';
+import 'package:tasbih/core/database/database_guard.dart';
+import 'package:tasbih/core/error/storage_exception.dart';
+import 'package:tasbih/core/time/local_date.dart';
+
+import '../../helpers/test_database.dart';
+import 'generated/schema.dart';
+
+void main() {
+  final now = DateTime.utc(2026, 12, 28);
+
+  Future<int> insertCounter(AppDatabase db) => db
+      .into(db.dhikrCounters)
+      .insert(
+        DhikrCountersCompanion.insert(
+          name: 'Test',
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+
+  Future<int> insertDaily(AppDatabase db, int counterId) => db
+      .into(db.dhikrDailyRecords)
+      .insert(
+        DhikrDailyRecordsCompanion.insert(
+          counterId: counterId,
+          localDate: LocalDate(2026, 12, 28),
+          count: 1,
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+
+  Matcher failsWith(String text) => throwsA(
+    isA<SqliteException>().having((e) => e.message, 'message', contains(text)),
+  );
+
+  test('creates every table and index with foreign keys enabled', () async {
+    final db = openTestDatabase();
+    Future<Set<String>> names(String type) async {
+      final rows = await db
+          .customSelect(
+            "SELECT name FROM sqlite_master WHERE type = '$type' "
+            "AND name NOT LIKE 'sqlite_%'",
+          )
+          .get();
+      return {for (final row in rows) row.read<String>('name')};
+    }
+
+    expect(await names('table'), {
+      'dhikr_counters',
+      'dhikr_daily_records',
+      'dhikr_sessions',
+      'dhikr_presets',
+      'khatm_journeys',
+      'khatm_reading_records',
+      'reminder_settings',
+      'app_preferences',
+    });
+    expect(await names('index'), {
+      'idx_dhikr_daily_records_local_date',
+      'idx_dhikr_sessions_counter_started',
+      'idx_khatm_reading_records_journey_date',
+      'idx_reminder_settings_type_entity',
+    });
+    final pragma = await db.customSelect('PRAGMA foreign_keys').getSingle();
+    expect(pragma.read<int>('foreign_keys'), 1);
+  });
+
+  test('the provider reuses one instance and closes it', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWith((ref) {
+          ref.onDispose(db.close);
+          return db;
+        }),
+      ],
+    );
+    final first = container.read(appDatabaseProvider);
+    expect(container.read(appDatabaseProvider), same(first));
+    await first.customSelect('SELECT 1').get();
+
+    container.dispose();
+    await pumpEventQueue();
+    await expectLater(first.customSelect('SELECT 1').get(), throwsStateError);
+  });
+
+  group('constraints', () {
+    test('allow one daily record per counter and date', () async {
+      final db = openTestDatabase();
+      final first = await insertCounter(db);
+      final second = await insertCounter(db);
+      await insertDaily(db, first);
+      await insertDaily(db, second);
+
+      await expectLater(insertDaily(db, first), failsWith('UNIQUE'));
+    });
+
+    test('reject children without a parent', () async {
+      final db = openTestDatabase();
+      await expectLater(insertDaily(db, 99), failsWith('FOREIGN KEY'));
+      await expectLater(
+        db
+            .into(db.dhikrSessions)
+            .insert(
+              DhikrSessionsCompanion.insert(
+                counterId: 99,
+                startedAt: now,
+                createdAt: now,
+              ),
+            ),
+        failsWith('FOREIGN KEY'),
+      );
+      await expectLater(
+        db
+            .into(db.khatmReadingRecords)
+            .insert(
+              KhatmReadingRecordsCompanion.insert(
+                journeyId: 99,
+                currentSurah: 1,
+                completedAyah: 1,
+                completedJuz: 0,
+                completedPages: 0,
+                readingDate: LocalDate(2026, 12, 28),
+                createdAt: now,
+              ),
+            ),
+        failsWith('FOREIGN KEY'),
+      );
+    });
+
+    test('keep history when a counter delete is attempted', () async {
+      final db = openTestDatabase();
+      final id = await insertCounter(db);
+      await insertDaily(db, id);
+
+      await expectLater(
+        db.delete(db.dhikrCounters).go(),
+        failsWith('FOREIGN KEY'),
+      );
+      expect(await db.select(db.dhikrDailyRecords).get(), hasLength(1));
+    });
+
+    test('reject an enabled limit without a value', () async {
+      final db = openTestDatabase();
+      await expectLater(
+        db
+            .into(db.dhikrCounters)
+            .insert(
+              DhikrCountersCompanion.insert(
+                name: 'Test',
+                dailyLimitEnabled: const Value(true),
+                createdAt: now,
+                updatedAt: now,
+              ),
+            ),
+        failsWith('CHECK'),
+      );
+    });
+  });
+
+  test('failures on the background isolate are translated', () async {
+    // The app runs SQLite on a background isolate, which wraps its errors.
+    final directory = Directory.systemTemp.createTempSync('tasbih_test');
+    addTearDown(() => directory.deleteSync(recursive: true));
+    final db = AppDatabase(
+      NativeDatabase.createInBackground(File('${directory.path}/t.sqlite')),
+    );
+    addTearDown(db.close);
+    final id = await insertCounter(db);
+    await insertDaily(db, id);
+
+    await expectLater(
+      guardDatabase(() => insertDaily(db, id)),
+      throwsA(isA<DuplicateRecordException>()),
+    );
+    await expectLater(
+      guardDatabase(() => db.delete(db.dhikrCounters).go()),
+      throwsA(isA<RecordInUseException>()),
+    );
+  });
+
+  group('seed data', () {
+    test('contains the predefined dhikr', () async {
+      final db = openTestDatabase();
+      final presets = await db.select(db.dhikrPresets).get();
+      expect(presets.map((p) => p.name), [
+        'SubhanAllah',
+        'Alhamdulillah',
+        'Allahu Akbar',
+        'Astaghfirullah',
+        'La ilaha illallah',
+        'Allahumma Salli Ala Muhammad',
+      ]);
+      for (final p in presets) {
+        expect(p.arabicText, matches(RegExp(r'[\u0600-\u06FF]')));
+        expect(p.transliteration, isNotEmpty);
+        expect(p.meaning, isNotEmpty);
+        expect(p.category, isNotEmpty);
+      }
+    });
+
+    test('is not duplicated or overwritten after a restart', () async {
+      final directory = Directory.systemTemp.createTempSync('tasbih_test');
+      addTearDown(() => directory.deleteSync(recursive: true));
+      final file = File('${directory.path}/test.sqlite');
+
+      final first = AppDatabase(NativeDatabase(file));
+      await (first.update(first.dhikrPresets)..where((p) => p.id.equals(1)))
+          .write(const DhikrPresetsCompanion(isActive: Value(false)));
+      await first.close();
+
+      final second = AppDatabase(NativeDatabase(file));
+      addTearDown(second.close);
+      final presets = await second.select(second.dhikrPresets).get();
+      expect(presets, hasLength(6));
+      expect(presets.first.isActive, isFalse);
+    });
+  });
+
+  group('migrations', () {
+    test('the current tables match the saved version 1 schema', () async {
+      final verifier = SchemaVerifier(GeneratedHelper());
+      final connection = await verifier.startAt(1);
+      final db = AppDatabase(connection);
+      addTearDown(db.close);
+      // Fails when a table changes without a new schema version.
+      await verifier.migrateAndValidate(db, 1);
+      expect(db.schemaVersion, GeneratedHelper.versions.last);
+    });
+
+    test('an unknown version fails without changing data', () async {
+      final directory = Directory.systemTemp.createTempSync('tasbih_test');
+      addTearDown(() => directory.deleteSync(recursive: true));
+      final file = File('${directory.path}/test.sqlite');
+
+      final original = AppDatabase(NativeDatabase(file));
+      await insertCounter(original);
+      await original.customStatement('PRAGMA user_version = 99');
+      await original.close();
+
+      final outdated = AppDatabase(NativeDatabase(file));
+      await expectLater(
+        outdated.select(outdated.dhikrCounters).get(),
+        throwsStateError,
+      );
+      await outdated.close();
+
+      final restored = AppDatabase(
+        NativeDatabase(
+          file,
+          setup: (raw) => raw.execute('PRAGMA user_version = 1'),
+        ),
+      );
+      addTearDown(restored.close);
+      expect(await restored.select(restored.dhikrCounters).get(), hasLength(1));
+    });
+  });
+}

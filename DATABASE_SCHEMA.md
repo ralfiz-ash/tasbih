@@ -1,33 +1,203 @@
 # Database schema
 
-Local storage is SQLite through Drift, in
-`lib/core/database/app_database.dart`.
+Local storage is SQLite through Drift. The database is defined in
+`lib/core/database/app_database.dart` and its tables in
+`lib/core/database/tables/`.
 
-**Current state:** schema version 1, no tables. Nothing in the app opens the
-database yet, so no database file exists on devices.
+**Current version:** 1. The file is `tasbih.sqlite` in the app's documents
+directory, opened on a background isolate.
 
-## Settings already fixed
+## Conventions
 
-- Foreign keys are enabled on every connection.
-- Dates are stored as ISO-8601 text (`store_date_time_values_as_text` in
-  `build.yaml`). Changing this after release needs a data migration.
+| Concept | Stored as | Reason |
+| --- | --- | --- |
+| Moment (`createdAt`, `startedAt`) | UTC ISO-8601 text, milliseconds | Unambiguous |
+| Calendar day (`localDate`, `readingDate`) | `YYYY-MM-DD` text | UTC conversion can never move it to another day; sorts chronologically |
+| Time of day (`reminderTime`) | Minutes after midnight | Stays the same when travelling |
+| Boolean | 0 or 1 | SQLite has no boolean type |
+| Enum (`status`, `category`, `reminderType`) | Name as text | Readable; order can change. Renaming a value needs a data migration |
 
-## Requirements for the first tables
+In Dart these are `DateTime`, `LocalDate`, `LocalTime`, `bool` and enums. SQL
+column names are the snake_case form of the names below. Every `id` is an
+auto-incrementing integer primary key.
 
-The design is proposed and approved in Phase 1. It must meet these needs:
+## Tables
 
-- Several independent dhikr counters, predefined and custom, each with its own
-  settings, daily limit and overall target.
-- Resetting a counter never deletes its history.
-- Undo.
-- Daily totals grouped by the user's local calendar day, which must stay correct
-  when the time zone changes.
-- Each count and its related totals saved in one transaction.
+### DhikrCounters
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| id | integer | Primary key |
+| name | text | 1 to 200 characters (checked in Dart) |
+| arabicText, transliteration, meaning | text, nullable | |
+| totalCount | integer | Count since the last reset; 0 or more |
+| dailyLimitEnabled, targetLimitEnabled | boolean | Default false |
+| dailyLimit, targetLimit | integer, nullable | Above 0; required while enabled, kept while disabled. Both are goals and never block counting |
+| isArchived | boolean | Default false |
+| createdAt, updatedAt | moment | |
+
+### DhikrDailyRecords
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| id | integer | Primary key |
+| counterId | integer | → DhikrCounters |
+| localDate | calendar day | Unique together with counterId |
+| count | integer | 0 or more |
+| createdAt, updatedAt | moment | |
+
+There is no Hijri column; see [Hijri dates](#hijri-dates).
+
+### DhikrSessions
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| id | integer | Primary key |
+| counterId | integer | → DhikrCounters |
+| startedAt | moment | |
+| endedAt | moment, nullable | Null while open |
+| count | integer | 0 or more |
+| createdAt | moment | |
+
+### DhikrPresets
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| id | integer | Primary key |
+| name | text | Unique; identifies the preset when seeding |
+| arabicText, transliteration, meaning | text | |
+| category | enum | glorification, praise, forgiveness, tawhid, salawat |
+| sortOrder | integer | |
+| isActive | boolean | Default true |
+
+### KhatmJourneys
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| id | integer | Primary key |
+| title | text | 1 to 200 characters (checked in Dart) |
+| startDate, targetDate | calendar day | The target is not before the start |
+| currentSurah | integer | 1 to 114 |
+| completedAyah | integer | Last ayah completed within currentSurah, 0 to 286 |
+| completedJuz | integer | 0 to 30 |
+| completedPages | integer | 0 or more; no maximum, because it depends on the mushaf |
+| status | enum | active, paused, completed |
+| createdAt, updatedAt | moment | |
+
+### KhatmReadingRecords
+
+The four position fields hold the position **reached** after the reading, not the
+amount read. The amount is the difference from the previous record.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| id | integer | Primary key |
+| journeyId | integer | → KhatmJourneys |
+| currentSurah, completedAyah, completedJuz, completedPages | integer | Same rules as KhatmJourneys |
+| readingDate | calendar day | |
+| createdAt | moment | |
+
+### ReminderSettings
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| id | integer | Primary key |
+| reminderType | enum | dhikr, quran, khatm |
+| isEnabled | boolean | Default true |
+| reminderTime | time of day | 0 to 1439 |
+| repeatDays | integer | 7 bits, Monday = 1 to Sunday = 64; 0 means one-time |
+| relatedEntityId | integer, nullable | Counter or journey, depending on reminderType |
+| createdAt, updatedAt | moment | |
+
+### AppPreferences
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| key | text | Primary key |
+| value | text | |
+| updatedAt | moment | |
+
+Keys in use: `calendar.type`, `calendar.adjustment_days` and
+`calendar.arabic_month_names`.
+
+## Relationships and deletion
+
+| Child | Parent | On delete |
+| --- | --- | --- |
+| DhikrDailyRecords.counterId | DhikrCounters.id | Restrict |
+| DhikrSessions.counterId | DhikrCounters.id | Restrict |
+| KhatmReadingRecords.journeyId | KhatmJourneys.id | Restrict |
+
+- Nothing cascades. SQLite refuses to delete a counter or journey that has
+  history, and refuses children without a parent.
+- Counters with history are archived. Archiving and resetting never change daily
+  records or sessions.
+- `relatedEntityId` cannot be a foreign key, because it refers to different
+  tables. The repositories delete an entity's reminders in the same transaction.
+- Foreign keys are enabled each time the database is opened.
+
+## Indexes
+
+| Index | Used for |
+| --- | --- |
+| Unique (counterId, localDate) on DhikrDailyRecords | One record per day; a counter's history |
+| (localDate) on DhikrDailyRecords | Statistics across all counters |
+| (counterId, startedAt) on DhikrSessions | A counter's sessions, newest first |
+| (journeyId, readingDate) on KhatmReadingRecords | A journey's readings by date |
+| (reminderType, relatedEntityId) on ReminderSettings | An entity's reminders |
+
+## Hijri dates
+
+Gregorian dates are the only stored dates. Hijri dates are calculated when they
+are displayed, using `HijriCalendarService`.
+
+When the user changes the calendar method or adjustment, all Hijri dates in
+history change with it, immediately and without a data migration. Counts and
+Gregorian dates are not affected. The result is always consistent, but the app
+cannot show which Hijri date was displayed on the day itself. If that is ever
+needed, for example to keep a Ramadan total fixed, add a snapshot column then.
+
+## Seed data
+
+`lib/core/database/seed/dhikr_preset_seed.dart` holds six presets. They are
+inserted on every start, and presets whose name already exists are skipped. This
+never duplicates or overwrites a preset, and it delivers new presets in app
+updates. To rename a preset, use a migration; changing the name in the seed file
+would add a second one.
 
 ## Migrations
 
-1. Until the first release, tables can be changed within version 1.
-2. After release, every schema change increases `schemaVersion` and adds a
-   tested migration.
-3. `dart run drift_dev make-migrations` saves schema snapshots and creates
-   migration tests. The database is already registered in `build.yaml`.
+- `onCreate` creates version 1.
+- `onUpgrade` fails for unknown versions, including an older app opening a newer
+  database. It leaves the data untouched. Never drop and recreate tables.
+- `drift_schemas/app_database/drift_schema_v1.json` is the saved version 1
+  schema. A test fails when the tables no longer match it.
+
+Until the first public release, version 1 can still be changed: delete the
+snapshot, regenerate it, and reinstall development builds. After release, for
+every change:
+
+1. Change the tables. New columns must be nullable or have a default.
+2. Increase `schemaVersion`.
+3. Run:
+
+   ```bash
+   dart run build_runner build
+   ```
+
+   ```bash
+   dart run drift_dev make-migrations
+   ```
+
+   This saves the new schema and generates step-by-step migration code and tests.
+4. Use the generated `stepByStep` function as `onUpgrade`, with one step for each
+   version, so users can upgrade from any earlier version.
+5. Use `Migrator.alterTable` to change or remove columns; it copies existing rows.
+   Turn foreign keys off during such a change, then run
+   `PRAGMA foreign_key_check`.
+6. Fill in the generated data tests, so that they prove existing rows survive.
+7. Refresh the schemas used by the tests:
+
+   ```bash
+   dart run drift_dev schema generate drift_schemas/app_database/ test/core/database/generated/
+   ```
