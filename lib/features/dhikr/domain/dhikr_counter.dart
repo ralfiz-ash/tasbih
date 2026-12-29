@@ -5,7 +5,6 @@ class DhikrCounter {
     required this.totalCount,
     required this.dailyLimitEnabled,
     required this.targetLimitEnabled,
-    required this.isArchived,
     required this.createdAt,
     required this.updatedAt,
     this.arabicText,
@@ -16,6 +15,8 @@ class DhikrCounter {
   });
 
   final int id;
+
+  /// Empty until the user names the counter.
   final String name;
   final String? arabicText;
   final String? transliteration;
@@ -38,9 +39,15 @@ class DhikrCounter {
   /// Kept while the limit is disabled, so enabling it restores the value.
   final int? targetLimit;
 
-  final bool isArchived;
   final DateTime createdAt;
   final DateTime updatedAt;
+
+  bool get isUnnamed => name.isEmpty;
+
+  /// Whether this counter was started without a name and never used or edited,
+  /// since every change also changes [updatedAt].
+  bool get isUntouched =>
+      isUnnamed && totalCount == 0 && updatedAt == createdAt;
 
   /// Nullable fields take a function, so that `() => null` clears them.
   DhikrCounter copyWith({
@@ -66,7 +73,6 @@ class DhikrCounter {
       dailyLimit: dailyLimit == null ? this.dailyLimit : dailyLimit(),
       targetLimitEnabled: targetLimitEnabled ?? this.targetLimitEnabled,
       targetLimit: targetLimit == null ? this.targetLimit : targetLimit(),
-      isArchived: isArchived,
       createdAt: createdAt,
       updatedAt: updatedAt,
     );
@@ -83,7 +89,6 @@ class DhikrCounter {
     dailyLimit,
     targetLimitEnabled,
     targetLimit,
-    isArchived,
     createdAt,
     updatedAt,
   );

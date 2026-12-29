@@ -64,28 +64,34 @@ abstract final class AppTheme {
           borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
         ),
       ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: scheme.surface,
-        elevation: 0,
-        indicatorColor: scheme.primary.withValues(alpha: 0.14),
-        iconTheme: WidgetStateProperty.resolveWith(
-          (states) => IconThemeData(color: _navColor(states, scheme)),
+      inputDecorationTheme: InputDecorationThemeData(
+        filled: true,
+        fillColor: scheme.surface,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppDimensions.spaceM,
+          vertical: 10,
         ),
-        labelTextStyle: WidgetStateProperty.resolveWith(
-          (states) => base.textTheme.labelMedium?.copyWith(
-            fontSize: 12,
-            color: _navColor(states, scheme),
-            fontWeight: states.contains(WidgetState.selected)
-                ? FontWeight.w700
-                : FontWeight.w500,
-          ),
-        ),
+        border: _inputBorder(Colors.transparent),
+        enabledBorder: _inputBorder(Colors.transparent),
+        focusedBorder: _inputBorder(scheme.primary),
+        errorBorder: _inputBorder(scheme.error),
+        focusedErrorBorder: _inputBorder(scheme.error),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(minimumSize: const Size(64, 52)),
+      ),
+      dialogTheme: DialogThemeData(backgroundColor: scheme.surface),
+      bottomSheetTheme: BottomSheetThemeData(backgroundColor: scheme.surface),
+      popupMenuTheme: PopupMenuThemeData(color: scheme.surface),
+      snackBarTheme: const SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
       ),
     );
   }
 
-  static Color _navColor(Set<WidgetState> states, ColorScheme scheme) =>
-      states.contains(WidgetState.selected)
-      ? scheme.primary
-      : scheme.onSurfaceVariant;
+  /// An underline keeps the floating label inside the filled area.
+  static InputBorder _inputBorder(Color color) => UnderlineInputBorder(
+    borderRadius: BorderRadius.circular(AppDimensions.radiusField),
+    borderSide: BorderSide(color: color, width: 2),
+  );
 }

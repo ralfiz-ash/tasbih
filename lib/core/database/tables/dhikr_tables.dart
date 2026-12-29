@@ -5,7 +5,9 @@ import '../converters.dart';
 @DataClassName('DhikrCounterRow')
 class DhikrCounters extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get name => text().withLength(min: 1, max: 200)();
+
+  /// Empty while the counter is unnamed.
+  TextColumn get name => text().withLength(max: 200)();
   TextColumn get arabicText => text().nullable()();
   TextColumn get transliteration => text().nullable()();
   TextColumn get meaning => text().nullable()();
@@ -16,6 +18,8 @@ class DhikrCounters extends Table {
   BoolColumn get targetLimitEnabled =>
       boolean().withDefault(const Constant(false))();
   IntColumn get targetLimit => integer().nullable()();
+
+  /// No longer used: counters are deleted instead. Kept to avoid a migration.
   BoolColumn get isArchived => boolean().withDefault(const Constant(false))();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();

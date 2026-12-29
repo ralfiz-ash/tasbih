@@ -16,7 +16,6 @@ extension DhikrCounterMapper on DhikrCounterRow {
     dailyLimit: dailyLimit,
     targetLimitEnabled: targetLimitEnabled,
     targetLimit: targetLimit,
-    isArchived: isArchived,
     createdAt: createdAt,
     updatedAt: updatedAt,
   );

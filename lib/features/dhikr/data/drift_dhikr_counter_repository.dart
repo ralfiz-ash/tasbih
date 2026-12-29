@@ -18,10 +18,9 @@ class DriftDhikrCounterRepository implements DhikrCounterRepository {
   final Clock _clock;
 
   @override
-  Stream<List<DhikrCounter>> watchAll({bool includeArchived = false}) {
+  Stream<List<DhikrCounter>> watchAll() {
     final query = _db.select(_db.dhikrCounters)
       ..orderBy([(c) => OrderingTerm.asc(c.id)]);
-    if (!includeArchived) query.where((c) => c.isArchived.equals(false));
     return query
         .watch()
         .map((rows) => [for (final row in rows) row.toEntity()])
@@ -53,7 +52,7 @@ class DriftDhikrCounterRepository implements DhikrCounterRepository {
         .into(_db.dhikrCounters)
         .insertReturning(
           DhikrCountersCompanion.insert(
-            name: _validName(name),
+            name: name.trim(),
             arabicText: Value(arabicText),
             transliteration: Value(transliteration),
             meaning: Value(meaning),
@@ -73,7 +72,7 @@ class DriftDhikrCounterRepository implements DhikrCounterRepository {
     () => _write(
       counter.id,
       DhikrCountersCompanion(
-        name: Value(_validName(counter.name)),
+        name: Value(counter.name.trim()),
         arabicText: Value(counter.arabicText),
         transliteration: Value(counter.transliteration),
         meaning: Value(counter.meaning),
@@ -83,11 +82,6 @@ class DriftDhikrCounterRepository implements DhikrCounterRepository {
         targetLimit: Value(counter.targetLimit),
       ),
     ),
-  );
-
-  @override
-  Future<void> setArchived(int id, {required bool archived}) => guardDatabase(
-    () => _write(id, DhikrCountersCompanion(isArchived: Value(archived))),
   );
 
   @override
@@ -125,9 +119,15 @@ class DriftDhikrCounterRepository implements DhikrCounterRepository {
   @override
   Future<void> delete(int id) => guardDatabase(
     () => _db.transaction(() async {
+      // Foreign keys require the history to go first.
+      await (_db.delete(
+        _db.dhikrDailyRecords,
+      )..where((r) => r.counterId.equals(id))).go();
+      await (_db.delete(
+        _db.dhikrSessions,
+      )..where((s) => s.counterId.equals(id))).go();
       final statement = _db.delete(_db.dhikrCounters)
         ..where((c) => c.id.equals(id));
-      // Foreign keys reject this when daily records or sessions exist.
       if (await statement.go() == 0) throw _notFound(id);
       await deleteRemindersFor(_db, type: ReminderType.dhikr, entityId: id);
     }),
@@ -196,14 +196,6 @@ class DriftDhikrCounterRepository implements DhikrCounterRepository {
     );
     if (rows.isEmpty) throw _notFound(id);
     return rows.single.toEntity();
-  }
-
-  static String _validName(String name) {
-    final trimmed = name.trim();
-    if (trimmed.isEmpty) {
-      throw const InvalidRecordException('The name must not be blank');
-    }
-    return trimmed;
   }
 
   static RecordNotFoundException _notFound(int id) =>

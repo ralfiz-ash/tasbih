@@ -65,10 +65,6 @@ void main() {
 
     test('reject invalid values', () async {
       await expectLater(
-        counters.create(name: '  '),
-        throwsA(isA<InvalidRecordException>()),
-      );
-      await expectLater(
         counters.create(name: 'x' * 201),
         throwsA(isA<InvalidRecordException>()),
       );
@@ -82,29 +78,34 @@ void main() {
       );
     });
 
-    test('are hidden but keep their history when archived', () async {
-      final counter = await counters.create(name: 'Test');
-      await counters.recordCount(counterId: counter.id, date: today);
-      await counters.setArchived(counter.id, archived: true);
+    test('can be created without a name', () async {
+      final counter = await counters.create(name: '  ');
+      expect(counter.isUnnamed, isTrue);
+      expect(counter.isUntouched, isTrue);
 
-      expect(await counters.watchAll().first, isEmpty);
-      expect(
-        await counters.watchAll(includeArchived: true).first,
-        hasLength(1),
-      );
-      expect((await daily.getForDate(counter.id, today))?.count, 1);
+      clock.advance(const Duration(seconds: 1));
+      await counters.recordCount(counterId: counter.id, date: today);
+      final reset = await counters.resetTotal(counter.id);
+      expect(reset.isUntouched, isFalse);
     });
 
-    test('are deleted only without history, with their reminders', () async {
+    test('are deleted with their history and reminders only', () async {
       final reminders = DriftReminderSettingsRepository(db, clock.call);
-      final unused = await counters.create(name: 'Unused');
-      final used = await counters.create(name: 'Used');
-      await counters.recordCount(counterId: used.id, date: today);
+      final deleted = await counters.create(name: 'Deleted');
+      final kept = await counters.create(name: 'Kept');
+      for (final counter in [deleted, kept]) {
+        final session = await sessions.start(counter.id);
+        await counters.recordCount(
+          counterId: counter.id,
+          date: today,
+          sessionId: session.id,
+        );
+      }
       for (final (type, id) in [
-        (ReminderType.dhikr, unused.id),
-        (ReminderType.dhikr, used.id),
+        (ReminderType.dhikr, deleted.id),
+        (ReminderType.dhikr, kept.id),
         // Same number, but it refers to a khatm journey.
-        (ReminderType.khatm, unused.id),
+        (ReminderType.khatm, deleted.id),
       ]) {
         await reminders.create(
           type: type,
@@ -114,17 +115,23 @@ void main() {
         );
       }
 
-      await expectLater(
-        counters.delete(used.id),
-        throwsA(isA<RecordInUseException>()),
-      );
-      await counters.delete(unused.id);
+      await counters.delete(deleted.id);
 
-      expect((await counters.watchAll().first).single.id, used.id);
+      expect((await counters.watchAll().first).single.id, kept.id);
+      expect(
+        (await daily.watchRange(today, today).first).single.counterId,
+        kept.id,
+      );
+      expect(await sessions.watchForCounter(deleted.id).first, isEmpty);
+      expect(await sessions.watchForCounter(kept.id).first, hasLength(1));
       expect((await reminders.watchAll().first).map((r) => r.type), [
         ReminderType.dhikr,
         ReminderType.khatm,
       ]);
+      await expectLater(
+        counters.delete(deleted.id),
+        throwsA(isA<RecordNotFoundException>()),
+      );
     });
   });
 

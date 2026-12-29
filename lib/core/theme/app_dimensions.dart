@@ -5,6 +5,8 @@ abstract final class AppDimensions {
   static const double spaceL = 24;
 
   static const double radiusCard = 24;
+  static const double radiusField = 16;
+  static const double radiusHero = 32;
 
   /// Keeps content readable on tablets.
   static const double maxContentWidth = 640;

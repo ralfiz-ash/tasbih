@@ -9,19 +9,19 @@ part of 'app_router.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Kept alive so that rebuilds never recreate the router and lose navigation
-/// state.
+/// state. Read it only after the settings have loaded.
 
 @ProviderFor(appRouter)
 final appRouterProvider = AppRouterProvider._();
 
 /// Kept alive so that rebuilds never recreate the router and lose navigation
-/// state.
+/// state. Read it only after the settings have loaded.
 
 final class AppRouterProvider
     extends $FunctionalProvider<GoRouter, GoRouter, GoRouter>
     with $Provider<GoRouter> {
   /// Kept alive so that rebuilds never recreate the router and lose navigation
-  /// state.
+  /// state. Read it only after the settings have loaded.
   AppRouterProvider._()
     : super(
         from: null,
@@ -55,4 +55,4 @@ final class AppRouterProvider
   }
 }
 
-String _$appRouterHash() => r'5392ce7520835c34eddd53f5143a2b06397e9dd1';
+String _$appRouterHash() => r'0d7a2ad6d59e99c5e2b9c913b272b20201b2e667';

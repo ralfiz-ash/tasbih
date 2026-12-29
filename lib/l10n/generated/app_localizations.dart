@@ -104,35 +104,29 @@ abstract class AppLocalizations {
   /// **'Tasbih'**
   String get appTitle;
 
-  /// Dhikr tab label and screen title
+  /// Dhikr tab
   ///
   /// In en, this message translates to:
   /// **'Dhikr'**
   String get navDhikr;
 
-  /// Quran tab label and screen title
+  /// Quran tab and screen title
   ///
   /// In en, this message translates to:
   /// **'Quran'**
   String get navQuran;
 
-  /// Analytics tab label and screen title
+  /// Analytics tab and screen title
   ///
   /// In en, this message translates to:
   /// **'Analytics'**
   String get navAnalytics;
 
-  /// Settings tab label and screen title
+  /// Settings button and screen title
   ///
   /// In en, this message translates to:
   /// **'Settings'**
   String get navSettings;
-
-  /// Temporary text until the Dhikr module is built
-  ///
-  /// In en, this message translates to:
-  /// **'Your dhikr counters will appear here.'**
-  String get dhikrPlaceholder;
 
   /// Temporary text until the Quran module is built
   ///
@@ -140,29 +134,671 @@ abstract class AppLocalizations {
   /// **'Quran reading and khatm progress will appear here.'**
   String get quranPlaceholder;
 
-  /// Temporary text until the Analytics module is built
-  ///
-  /// In en, this message translates to:
-  /// **'Your dhikr history and charts will appear here.'**
-  String get analyticsPlaceholder;
-
-  /// Temporary text until the Settings module is built
-  ///
-  /// In en, this message translates to:
-  /// **'Language, theme and reminder options will appear here.'**
-  String get settingsPlaceholder;
-
   /// Shown when a route does not exist
   ///
   /// In en, this message translates to:
   /// **'This page could not be found.'**
   String get pageNotFound;
 
-  /// Button returning to the Dhikr tab from the not-found page
+  /// Returns to the Dhikr tab
   ///
   /// In en, this message translates to:
   /// **'Back to Dhikr'**
   String get backToHome;
+
+  /// Back button
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// Button that opens a menu
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get options;
+
+  /// Closes a dialog without changes
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// Saves a form
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// Repeats a failed action
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// Shown when reading the database fails
+  ///
+  /// In en, this message translates to:
+  /// **'Your data could not be loaded.'**
+  String get loadFailed;
+
+  /// Shown when writing to the database fails
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be saved. Please try again.'**
+  String get saveFailed;
+
+  /// Title of the first screen
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Tasbih'**
+  String get welcomeTitle;
+
+  /// Introduction on the first screen
+  ///
+  /// In en, this message translates to:
+  /// **'A misbaha to keep track of your dhikr.'**
+  String get welcomeMessage;
+
+  /// Asks for the user name
+  ///
+  /// In en, this message translates to:
+  /// **'What should we call you?'**
+  String get nameQuestion;
+
+  /// User name field
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get nameLabel;
+
+  /// User name error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name of up to {max} characters.'**
+  String nameInvalid(String max);
+
+  /// Explains where the name is stored
+  ///
+  /// In en, this message translates to:
+  /// **'Your name stays on this device.'**
+  String get namePrivacy;
+
+  /// Leaves the first screen
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueLabel;
+
+  /// Home screen greeting
+  ///
+  /// In en, this message translates to:
+  /// **'Hi {name}'**
+  String greetingName(String name);
+
+  /// Home screen greeting
+  ///
+  /// In en, this message translates to:
+  /// **'Assalamu Alaikum'**
+  String get greetingSalam;
+
+  /// Search field on the home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Search your Dhikr'**
+  String get searchDhikr;
+
+  /// Empties the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// Heading of the counter list
+  ///
+  /// In en, this message translates to:
+  /// **'Your Dhikr'**
+  String get yourDhikr;
+
+  /// Creates a counter
+  ///
+  /// In en, this message translates to:
+  /// **'New Dhikr'**
+  String get newDhikr;
+
+  /// Edits a counter
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Dhikr'**
+  String get editDhikr;
+
+  /// Menu action
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// Reverts the last action
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// Empty counter list
+  ///
+  /// In en, this message translates to:
+  /// **'Start your first dhikr'**
+  String get emptyTitle;
+
+  /// Empty counter list
+  ///
+  /// In en, this message translates to:
+  /// **'Add one of these, or create your own.'**
+  String get emptyMessage;
+
+  /// Empty search result
+  ///
+  /// In en, this message translates to:
+  /// **'No dhikr matches your search.'**
+  String get noSearchResults;
+
+  /// Adds a predefined dhikr
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String addPreset(String name);
+
+  /// Predefined dhikr in the form
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions'**
+  String get suggestions;
+
+  /// Counter form
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get fieldName;
+
+  /// Counter form
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic text (optional)'**
+  String get fieldArabic;
+
+  /// Counter form
+  ///
+  /// In en, this message translates to:
+  /// **'Transliteration (optional)'**
+  String get fieldTransliteration;
+
+  /// Counter form
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning or description (optional)'**
+  String get fieldMeaning;
+
+  /// Daily limit of a counter
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get dailyLimit;
+
+  /// Overall target of a counter
+  ///
+  /// In en, this message translates to:
+  /// **'Overall target'**
+  String get overallTarget;
+
+  /// Value of a limit
+  ///
+  /// In en, this message translates to:
+  /// **'Repetitions'**
+  String get limitValue;
+
+  /// Explains limits in the form
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep counting after reaching it.'**
+  String get limitHint;
+
+  /// Counter form error
+  ///
+  /// In en, this message translates to:
+  /// **'The name is too long.'**
+  String get errorNameTooLong;
+
+  /// Counter form error
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a dhikr with this name.'**
+  String get errorNameTaken;
+
+  /// Counter form error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 1 to {max}.'**
+  String errorLimit(String max);
+
+  /// Count of the current day
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// Count since the last reset
+  ///
+  /// In en, this message translates to:
+  /// **'Overall'**
+  String get overall;
+
+  /// Progress such as 33 / 100
+  ///
+  /// In en, this message translates to:
+  /// **'{count} / {goal}'**
+  String countOfGoal(String count, String goal);
+
+  /// Percentage
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String percentValue(String value);
+
+  /// A goal was reached
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// Repetitions beyond a goal
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} extra'**
+  String exceeded(String count);
+
+  /// Counting button, for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get countAction;
+
+  /// Instruction of a counting style
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to count'**
+  String get tapToCount;
+
+  /// Instruction of a counting style
+  ///
+  /// In en, this message translates to:
+  /// **'Slide to count'**
+  String get slideToCount;
+
+  /// Instruction of a counting style
+  ///
+  /// In en, this message translates to:
+  /// **'Tap, or pull up or down'**
+  String get pullToCount;
+
+  /// Resets a counter
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// Reset confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Reset {name}?'**
+  String resetTitle(String name);
+
+  /// Reset confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'The overall count goes back to 0. Today’s count and all your history are kept.'**
+  String get resetMessage;
+
+  /// After a reset
+  ///
+  /// In en, this message translates to:
+  /// **'Overall count reset. Your history is kept.'**
+  String get resetDone;
+
+  /// Shown once when the daily goal is reached
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal completed. Keep going if you wish.'**
+  String get dailyReached;
+
+  /// Shown once when the overall target is reached
+  ///
+  /// In en, this message translates to:
+  /// **'Overall target completed. Keep going if you wish.'**
+  String get overallReached;
+
+  /// Shown when one count reaches both goals
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal and overall target completed!'**
+  String get bothReached;
+
+  /// Selects how to count
+  ///
+  /// In en, this message translates to:
+  /// **'Counting style'**
+  String get countingStyle;
+
+  /// Counting style
+  ///
+  /// In en, this message translates to:
+  /// **'Ring button'**
+  String get styleRing;
+
+  /// Counting style
+  ///
+  /// In en, this message translates to:
+  /// **'Slide'**
+  String get styleSlide;
+
+  /// Counting style
+  ///
+  /// In en, this message translates to:
+  /// **'Misbaha beads'**
+  String get styleBeads;
+
+  /// Counting style
+  ///
+  /// In en, this message translates to:
+  /// **'Large tap area'**
+  String get styleSurface;
+
+  /// Settings section
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get settingsProfile;
+
+  /// Settings section
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// Settings section
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// Settings section
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri calendar'**
+  String get settingsHijri;
+
+  /// Opens the name dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Change name'**
+  String get changeName;
+
+  /// Follow the device setting
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get followDevice;
+
+  /// Light theme
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get appearanceLight;
+
+  /// Dark theme
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearanceDark;
+
+  /// Hijri calendar method
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation method'**
+  String get hijriMethod;
+
+  /// Hijri calendar method
+  ///
+  /// In en, this message translates to:
+  /// **'Umm al-Qura'**
+  String get hijriUmmAlQura;
+
+  /// Hijri calendar method
+  ///
+  /// In en, this message translates to:
+  /// **'Civil (tabular)'**
+  String get hijriCivil;
+
+  /// Moves the Hijri date
+  ///
+  /// In en, this message translates to:
+  /// **'Date adjustment'**
+  String get hijriAdjustment;
+
+  /// Explains the adjustment
+  ///
+  /// In en, this message translates to:
+  /// **'Match your local moon sighting.'**
+  String get hijriAdjustmentHint;
+
+  /// Adjusts the Hijri date
+  ///
+  /// In en, this message translates to:
+  /// **'One day earlier'**
+  String get decrease;
+
+  /// Adjusts the Hijri date
+  ///
+  /// In en, this message translates to:
+  /// **'One day later'**
+  String get increase;
+
+  /// Month names in Arabic script
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic month names'**
+  String get hijriArabicMonths;
+
+  /// Title of the gauge card
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s goals'**
+  String get analyticsToday;
+
+  /// Repetitions left today
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get analyticsRemaining;
+
+  /// Shown when no counter has a daily goal
+  ///
+  /// In en, this message translates to:
+  /// **'Counted today'**
+  String get analyticsCounted;
+
+  /// Shown when no counter has a daily goal
+  ///
+  /// In en, this message translates to:
+  /// **'Set a daily goal on a dhikr to see your progress.'**
+  String get analyticsNoGoals;
+
+  /// Count of the last 7 days
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get analyticsWeek;
+
+  /// Count of the last 30 days
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get analyticsMonth;
+
+  /// Shown in place of a missing name
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed dhikr'**
+  String get unnamedDhikr;
+
+  /// Tells unnamed counters apart
+  ///
+  /// In en, this message translates to:
+  /// **'Started {date}'**
+  String startedAt(String date);
+
+  /// Deletes a counter
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// Delete confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteTitle(String name);
+
+  /// Delete confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes the dhikr with all its counts and history. It cannot be undone.'**
+  String get deleteMessage;
+
+  /// After deleting
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was deleted.'**
+  String deletedMessage(String name);
+
+  /// Counting style
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe'**
+  String get styleSwipe;
+
+  /// Instruction of a counting style
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe any way, or tap'**
+  String get swipeToCount;
+
+  /// Edit button beside an unnamed dhikr
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name and details'**
+  String get nameDhikr;
+
+  /// Screen reader hint: what a tap does
+  ///
+  /// In en, this message translates to:
+  /// **'show the Hijri date'**
+  String get showHijriDate;
+
+  /// Screen reader hint: what a tap does
+  ///
+  /// In en, this message translates to:
+  /// **'show the Gregorian date'**
+  String get showGregorianDate;
+
+  /// Button that opens the automatic counting setup
+  ///
+  /// In en, this message translates to:
+  /// **'Auto counting'**
+  String get autoCount;
+
+  /// Button while automatic counting runs
+  ///
+  /// In en, this message translates to:
+  /// **'Stop auto counting'**
+  String get autoCountStop;
+
+  /// Dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Setup Auto Counter'**
+  String get autoCountTitle;
+
+  /// Tab: set the pace by tapping
+  ///
+  /// In en, this message translates to:
+  /// **'Touch'**
+  String get autoCountTouch;
+
+  /// Tab: set the pace in seconds
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get autoCountTimer;
+
+  /// Instruction on the Touch tab
+  ///
+  /// In en, this message translates to:
+  /// **'Set your auto count delay by tapping below 3 times at your required speed.'**
+  String get autoCountTouchHint;
+
+  /// Instruction on the Timer tab
+  ///
+  /// In en, this message translates to:
+  /// **'Set your auto count delay in seconds.'**
+  String get autoCountTimerHint;
+
+  /// Label of the area to tap
+  ///
+  /// In en, this message translates to:
+  /// **'Tap'**
+  String get autoCountTap;
+
+  /// Measures the pace once more
+  ///
+  /// In en, this message translates to:
+  /// **'Tap again'**
+  String get autoCountTapAgain;
+
+  /// The pace that was set
+  ///
+  /// In en, this message translates to:
+  /// **'Every {seconds} sec'**
+  String autoCountPace(String seconds);
+
+  /// Status while automatic counting runs
+  ///
+  /// In en, this message translates to:
+  /// **'Auto counting every {seconds} sec'**
+  String autoCountRunning(String seconds);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'One second less'**
+  String get autoCountShorter;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'One second more'**
+  String get autoCountLonger;
+
+  /// Unit under the chosen number
+  ///
+  /// In en, this message translates to:
+  /// **'seconds'**
+  String get seconds;
+
+  /// Starts automatic counting
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
 }
 
 class _AppLocalizationsDelegate

@@ -28,10 +28,7 @@ class $DhikrCountersTable extends DhikrCounters
     'name',
     aliasedName,
     false,
-    additionalChecks: GeneratedColumn.checkTextLength(
-      minTextLength: 1,
-      maxTextLength: 200,
-    ),
+    additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 200),
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
@@ -361,6 +358,8 @@ class $DhikrCountersTable extends DhikrCounters
 
 class DhikrCounterRow extends DataClass implements Insertable<DhikrCounterRow> {
   final int id;
+
+  /// Empty while the counter is unnamed.
   final String name;
   final String? arabicText;
   final String? transliteration;
@@ -370,6 +369,8 @@ class DhikrCounterRow extends DataClass implements Insertable<DhikrCounterRow> {
   final int? dailyLimit;
   final bool targetLimitEnabled;
   final int? targetLimit;
+
+  /// No longer used: counters are deleted instead. Kept to avoid a migration.
   final bool isArchived;
   final DateTime createdAt;
   final DateTime updatedAt;

@@ -1,25 +1,539 @@
 {
   "@@locale": "en",
   "appTitle": "Tasbih",
-  "@appTitle": { "description": "Application name" },
+  "@appTitle": {
+    "description": "Application name"
+  },
   "navDhikr": "Dhikr",
-  "@navDhikr": { "description": "Dhikr tab label and screen title" },
+  "@navDhikr": {
+    "description": "Dhikr tab"
+  },
   "navQuran": "Quran",
-  "@navQuran": { "description": "Quran tab label and screen title" },
+  "@navQuran": {
+    "description": "Quran tab and screen title"
+  },
   "navAnalytics": "Analytics",
-  "@navAnalytics": { "description": "Analytics tab label and screen title" },
+  "@navAnalytics": {
+    "description": "Analytics tab and screen title"
+  },
   "navSettings": "Settings",
-  "@navSettings": { "description": "Settings tab label and screen title" },
-  "dhikrPlaceholder": "Your dhikr counters will appear here.",
-  "@dhikrPlaceholder": { "description": "Temporary text until the Dhikr module is built" },
+  "@navSettings": {
+    "description": "Settings button and screen title"
+  },
   "quranPlaceholder": "Quran reading and khatm progress will appear here.",
-  "@quranPlaceholder": { "description": "Temporary text until the Quran module is built" },
-  "analyticsPlaceholder": "Your dhikr history and charts will appear here.",
-  "@analyticsPlaceholder": { "description": "Temporary text until the Analytics module is built" },
-  "settingsPlaceholder": "Language, theme and reminder options will appear here.",
-  "@settingsPlaceholder": { "description": "Temporary text until the Settings module is built" },
+  "@quranPlaceholder": {
+    "description": "Temporary text until the Quran module is built"
+  },
   "pageNotFound": "This page could not be found.",
-  "@pageNotFound": { "description": "Shown when a route does not exist" },
+  "@pageNotFound": {
+    "description": "Shown when a route does not exist"
+  },
   "backToHome": "Back to Dhikr",
-  "@backToHome": { "description": "Button returning to the Dhikr tab from the not-found page" }
+  "@backToHome": {
+    "description": "Returns to the Dhikr tab"
+  },
+  "back": "Back",
+  "@back": {
+    "description": "Back button"
+  },
+  "options": "Options",
+  "@options": {
+    "description": "Button that opens a menu"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Closes a dialog without changes"
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Saves a form"
+  },
+  "retry": "Try again",
+  "@retry": {
+    "description": "Repeats a failed action"
+  },
+  "loadFailed": "Your data could not be loaded.",
+  "@loadFailed": {
+    "description": "Shown when reading the database fails"
+  },
+  "saveFailed": "This could not be saved. Please try again.",
+  "@saveFailed": {
+    "description": "Shown when writing to the database fails"
+  },
+  "welcomeTitle": "Welcome to Tasbih",
+  "@welcomeTitle": {
+    "description": "Title of the first screen"
+  },
+  "welcomeMessage": "A misbaha to keep track of your dhikr.",
+  "@welcomeMessage": {
+    "description": "Introduction on the first screen"
+  },
+  "nameQuestion": "What should we call you?",
+  "@nameQuestion": {
+    "description": "Asks for the user name"
+  },
+  "nameLabel": "Your name",
+  "@nameLabel": {
+    "description": "User name field"
+  },
+  "nameInvalid": "Enter a name of up to {max} characters.",
+  "@nameInvalid": {
+    "description": "User name error",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "namePrivacy": "Your name stays on this device.",
+  "@namePrivacy": {
+    "description": "Explains where the name is stored"
+  },
+  "continueLabel": "Continue",
+  "@continueLabel": {
+    "description": "Leaves the first screen"
+  },
+  "greetingName": "Hi {name}",
+  "@greetingName": {
+    "description": "Home screen greeting",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingSalam": "Assalamu Alaikum",
+  "@greetingSalam": {
+    "description": "Home screen greeting"
+  },
+  "searchDhikr": "Search your Dhikr",
+  "@searchDhikr": {
+    "description": "Search field on the home screen"
+  },
+  "clearSearch": "Clear search",
+  "@clearSearch": {
+    "description": "Empties the search field"
+  },
+  "yourDhikr": "Your Dhikr",
+  "@yourDhikr": {
+    "description": "Heading of the counter list"
+  },
+  "newDhikr": "New Dhikr",
+  "@newDhikr": {
+    "description": "Creates a counter"
+  },
+  "editDhikr": "Edit Dhikr",
+  "@editDhikr": {
+    "description": "Edits a counter"
+  },
+  "edit": "Edit",
+  "@edit": {
+    "description": "Menu action"
+  },
+  "undo": "Undo",
+  "@undo": {
+    "description": "Reverts the last action"
+  },
+  "emptyTitle": "Start your first dhikr",
+  "@emptyTitle": {
+    "description": "Empty counter list"
+  },
+  "emptyMessage": "Add one of these, or create your own.",
+  "@emptyMessage": {
+    "description": "Empty counter list"
+  },
+  "noSearchResults": "No dhikr matches your search.",
+  "@noSearchResults": {
+    "description": "Empty search result"
+  },
+  "addPreset": "Add {name}",
+  "@addPreset": {
+    "description": "Adds a predefined dhikr",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestions": "Suggestions",
+  "@suggestions": {
+    "description": "Predefined dhikr in the form"
+  },
+  "fieldName": "Name (optional)",
+  "@fieldName": {
+    "description": "Counter form"
+  },
+  "fieldArabic": "Arabic text (optional)",
+  "@fieldArabic": {
+    "description": "Counter form"
+  },
+  "fieldTransliteration": "Transliteration (optional)",
+  "@fieldTransliteration": {
+    "description": "Counter form"
+  },
+  "fieldMeaning": "Meaning or description (optional)",
+  "@fieldMeaning": {
+    "description": "Counter form"
+  },
+  "dailyLimit": "Daily goal",
+  "@dailyLimit": {
+    "description": "Daily limit of a counter"
+  },
+  "overallTarget": "Overall target",
+  "@overallTarget": {
+    "description": "Overall target of a counter"
+  },
+  "limitValue": "Repetitions",
+  "@limitValue": {
+    "description": "Value of a limit"
+  },
+  "limitHint": "You can keep counting after reaching it.",
+  "@limitHint": {
+    "description": "Explains limits in the form"
+  },
+  "errorNameTooLong": "The name is too long.",
+  "@errorNameTooLong": {
+    "description": "Counter form error"
+  },
+  "errorNameTaken": "You already have a dhikr with this name.",
+  "@errorNameTaken": {
+    "description": "Counter form error"
+  },
+  "errorLimit": "Enter a whole number from 1 to {max}.",
+  "@errorLimit": {
+    "description": "Counter form error",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "today": "Today",
+  "@today": {
+    "description": "Count of the current day"
+  },
+  "overall": "Overall",
+  "@overall": {
+    "description": "Count since the last reset"
+  },
+  "countOfGoal": "{count} / {goal}",
+  "@countOfGoal": {
+    "description": "Progress such as 33 / 100",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "percentValue": "{value}%",
+  "@percentValue": {
+    "description": "Percentage",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "completed": "Completed",
+  "@completed": {
+    "description": "A goal was reached"
+  },
+  "exceeded": "+{count} extra",
+  "@exceeded": {
+    "description": "Repetitions beyond a goal",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "countAction": "Count",
+  "@countAction": {
+    "description": "Counting button, for screen readers"
+  },
+  "tapToCount": "Tap to count",
+  "@tapToCount": {
+    "description": "Instruction of a counting style"
+  },
+  "slideToCount": "Slide to count",
+  "@slideToCount": {
+    "description": "Instruction of a counting style"
+  },
+  "pullToCount": "Tap, or pull up or down",
+  "@pullToCount": {
+    "description": "Instruction of a counting style"
+  },
+  "reset": "Reset",
+  "@reset": {
+    "description": "Resets a counter"
+  },
+  "resetTitle": "Reset {name}?",
+  "@resetTitle": {
+    "description": "Reset confirmation",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resetMessage": "The overall count goes back to 0. Today’s count and all your history are kept.",
+  "@resetMessage": {
+    "description": "Reset confirmation"
+  },
+  "resetDone": "Overall count reset. Your history is kept.",
+  "@resetDone": {
+    "description": "After a reset"
+  },
+  "dailyReached": "Daily goal completed. Keep going if you wish.",
+  "@dailyReached": {
+    "description": "Shown once when the daily goal is reached"
+  },
+  "overallReached": "Overall target completed. Keep going if you wish.",
+  "@overallReached": {
+    "description": "Shown once when the overall target is reached"
+  },
+  "bothReached": "Daily goal and overall target completed!",
+  "@bothReached": {
+    "description": "Shown when one count reaches both goals"
+  },
+  "countingStyle": "Counting style",
+  "@countingStyle": {
+    "description": "Selects how to count"
+  },
+  "styleRing": "Ring button",
+  "@styleRing": {
+    "description": "Counting style"
+  },
+  "styleSlide": "Slide",
+  "@styleSlide": {
+    "description": "Counting style"
+  },
+  "styleBeads": "Misbaha beads",
+  "@styleBeads": {
+    "description": "Counting style"
+  },
+  "styleSurface": "Large tap area",
+  "@styleSurface": {
+    "description": "Counting style"
+  },
+  "settingsProfile": "Profile",
+  "@settingsProfile": {
+    "description": "Settings section"
+  },
+  "settingsAppearance": "Appearance",
+  "@settingsAppearance": {
+    "description": "Settings section"
+  },
+  "settingsLanguage": "Language",
+  "@settingsLanguage": {
+    "description": "Settings section"
+  },
+  "settingsHijri": "Hijri calendar",
+  "@settingsHijri": {
+    "description": "Settings section"
+  },
+  "changeName": "Change name",
+  "@changeName": {
+    "description": "Opens the name dialog"
+  },
+  "followDevice": "System",
+  "@followDevice": {
+    "description": "Follow the device setting"
+  },
+  "appearanceLight": "Light",
+  "@appearanceLight": {
+    "description": "Light theme"
+  },
+  "appearanceDark": "Dark",
+  "@appearanceDark": {
+    "description": "Dark theme"
+  },
+  "hijriMethod": "Calculation method",
+  "@hijriMethod": {
+    "description": "Hijri calendar method"
+  },
+  "hijriUmmAlQura": "Umm al-Qura",
+  "@hijriUmmAlQura": {
+    "description": "Hijri calendar method"
+  },
+  "hijriCivil": "Civil (tabular)",
+  "@hijriCivil": {
+    "description": "Hijri calendar method"
+  },
+  "hijriAdjustment": "Date adjustment",
+  "@hijriAdjustment": {
+    "description": "Moves the Hijri date"
+  },
+  "hijriAdjustmentHint": "Match your local moon sighting.",
+  "@hijriAdjustmentHint": {
+    "description": "Explains the adjustment"
+  },
+  "decrease": "One day earlier",
+  "@decrease": {
+    "description": "Adjusts the Hijri date"
+  },
+  "increase": "One day later",
+  "@increase": {
+    "description": "Adjusts the Hijri date"
+  },
+  "hijriArabicMonths": "Arabic month names",
+  "@hijriArabicMonths": {
+    "description": "Month names in Arabic script"
+  },
+  "analyticsToday": "Today’s goals",
+  "@analyticsToday": {
+    "description": "Title of the gauge card"
+  },
+  "analyticsRemaining": "Remaining",
+  "@analyticsRemaining": {
+    "description": "Repetitions left today"
+  },
+  "analyticsCounted": "Counted today",
+  "@analyticsCounted": {
+    "description": "Shown when no counter has a daily goal"
+  },
+  "analyticsNoGoals": "Set a daily goal on a dhikr to see your progress.",
+  "@analyticsNoGoals": {
+    "description": "Shown when no counter has a daily goal"
+  },
+  "analyticsWeek": "7 days",
+  "@analyticsWeek": {
+    "description": "Count of the last 7 days"
+  },
+  "analyticsMonth": "30 days",
+  "@analyticsMonth": {
+    "description": "Count of the last 30 days"
+  },
+  "unnamedDhikr": "Unnamed dhikr",
+  "@unnamedDhikr": {
+    "description": "Shown in place of a missing name"
+  },
+  "startedAt": "Started {date}",
+  "@startedAt": {
+    "description": "Tells unnamed counters apart",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "Delete",
+  "@delete": {
+    "description": "Deletes a counter"
+  },
+  "deleteTitle": "Delete {name}?",
+  "@deleteTitle": {
+    "description": "Delete confirmation",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteMessage": "This permanently deletes the dhikr with all its counts and history. It cannot be undone.",
+  "@deleteMessage": {
+    "description": "Delete confirmation"
+  },
+  "deletedMessage": "{name} was deleted.",
+  "@deletedMessage": {
+    "description": "After deleting",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "styleSwipe": "Swipe",
+  "@styleSwipe": {
+    "description": "Counting style"
+  },
+  "swipeToCount": "Swipe any way, or tap",
+  "@swipeToCount": {
+    "description": "Instruction of a counting style"
+  },
+  "nameDhikr": "Add a name and details",
+  "@nameDhikr": {
+    "description": "Edit button beside an unnamed dhikr"
+  },
+  "showHijriDate": "show the Hijri date",
+  "@showHijriDate": {
+    "description": "Screen reader hint: what a tap does"
+  },
+  "showGregorianDate": "show the Gregorian date",
+  "@showGregorianDate": {
+    "description": "Screen reader hint: what a tap does"
+  },
+  "autoCount": "Auto counting",
+  "@autoCount": {
+    "description": "Button that opens the automatic counting setup"
+  },
+  "autoCountStop": "Stop auto counting",
+  "@autoCountStop": {
+    "description": "Button while automatic counting runs"
+  },
+  "autoCountTitle": "Setup Auto Counter",
+  "@autoCountTitle": {
+    "description": "Dialog title"
+  },
+  "autoCountTouch": "Touch",
+  "@autoCountTouch": {
+    "description": "Tab: set the pace by tapping"
+  },
+  "autoCountTimer": "Timer",
+  "@autoCountTimer": {
+    "description": "Tab: set the pace in seconds"
+  },
+  "autoCountTouchHint": "Set your auto count delay by tapping below 3 times at your required speed.",
+  "@autoCountTouchHint": {
+    "description": "Instruction on the Touch tab"
+  },
+  "autoCountTimerHint": "Set your auto count delay in seconds.",
+  "@autoCountTimerHint": {
+    "description": "Instruction on the Timer tab"
+  },
+  "autoCountTap": "Tap",
+  "@autoCountTap": {
+    "description": "Label of the area to tap"
+  },
+  "autoCountTapAgain": "Tap again",
+  "@autoCountTapAgain": {
+    "description": "Measures the pace once more"
+  },
+  "autoCountPace": "Every {seconds} sec",
+  "@autoCountPace": {
+    "description": "The pace that was set",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "autoCountRunning": "Auto counting every {seconds} sec",
+  "@autoCountRunning": {
+    "description": "Status while automatic counting runs",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "autoCountShorter": "One second less",
+  "@autoCountShorter": {
+    "description": "Button"
+  },
+  "autoCountLonger": "One second more",
+  "@autoCountLonger": {
+    "description": "Button"
+  },
+  "seconds": "seconds",
+  "@seconds": {
+    "description": "Unit under the chosen number"
+  },
+  "start": "Start",
+  "@start": {
+    "description": "Starts automatic counting"
+  }
 }

@@ -3,8 +3,8 @@
 A Misbaha to keep track of your Dhikr. Flutter app for Android and iOS, in
 English and Arabic.
 
-**Status:** Phases 0 and 1 (foundation, database, Hijri calendar) are built. The
-four tabs are still placeholders. See
+**Status:** Phases 0 to 2 are built: foundation, database, Hijri calendar and the
+dhikr module. The Quran tab is still a placeholder. See
 [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
 
 ## Requirements

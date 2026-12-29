@@ -5,12 +5,11 @@ Each phase starts only after the previous one is approved.
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 0 | Project foundation | Done |
-| 1 | Database, core infrastructure and Hijri calendar | Built, awaiting approval |
-| 2 | Dhikr counting (proposed) | Not started |
+| 1 | Database, core infrastructure and Hijri calendar | Done |
+| 2 | Dhikr module and app design | Approved 2026-12-29 |
 
-Later phases are agreed one at a time. Modules still to build: Dhikr screens,
-Quran, Khatm, Analytics, Announcements, Settings, reminders and home screen
-widgets.
+Later phases are agreed one at a time. Modules still to build: Quran, Khatm,
+detailed analytics, announcements, reminders and home screen widgets.
 
 ## Phase 0: foundation (2026-12-24)
 
@@ -65,17 +64,68 @@ Decisions for Phase 2 (details in ARCHITECTURE.md, "Counting rules"):
   counting continues, and the exceeded count is shown separately.
 - The Hijri date adjustment stays available to the user.
 
+## Phase 2: dhikr module (2026-12-28)
+
+Done:
+
+- Welcome screen, home screen, dhikr form, counting screen, analytics card and
+  settings, following the supplied designs
+- Five counting styles, chosen from the options of the counting screen and used for
+  every dhikr
+- Counting session logic: one count per gesture, undo, reset, goal messages
+- Saved name, appearance, language and counting style
+- No change to the database schema
+
+Changed after the first review (2026-12-29):
+
+- Smaller home header, settings button, navigation bar, back and options buttons
+- Archiving replaced by deleting, with a confirmation
+- New Dhikr starts an unnamed dhikr at once; it is named from the edit form
+- New design of the dhikr list
+- New swipe style; misbaha beads on a curved cord with a gap after the counted ones
+
+Changed after the second review (2026-12-29):
+
+- Edit icon beside the title of an unnamed dhikr on the counting screen
+- Home date starts as Gregorian (DD MM YYYY) and flips to Hijri; no date on the
+  counting screen
+- Misbaha beads count when pulled up as well as down
+- Automatic counting, set up by three taps or in seconds (1 to 60)
+
+Checks:
+
+| Check | Result |
+| --- | --- |
+| `dart run build_runner build` | Succeeded |
+| `dart format .` | Clean |
+| `flutter analyze` | No issues |
+| `flutter test` | 112 passed |
+| Screens rendered in light, dark, English, Arabic, landscape, and on a small phone with double text size | Reviewed, problems fixed |
+| Android debug build | Succeeded |
+| iOS simulator debug build | Succeeded |
+| Run on a device or simulator | iPhone 16e simulator (iOS 18.3): first start, adding a preset, counting, undo, reset and restart, then the changes after the review. Android and iOS confirmed by the project owner before those changes |
+
+Limitations:
+
+- Undo covers the counts made since the counting screen was opened, and not those
+  before a reset.
+- The counting style applies to all dhikr. A style per dhikr would need a database
+  migration.
+- Automatic counting stops when the counting screen or the app is left. Its pace is
+  remembered only while the counting screen is open.
+- Deleting a dhikr also removes its counts from the analytics.
+- Dhikr archived in an earlier build appear in the list again.
+- The Quran tab is a placeholder.
+- Vocalized Arabic uses the Damascus font on iOS, because the default misplaces
+  vowel marks.
+
 ## Open items
 
-- Language and theme choices are not saved and have no controls yet; both belong
-  to the Settings phase.
 - The app icon and launch screen are still Flutter's defaults.
 - Android release builds use the debug signing key. Set up release signing before
   publishing.
 - CocoaPods is not installed on the development Mac. Phase 0 does not need it,
   but a future plugin without Swift Package Manager support would.
 - The `web/` folder from the original template remains, but web is not a target.
-- Arabic text needs review by a fluent speaker, including the predefined dhikr,
+- Arabic text needs review by a fluent speaker, including the interface, the predefined dhikr,
   their transliterations and the Hijri month names.
-- Calendar preferences are saved but have no controls yet; they belong to the
-  Settings phase.

@@ -6,13 +6,14 @@ import 'dhikr_session.dart';
 
 /// All repositories report failures as StorageException.
 abstract interface class DhikrCounterRepository {
-  Stream<List<DhikrCounter>> watchAll({bool includeArchived = false});
+  Stream<List<DhikrCounter>> watchAll();
 
   /// Emits null when the counter does not exist.
   Stream<DhikrCounter?> watchById(int id);
 
   Future<DhikrCounter?> getById(int id);
 
+  /// An empty [name] creates an unnamed counter.
   Future<DhikrCounter> create({
     required String name,
     String? arabicText,
@@ -26,11 +27,9 @@ abstract interface class DhikrCounterRepository {
 
   /// Saves the text and limits of [counter].
   ///
-  /// Its total and archived state are ignored, so that saving an edit form
-  /// cannot undo counts made in the meantime.
+  /// Its total is ignored, so that saving an edit form cannot undo counts made
+  /// in the meantime.
   Future<DhikrCounter> update(DhikrCounter counter);
-
-  Future<void> setArchived(int id, {required bool archived});
 
   /// Adds [amount] to the counter, to its record for [date] and, when given,
   /// to the session, all in one transaction.
@@ -50,9 +49,8 @@ abstract interface class DhikrCounterRepository {
   /// today's included, and sessions are kept.
   Future<DhikrCounter> resetTotal(int id);
 
-  /// Deletes a counter that was never used, with its reminders.
-  ///
-  /// Throws RecordInUseException when it has history; archive it instead.
+  /// Permanently deletes a counter with its daily records, sessions and
+  /// reminders.
   Future<void> delete(int id);
 }
 
@@ -62,7 +60,7 @@ abstract interface class DhikrDailyRecordRepository {
   Future<DhikrDailyRecord?> getForDate(int counterId, LocalDate date);
 
   /// Records from [from] to [to], both included, oldest first. Covers every
-  /// counter, archived ones too, unless [counterId] is given.
+  /// counter unless [counterId] is given.
   Stream<List<DhikrDailyRecord>> watchRange(
     LocalDate from,
     LocalDate to, {

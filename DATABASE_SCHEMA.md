@@ -28,12 +28,12 @@ auto-incrementing integer primary key.
 | Field | Type | Notes |
 | --- | --- | --- |
 | id | integer | Primary key |
-| name | text | 1 to 200 characters (checked in Dart) |
+| name | text | Up to 200 characters (checked in Dart); empty while unnamed |
 | arabicText, transliteration, meaning | text, nullable | |
 | totalCount | integer | Count since the last reset; 0 or more |
 | dailyLimitEnabled, targetLimitEnabled | boolean | Default false |
 | dailyLimit, targetLimit | integer, nullable | Above 0; required while enabled, kept while disabled. Both are goals and never block counting |
-| isArchived | boolean | Default false |
+| isArchived | boolean | Default false. No longer used; kept to avoid a migration |
 | createdAt, updatedAt | moment | |
 
 ### DhikrDailyRecords
@@ -117,8 +117,9 @@ amount read. The amount is the difference from the previous record.
 | value | text | |
 | updatedAt | moment | |
 
-Keys in use: `calendar.type`, `calendar.adjustment_days` and
-`calendar.arabic_month_names`.
+Keys in use: `calendar.type`, `calendar.adjustment_days`,
+`calendar.arabic_month_names`, `user.name`, `app.appearance`, `app.language` and
+`dhikr.counting_style`.
 
 ## Relationships and deletion
 
@@ -130,8 +131,8 @@ Keys in use: `calendar.type`, `calendar.adjustment_days` and
 
 - Nothing cascades. SQLite refuses to delete a counter or journey that has
   history, and refuses children without a parent.
-- Counters with history are archived. Archiving and resetting never change daily
-  records or sessions.
+- Deleting a counter first deletes its daily records and sessions, in the same
+  transaction. Resetting never changes them.
 - `relatedEntityId` cannot be a foreign key, because it refers to different
   tables. The repositories delete an entity's reminders in the same transaction.
 - Foreign keys are enabled each time the database is opened.

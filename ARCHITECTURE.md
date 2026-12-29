@@ -16,11 +16,13 @@ lib/
     database/           Drift database, tables, seed data, error translation
     error/              StorageException types
     firebase/           Reserved for Firebase (README only)
-    localization/       Selected language
+    localization/       Number formatting
     preferences/        Key-value preferences
     reminders/          Reminder types, shared by several features
     router/             Route paths
-    theme/              Colours, dimensions, themes, selected theme mode
+    settings/           Name, appearance and language
+    text/               Search normalization, number parsing
+    theme/              Colours, dimensions, themes
     time/               LocalDate, LocalTime, clock, current date
     widgets/            Shared widgets
   features/             dhikr, quran, khatm, analytics, announcements, settings
@@ -34,7 +36,9 @@ lib/
 
 ## Rules
 
-1. Imports go one way: `app` → `features` → `core`.
+1. Imports go one way: `app` → `features` → `core`. A feature may use another
+   feature's domain and providers, but not its data or screens: analytics reads
+   dhikr repositories.
 2. Within a feature, `presentation` and `data` depend on `domain`. `domain`
    imports no Flutter UI, Drift or Firebase code.
 3. Presentation never reads the database or an external service. It goes
@@ -61,13 +65,19 @@ uses the SDK library, wrap the app in `MaterialUiCompatibilityBridge`.
 ### Riverpod
 
 Providers are generated with `@riverpod`. Providers that must outlive a screen
-(router, database, theme, language) use `keepAlive: true`.
+(router, database, settings) use `keepAlive: true`.
+
+Automatic retries are off (`neverRetry`). Reads are local, so a failure is shown
+immediately with a retry button instead of a long loading state.
 
 ### Navigation
 
 `StatefulShellRoute.indexedStack` gives each tab its own navigation stack, which
-survives switching tabs. The branch order in `app_router.dart` must match the
+survives switching tabs. Other pages open above the tabs. The branch order in `app_router.dart` must match the
 destinations in `app_shell.dart`.
+
+`app.dart` waits for the saved settings before it builds the router. While no name
+is saved, the router redirects every route to `/welcome`.
 
 ### Database
 
@@ -84,7 +94,7 @@ home screen widget, must not open a second instance without first enabling
 
 | Repository | Responsibility |
 | --- | --- |
-| DhikrCounterRepository | Counters, limits, archiving, counting, undo, reset |
+| DhikrCounterRepository | Counters, limits, counting, undo, reset, deleting |
 | DhikrDailyRecordRepository | Reads daily history |
 | DhikrSessionRepository | Starts, ends and lists sessions |
 | DhikrPresetRepository | Lists and hides predefined dhikr |
@@ -93,9 +103,12 @@ home screen widget, must not open a second instance without first enabling
 | ReminderSettingsRepository | Reminder settings, not scheduling |
 | AppPreferencesRepository | Key-value preferences |
 | CalendarPreferencesRepository | Typed calendar preferences, stored in AppPreferences |
+| AppSettingsRepository | Name, appearance and language, stored in AppPreferences |
+| CountingStyleRepository | Counting style, stored in AppPreferences |
 
-- Interfaces are in `domain/`, and Drift implementations in `data/`. The last two
-  are in `core`, because every feature may need them.
+- Interfaces are in `domain/`, and Drift implementations in `data/`. The
+  preference, calendar and settings repositories are in `core`, because every
+  feature may need them.
 - `DhikrCounterRepository.recordCount` is the only way to change counts. It
   updates the counter, daily record and session in one transaction. A negative
   amount is an undo.
@@ -114,7 +127,24 @@ Decided on 2026-12-28.
 **Reset is not deletion.** Resetting a counter sets its overall total to zero.
 Daily records and sessions stay, so history, statistics and today's daily progress
 do not change. The interface must say this when asking for confirmation, and must
-not describe a reset as deleting anything. There is no action that deletes history.
+not describe a reset as deleting anything.
+
+**Automatic counting.** `AutoCounter` calls the same `CountingController.count()` as
+a tap, so goals, undo and history work alike. Like manual counting it continues past
+a goal. It stops when the user leaves the screen, edits, resets or deletes, when a
+count cannot be saved, and when the app is hidden, so nothing is counted unseen.
+While it runs the screen stays on through a small platform channel
+(`core/device/screen_awake.dart`, `MainActivity.kt`, `AppDelegate.swift`); a package
+would have added ten more for one line of native code per platform.
+
+**Deleting removes everything.** Decided on 2026-12-29, replacing the archive.
+Deleting a counter permanently removes its daily records, sessions and reminders in
+one transaction, so its counts also leave the analytics. The interface always asks
+first.
+
+**Names are optional.** An unnamed counter stores an empty name, and the interface
+shows a translated placeholder. A counter that was started but never used or edited
+is not listed, and `StartDhikrCounter` reuses it.
 
 **Limits are goals, not caps.** The daily limit and the overall target behave the
 same way. The daily limit is compared with today's record, and the overall target
@@ -128,6 +158,29 @@ with the counter's total since its last reset. With a limit of 100:
 
 The stored count is always the real one (101). Progress and the exceeded count are
 calculated from it and never stored.
+
+### Counting flow
+
+```text
+CountInput (gesture) → CountingController → CountingSession
+                                              → recordCount (one transaction)
+Drift streams → dhikrOverviewsProvider → list and counting screen
+```
+
+- Screens show only what the database streams report, so the interface never
+  displays a count that was not saved.
+- `CountingSession` (domain) runs operations one after another. Fast taps are
+  neither lost nor mixed with an undo or reset.
+- It starts a session at the first count, continues an unfinished one of the same
+  day, and ends it when the screen closes.
+- It remembers the day of each count, so an undo after midnight corrects the right
+  day. A reset clears what can be undone.
+- A goal is reported only by the count that equals it, so it is announced once, and
+  again only if the goal is raised and reached again.
+- `SaveDhikrCounter` (domain) validates the form and rejects duplicate names.
+
+Every counting style is a widget with one `onCount` callback. To add one, extend
+`CountingStyle`, `CountInput` and the options sheet.
 
 ### Providers
 
