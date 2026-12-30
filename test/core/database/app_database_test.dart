@@ -60,6 +60,7 @@ void main() {
       'dhikr_presets',
       'khatm_journeys',
       'khatm_reading_records',
+      'quran_bookmarks',
       'reminder_settings',
       'app_preferences',
     });
@@ -264,6 +265,42 @@ void main() {
       expect(sessions, isEmpty);
     });
 
+    test('version 3 adds bookmarks and keeps khatm journeys', () async {
+      final verifier = SchemaVerifier(GeneratedHelper());
+      final schema = await verifier.schemaAt(2);
+      const time = '2026-12-28T09:00:00.000Z';
+      schema.rawDatabase.execute('''
+        INSERT INTO khatm_journeys (id, title, start_date, target_date,
+            current_surah, completed_ayah, completed_juz, completed_pages,
+            status, created_at, updated_at)
+          VALUES (4, 'Ramadan', '2026-12-01', '2026-12-30', 2, 141, 1, 21,
+                  'paused', '$time', '$time');
+        INSERT INTO khatm_reading_records (journey_id, current_surah,
+            completed_ayah, completed_juz, completed_pages, reading_date,
+            created_at)
+          VALUES (4, 1, 7, 0, 1, '2026-12-01', '$time'),
+                 (4, 2, 141, 1, 21, '2026-12-02', '$time');
+        INSERT INTO dhikr_counters (id, name, total_count, created_at,
+            updated_at)
+          VALUES (7, 'Istighfar', 45, '$time', '$time');
+      ''');
+      final db = AppDatabase(schema.newConnection());
+      addTearDown(db.close);
+
+      final journey = await db.select(db.khatmJourneys).getSingle();
+      expect(
+        (journey.id, journey.title, journey.status, journey.completedAyah),
+        (4, 'Ramadan', 'paused', 141),
+      );
+      final readings = await db.select(db.khatmReadingRecords).get();
+      expect(readings.map((r) => (r.readingDate, r.completedAyah)), [
+        (LocalDate(2026, 12, 1), 7),
+        (LocalDate(2026, 12, 2), 141),
+      ]);
+      expect((await db.select(db.dhikrCounters).getSingle()).totalCount, 45);
+      expect(await db.select(db.quranBookmarks).get(), isEmpty);
+    });
+
     test('an unknown version fails without changing data', () async {
       final directory = Directory.systemTemp.createTempSync('tasbih_test');
       addTearDown(() => directory.deleteSync(recursive: true));
@@ -284,7 +321,7 @@ void main() {
       final restored = AppDatabase(
         NativeDatabase(
           file,
-          setup: (raw) => raw.execute('PRAGMA user_version = 2'),
+          setup: (raw) => raw.execute('PRAGMA user_version = 3'),
         ),
       );
       addTearDown(restored.close);

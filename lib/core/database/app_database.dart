@@ -8,6 +8,7 @@ import 'converters.dart';
 import 'seed/dhikr_preset_seed.dart';
 import 'tables/dhikr_tables.dart';
 import 'tables/khatm_tables.dart';
+import 'tables/quran_tables.dart';
 import 'tables/settings_tables.dart';
 
 part 'app_database.g.dart';
@@ -20,6 +21,7 @@ part 'app_database.g.dart';
     DhikrPresets,
     KhatmJourneys,
     KhatmReadingRecords,
+    QuranBookmarks,
     ReminderSettings,
     AppPreferences,
   ],
@@ -32,7 +34,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'tasbih'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -56,6 +58,7 @@ class AppDatabase extends _$AppDatabase {
     // Counting sessions are no longer stored. All counts are also in the daily
     // records, which stay.
     from1To2: (m, schema) => m.deleteTable('dhikr_sessions'),
+    from2To3: (m, schema) => m.createTable(schema.quranBookmarks),
   );
 
   /// Adds missing presets and leaves existing ones unchanged.

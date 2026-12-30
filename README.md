@@ -3,8 +3,8 @@
 A Misbaha to keep track of your Dhikr. Flutter app for Android and iOS, in
 English and Arabic.
 
-**Status:** Phases 0 to 2 are built: foundation, database, Hijri calendar and the
-dhikr module. The Quran tab is still a placeholder. See
+**Status:** Phases 0 to 4 are built: foundation, database, Hijri calendar, dhikr
+module, history and analytics, Quran reader and Khatm al-Quran journeys. See
 [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
 
 ## Requirements
@@ -19,6 +19,12 @@ dhikr module. The Quran tab is still a placeholder. See
 flutter pub get
 flutter run
 ```
+
+## Quran text
+
+The Quran text is from the [Tanzil Project](https://tanzil.net) (Uthmani, version 1.1,
+CC BY 3.0) and is included unchanged. **Never edit or reformat the files in
+`assets/quran/`.** See [assets/quran/README.md](assets/quran/README.md).
 
 ## Generated code
 

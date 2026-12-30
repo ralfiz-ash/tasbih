@@ -32,12 +32,25 @@ abstract interface class KhatmReadingRecordRepository {
   /// Saves a reading and moves the journey to its latest reading's position,
   /// in one transaction. Adding a forgotten earlier reading therefore does not
   /// move the journey backwards.
+  ///
+  /// With [after], it saves only while the journey is still at that position and
+  /// throws DuplicateRecordException otherwise, so a repeated call cannot record
+  /// the same reading twice.
   Future<KhatmReadingRecord> add({
     required int journeyId,
     required KhatmPosition position,
     required LocalDate readingDate,
+    KhatmPosition? after,
   });
+
+  /// Deletes the latest reading of a journey that is not completed and moves the
+  /// journey back to the one before, in one transaction. Only for correcting a
+  /// mistake; throws RecordNotFoundException when there is nothing to undo.
+  Future<void> removeLatest(int journeyId);
 
   /// Oldest first.
   Stream<List<KhatmReadingRecord>> watchForJourney(int journeyId);
+
+  /// The readings of all journeys, oldest first.
+  Stream<List<KhatmReadingRecord>> watchAll();
 }

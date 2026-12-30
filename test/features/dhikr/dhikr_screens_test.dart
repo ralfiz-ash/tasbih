@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tasbih/app/router/app_router.dart';
 import 'package:tasbih/core/router/app_routes.dart';
+import 'package:tasbih/core/widgets/progress_ring.dart';
 import 'package:tasbih/features/dhikr/dhikr_providers.dart';
 import 'package:tasbih/features/dhikr/domain/auto_count_setup.dart';
 import 'package:tasbih/features/dhikr/domain/counting_style.dart';
@@ -21,7 +22,6 @@ import 'package:tasbih/features/dhikr/presentation/counting/styles/surface_input
 import 'package:tasbih/features/dhikr/presentation/counting/styles/swipe_input.dart';
 import 'package:tasbih/features/dhikr/presentation/dhikr_view_providers.dart';
 import 'package:tasbih/features/dhikr/presentation/home/counter_card.dart';
-import 'package:tasbih/features/dhikr/presentation/progress_ring.dart';
 
 import '../../helpers/pump_app.dart';
 import '../../helpers/test_database.dart';

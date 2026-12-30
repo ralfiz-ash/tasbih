@@ -4,7 +4,7 @@ Local storage is SQLite through Drift. The database is defined in
 `lib/core/database/app_database.dart` and its tables in
 `lib/core/database/tables/`.
 
-**Current version:** 2. The file is `tasbih.sqlite` in the app's documents
+**Current version:** 3. The file is `tasbih.sqlite` in the app's documents
 directory, opened on a background isolate.
 
 ## Conventions
@@ -69,7 +69,7 @@ There is no Hijri column; see [Hijri dates](#hijri-dates).
 | currentSurah | integer | 1 to 114 |
 | completedAyah | integer | Last ayah completed within currentSurah, 0 to 286 |
 | completedJuz | integer | 0 to 30 |
-| completedPages | integer | 0 or more; no maximum, because it depends on the mushaf |
+| completedPages | integer | 0 or more; whole pages of the app's edition (604). No maximum, because it depends on the mushaf |
 | status | enum | active, paused, completed |
 | createdAt, updatedAt | moment | |
 
@@ -85,6 +85,21 @@ amount read. The amount is the difference from the previous record.
 | currentSurah, completedAyah, completedJuz, completedPages | integer | Same rules as KhatmJourneys |
 | readingDate | calendar day | |
 | createdAt | moment | |
+
+The app shows progress from `currentSurah` and `completedAyah`; juz and pages are stored
+as a summary. The first ayah of a reading follows from the previous record.
+
+### QuranBookmarks
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| id | integer | Primary key |
+| surah | integer | 1 to 114 |
+| ayah | integer | 1 to 286; unique together with surah |
+| createdAt | moment | |
+
+The Quran text is not in the database; see "Quran content" in
+[ARCHITECTURE.md](ARCHITECTURE.md).
 
 ### ReminderSettings
 
@@ -108,7 +123,7 @@ amount read. The amount is the difference from the previous record.
 
 Keys in use: `calendar.type`, `calendar.adjustment_days`,
 `calendar.arabic_month_names`, `user.name`, `app.appearance`, `app.language`,
-`dhikr.counting_style` and `dhikr.default_daily_goal`.
+`dhikr.counting_style`, `dhikr.default_daily_goal` and `quran.last_read` (surah and ayah).
 
 ## Relationships and deletion
 
@@ -131,6 +146,7 @@ Keys in use: `calendar.type`, `calendar.adjustment_days`,
 | Unique (counterId, localDate) on DhikrDailyRecords | One record per day; a counter's history |
 | (localDate) on DhikrDailyRecords | Statistics across all counters |
 | (journeyId, readingDate) on KhatmReadingRecords | A journey's readings by date |
+| Unique (surah, ayah) on QuranBookmarks | One bookmark per ayah |
 | (reminderType, relatedEntityId) on ReminderSettings | An entity's reminders |
 
 ## Hijri dates
@@ -158,6 +174,7 @@ would add a second one.
 | --- | --- |
 | 1 | First schema |
 | 2 | Removed DhikrSessions with its index. Its counts are also in DhikrDailyRecords, so no count is lost |
+| 3 | Added QuranBookmarks. No existing table changes |
 
 - `onCreate` creates the current version. `onUpgrade` runs one step per version,
   using the generated `app_database.steps.dart`.

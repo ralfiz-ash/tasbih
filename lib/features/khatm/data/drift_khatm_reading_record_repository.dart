@@ -5,6 +5,7 @@ import '../../../core/database/database_guard.dart';
 import '../../../core/error/storage_exception.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/time/local_date.dart';
+import '../domain/khatm_journey.dart';
 import '../domain/khatm_position.dart';
 import '../domain/khatm_reading_record.dart';
 import '../domain/khatm_repositories.dart';
@@ -22,14 +23,12 @@ class DriftKhatmReadingRecordRepository
     required int journeyId,
     required KhatmPosition position,
     required LocalDate readingDate,
+    KhatmPosition? after,
   }) => guardDatabase(
     () => _db.transaction(() async {
-      final journey = _db.select(_db.khatmJourneys)
-        ..where((j) => j.id.equals(journeyId));
-      if (await journey.getSingleOrNull() == null) {
-        throw RecordNotFoundException(
-          'Khatm journey $journeyId does not exist',
-        );
+      final journey = await _journey(journeyId);
+      if (after != null && journey.position != after) {
+        throw const DuplicateRecordException('The journey has moved on');
       }
 
       final now = databaseTimestamp(_clock);
@@ -52,9 +51,35 @@ class DriftKhatmReadingRecordRepository
   );
 
   @override
-  Stream<List<KhatmReadingRecord>> watchForJourney(int journeyId) {
+  Future<void> removeLatest(int journeyId) => guardDatabase(
+    () => _db.transaction(() async {
+      final journey = await _journey(journeyId);
+      final latest = await _latest(journeyId);
+      if (latest == null || journey.status == KhatmStatus.completed) {
+        throw RecordNotFoundException(
+          'Khatm journey $journeyId has no reading to undo',
+        );
+      }
+      final statement = _db.delete(_db.khatmReadingRecords)
+        ..where((r) => r.id.equals(latest.id));
+      await statement.go();
+      await _moveJourneyToLatestReading(journeyId, databaseTimestamp(_clock));
+    }),
+  );
+
+  @override
+  Stream<List<KhatmReadingRecord>> watchForJourney(int journeyId) =>
+      _watch((r) => r.journeyId.equals(journeyId));
+
+  @override
+  Stream<List<KhatmReadingRecord>> watchAll() =>
+      _watch((r) => const Constant(true));
+
+  Stream<List<KhatmReadingRecord>> _watch(
+    Expression<bool> Function($KhatmReadingRecordsTable) filter,
+  ) {
     final query = _db.select(_db.khatmReadingRecords)
-      ..where((r) => r.journeyId.equals(journeyId))
+      ..where(filter)
       ..orderBy([
         (r) => OrderingTerm.asc(r.readingDate),
         (r) => OrderingTerm.asc(r.id),
@@ -65,7 +90,16 @@ class DriftKhatmReadingRecordRepository
         .guarded();
   }
 
-  Future<void> _moveJourneyToLatestReading(int journeyId, DateTime now) async {
+  Future<KhatmJourney> _journey(int id) async {
+    final query = _db.select(_db.khatmJourneys)..where((j) => j.id.equals(id));
+    final row = await query.getSingleOrNull();
+    if (row == null) {
+      throw RecordNotFoundException('Khatm journey $id does not exist');
+    }
+    return row.toEntity();
+  }
+
+  Future<KhatmReadingRecord?> _latest(int journeyId) async {
     final query = _db.select(_db.khatmReadingRecords)
       ..where((r) => r.journeyId.equals(journeyId))
       ..orderBy([
@@ -73,16 +107,20 @@ class DriftKhatmReadingRecordRepository
         (r) => OrderingTerm.desc(r.id),
       ])
       ..limit(1);
-    final latest = await query.getSingle();
+    return (await query.getSingleOrNull())?.toEntity();
+  }
 
+  Future<void> _moveJourneyToLatestReading(int journeyId, DateTime now) async {
+    final position =
+        (await _latest(journeyId))?.position ?? KhatmPosition.start;
     final statement = _db.update(_db.khatmJourneys)
       ..where((j) => j.id.equals(journeyId));
     await statement.write(
       KhatmJourneysCompanion(
-        currentSurah: Value(latest.currentSurah),
-        completedAyah: Value(latest.completedAyah),
-        completedJuz: Value(latest.completedJuz),
-        completedPages: Value(latest.completedPages),
+        currentSurah: Value(position.currentSurah),
+        completedAyah: Value(position.completedAyah),
+        completedJuz: Value(position.completedJuz),
+        completedPages: Value(position.completedPages),
         updatedAt: Value(now),
       ),
     );

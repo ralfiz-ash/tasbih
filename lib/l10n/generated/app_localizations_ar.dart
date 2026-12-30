@@ -25,9 +25,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navSettings => 'الإعدادات';
 
   @override
-  String get quranPlaceholder => 'ستظهر هنا قراءة القرآن ومتابعة الختمة.';
-
-  @override
   String get pageNotFound => 'تعذّر العثور على هذه الصفحة.';
 
   @override
@@ -447,4 +444,388 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get defaultDailyGoalHint =>
       'يُستخدم في الإحصاءات ما دام لا يوجد هدف يومي لأي ذكر.';
+
+  @override
+  String pageUnit(int count, String text) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$text صفحة',
+      many: '$text صفحة',
+      few: '$text صفحات',
+      two: 'صفحتان',
+      one: 'صفحة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ayahUnit(int count, String text) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$text آية',
+      many: '$text آية',
+      few: '$text آيات',
+      two: 'آيتان',
+      one: 'آية واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayUnit(int count, String text) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$text يوم',
+      many: '$text يومًا',
+      few: '$text أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quranContinue => 'متابعة القراءة';
+
+  @override
+  String get quranStart => 'ابدأ القراءة';
+
+  @override
+  String get quranStartHint => 'يُحفظ موضعك أثناء القراءة.';
+
+  @override
+  String quranAyah(String number) {
+    return 'الآية $number';
+  }
+
+  @override
+  String quranPage(String number) {
+    return 'الصفحة $number';
+  }
+
+  @override
+  String quranJuz(String number) {
+    return 'الجزء $number';
+  }
+
+  @override
+  String quranPlace(String surah, String ayah) {
+    return '$surah $ayah';
+  }
+
+  @override
+  String quranPlaceLine(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get quranSurahs => 'السور';
+
+  @override
+  String get quranJuzs => 'الأجزاء';
+
+  @override
+  String get quranBookmarks => 'العلامات';
+
+  @override
+  String get quranMeccan => 'مكية';
+
+  @override
+  String get quranMedinan => 'مدنية';
+
+  @override
+  String get quranSearch => 'ابحث عن سورة';
+
+  @override
+  String get quranNoResults => 'لا توجد سورة تطابق بحثك.';
+
+  @override
+  String get quranNoBookmarks =>
+      'لا توجد علامات بعد. اضغط على العلامة أسفل الصفحة المفتوحة لحفظ موضعك.';
+
+  @override
+  String get quranAddBookmark => 'أضف علامة لهذه الآية';
+
+  @override
+  String get quranRemoveBookmark => 'أزل العلامة';
+
+  @override
+  String get quranPreviousAyah => 'الآية السابقة';
+
+  @override
+  String get quranNextAyah => 'الآية التالية';
+
+  @override
+  String get quranGoTo => 'الانتقال إلى آية';
+
+  @override
+  String get quranOpen => 'افتح';
+
+  @override
+  String get quranMarkRead => 'سجّل القراءة إلى هنا';
+
+  @override
+  String get fieldSurah => 'السورة';
+
+  @override
+  String get fieldAyah => 'الآية';
+
+  @override
+  String errorAyah(String max) {
+    return 'أدخل رقم آية من 1 إلى $max.';
+  }
+
+  @override
+  String get quranSource => 'عن نص القرآن';
+
+  @override
+  String get quranSourceIntro =>
+      'هذا النص نسخة غير معدّلة من مشروع تنزيل، وهو محفوظ في التطبيق ويعمل دون إنترنت.';
+
+  @override
+  String get quranSourceEdition => 'الإصدار';
+
+  @override
+  String get quranSourceLicense => 'الترخيص';
+
+  @override
+  String get quranSourcePages => 'الصفحات والأجزاء';
+
+  @override
+  String quranSourcePagesValue(String layout) {
+    return '$layout، من بيانات تنزيل (CC BY)';
+  }
+
+  @override
+  String get quranSourceFont => 'الخط';
+
+  @override
+  String get quranSourceLink => 'افتح tanzil.net';
+
+  @override
+  String quranSourceLinkFailed(String url) {
+    return 'تعذّر فتح الصفحة. زُر $url';
+  }
+
+  @override
+  String get quranSourceNotice => 'إشعار حقوق النشر';
+
+  @override
+  String get openSourceLicenses => 'جميع التراخيص';
+
+  @override
+  String get khatm => 'رحلة الختمة';
+
+  @override
+  String get khatmDefaultTitle => 'ختم القرآن';
+
+  @override
+  String get khatmIntro => 'اقرأ القرآن كاملًا حتى تاريخ تختاره.';
+
+  @override
+  String get khatmStart => 'ابدأ رحلة';
+
+  @override
+  String get khatmNew => 'رحلة جديدة';
+
+  @override
+  String get khatmEdit => 'تعديل الرحلة';
+
+  @override
+  String get khatmName => 'الاسم';
+
+  @override
+  String get khatmStartDate => 'تاريخ البدء';
+
+  @override
+  String get khatmTargetDate => 'تاريخ الهدف';
+
+  @override
+  String khatmPerDay(String pages) {
+    return 'نحو $pages في اليوم';
+  }
+
+  @override
+  String khatmPerDayFor(String days, String pages) {
+    return 'لمدة $days، لإتمام $pages';
+  }
+
+  @override
+  String khatmErrorTitle(String max) {
+    return 'أدخل اسمًا لا يزيد على $max حرف.';
+  }
+
+  @override
+  String get khatmErrorOrder => 'يجب ألا يسبق تاريخ الهدف تاريخ البدء.';
+
+  @override
+  String get khatmErrorPast => 'تاريخ الهدف قد مضى.';
+
+  @override
+  String get khatmErrorActive =>
+      'يمكن أن تكون رحلة واحدة فقط نشطة. أوقف الرحلة الحالية مؤقتًا أو أكملها أولًا.';
+
+  @override
+  String get khatmPaused => 'متوقفة مؤقتًا';
+
+  @override
+  String khatmNotStarted(String date) {
+    return 'تبدأ $date';
+  }
+
+  @override
+  String get khatmAhead => 'متقدم على الخطة';
+
+  @override
+  String get khatmOnTrack => 'حسب الخطة';
+
+  @override
+  String get khatmBehind => 'متأخر عن الخطة';
+
+  @override
+  String get khatmOverdue => 'انقضى تاريخ الهدف';
+
+  @override
+  String get khatmToday => 'قراءة اليوم';
+
+  @override
+  String khatmReadUpTo(String place) {
+    return 'اقرأ حتى $place';
+  }
+
+  @override
+  String get khatmTodayDone => 'اكتملت قراءة اليوم';
+
+  @override
+  String khatmTodayAmount(String read, String goal) {
+    return 'قُرئ $read من $goal اليوم';
+  }
+
+  @override
+  String get khatmRecord => 'تسجيل القراءة';
+
+  @override
+  String get khatmRecordHint =>
+      'اختر آخر آية أتممتها. فتح الصفحات أو تصفحها لا يغيّر رحلتك.';
+
+  @override
+  String khatmRecordFrom(String place) {
+    return 'من $place';
+  }
+
+  @override
+  String khatmRecordTo(String place) {
+    return 'إلى $place';
+  }
+
+  @override
+  String khatmRecordAlready(String place) {
+    return 'سجّلت القراءة حتى $place من قبل.';
+  }
+
+  @override
+  String get khatmRecordFinishes => 'بهذا تكتمل رحلتك.';
+
+  @override
+  String get khatmRecordConfirm => 'قرأت هذا';
+
+  @override
+  String get khatmRecorded => 'سُجّلت القراءة.';
+
+  @override
+  String get khatmCompletedMessage => 'أتممت ختمتك. تقبّل الله منك.';
+
+  @override
+  String get khatmNotActive => 'هذه الرحلة ليست نشطة الآن.';
+
+  @override
+  String get khatmPause => 'إيقاف الرحلة مؤقتًا';
+
+  @override
+  String get khatmResume => 'استئناف الرحلة';
+
+  @override
+  String get khatmPausedHint => 'تقدّمك وسجلك محفوظان. استأنف متى شئت.';
+
+  @override
+  String get khatmComplete => 'إكمال الرحلة';
+
+  @override
+  String get khatmCompleteTitle => 'إكمال هذه الرحلة؟';
+
+  @override
+  String khatmCompleteMessage(String pages) {
+    return 'سيُسجَّل المتبقي ($pages) كمقروء اليوم. لا يمكن التراجع عن ذلك.';
+  }
+
+  @override
+  String get khatmUndo => 'التراجع عن آخر قراءة';
+
+  @override
+  String get khatmUndoTitle => 'التراجع عن آخر قراءة؟';
+
+  @override
+  String khatmUndoMessage(String from, String to) {
+    return 'ستُحذف القراءة من $from إلى $to من سجلك، وتعود الرحلة إلى ما كانت عليه.';
+  }
+
+  @override
+  String get khatmProgress => 'التقدم';
+
+  @override
+  String get khatmRemaining => 'المتبقي';
+
+  @override
+  String get khatmDaysLeft => 'الأيام المتبقية';
+
+  @override
+  String get khatmExpected => 'بوتيرتك الحالية';
+
+  @override
+  String get khatmExpectedUnknown => 'بعد أول قراءة';
+
+  @override
+  String get khatmCompletedOn => 'آخر قراءة';
+
+  @override
+  String get khatmWeek => 'آخر 7 أيام';
+
+  @override
+  String khatmAmountOnDate(String date, String pages) {
+    return '$date: $pages';
+  }
+
+  @override
+  String get khatmRecent => 'آخر القراءات';
+
+  @override
+  String get khatmSeeAll => 'عرض الكل';
+
+  @override
+  String get khatmHistory => 'سجل القراءة';
+
+  @override
+  String get khatmHistoryEmpty => 'لم تُسجَّل أي قراءة بعد.';
+
+  @override
+  String khatmRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get khatmJourneys => 'رحلات الختمة';
+
+  @override
+  String get khatmCurrent => 'الحالية';
+
+  @override
+  String get khatmCompletedList => 'المكتملة';
+
+  @override
+  String khatmPercentRead(String percent) {
+    return 'قُرئ $percent';
+  }
 }

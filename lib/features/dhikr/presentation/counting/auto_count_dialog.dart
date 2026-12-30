@@ -5,9 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/localization/number_format.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/widgets/progress_ring.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/auto_count_setup.dart';
-import '../progress_ring.dart';
 
 /// Lets the user choose a pace. Returns null when cancelled.
 ///

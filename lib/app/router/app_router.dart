@@ -9,7 +9,15 @@ import '../../features/dhikr/presentation/counting/counting_screen.dart';
 import '../../features/dhikr/presentation/form/dhikr_form_screen.dart';
 import '../../features/dhikr/presentation/history/history_screen.dart';
 import '../../features/dhikr/presentation/home/dhikr_screen.dart';
-import '../../features/quran/presentation/quran_screen.dart';
+import '../../features/khatm/presentation/khatm_dashboard_screen.dart';
+import '../../features/khatm/presentation/khatm_form_screen.dart';
+import '../../features/khatm/presentation/khatm_journeys_screen.dart';
+import '../../features/khatm/presentation/reading_history_screen.dart';
+import '../../features/khatm/presentation/record_reading_screen.dart';
+import '../../features/quran/domain/ayah_ref.dart';
+import '../../features/quran/presentation/home/quran_screen.dart';
+import '../../features/quran/presentation/quran_source_screen.dart';
+import '../../features/quran/presentation/reader/quran_reader_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/settings/presentation/welcome_screen.dart';
 import '../shell/app_shell.dart';
@@ -59,6 +67,49 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoutes.history,
         builder: (context, state) => const HistoryScreen(),
+      ),
+      GoRoute(
+        path: '${AppRoutes.quran}/read',
+        builder: (context, state) => QuranReaderScreen(
+          initial: AyahRef.tryParse(state.uri.queryParameters['at'] ?? ''),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.quranSource,
+        builder: (context, state) => const QuranSourceScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.khatmJourneys,
+        builder: (context, state) => const KhatmJourneysScreen(),
+      ),
+      // Fixed paths come before '/khatm/:id', which would match them too.
+      GoRoute(
+        path: AppRoutes.newKhatm,
+        builder: (context, state) => const KhatmFormScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.readingHistory,
+        builder: (context, state) => const ReadingHistoryScreen(),
+      ),
+      GoRoute(
+        path: '${AppRoutes.khatmJourneys}/:id',
+        builder: (context, state) =>
+            _withId(state, (id) => KhatmDashboardScreen(journeyId: id)),
+      ),
+      GoRoute(
+        path: '${AppRoutes.khatmJourneys}/:id/edit',
+        builder: (context, state) =>
+            _withId(state, (id) => KhatmFormScreen(journeyId: id)),
+      ),
+      GoRoute(
+        path: '${AppRoutes.khatmJourneys}/:id/record',
+        builder: (context, state) => _withId(
+          state,
+          (id) => RecordReadingScreen(
+            journeyId: id,
+            upTo: AyahRef.tryParse(state.uri.queryParameters['to'] ?? ''),
+          ),
+        ),
       ),
       // The branch order must match the destinations in AppShell.
       StatefulShellRoute.indexedStack(

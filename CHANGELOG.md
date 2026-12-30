@@ -8,7 +8,7 @@
 - App shell with Dhikr, Quran and Analytics tabs in a floating navigation bar.
 - Light, dark and system themes.
 - English and Arabic localization with right-to-left layout.
-- SQLite database with seven tables, foreign keys, indexes and a saved schema for
+- SQLite database with eight tables, foreign keys, indexes and a saved schema for
   migration tests.
 - Domain entities and repositories for dhikr, khatm, reminders and preferences.
 - Six predefined dhikr.
@@ -36,6 +36,13 @@
   from the percentage to the count.
 - Settings for name, appearance, language and the Hijri calendar, all saved on the
   device.
+- Quran reader that works offline, with the Uthmani text of the Tanzil Project: surah and
+  juz lists, surah search, going to any ayah, bookmarks and the last position.
+- Page with the source, edition and licence of the Quran text.
+- Khatm al-Quran journeys with a target date, daily requirement, progress and expected
+  finish. Readings are recorded only when confirmed. Journeys can be paused, resumed,
+  completed and edited, and the last reading can be undone.
+- Reading history of all journeys.
 - Reserved Firebase integration folder, without Firebase packages.
 - Widget and database tests, and project documentation.
 
@@ -43,6 +50,7 @@
 
 - Counting sessions are no longer stored. Upgrading removes them and keeps all counts
   (database version 2).
+- The database is at version 3, with a table for Quran bookmarks.
 - Settings moved from a tab to a button in the home header.
 - Theme and language choices are now saved.
 - Failed reads are no longer retried automatically; screens show an error with a

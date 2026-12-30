@@ -9,7 +9,7 @@ import 'package:tasbih/core/widgets/hijri_date_text.dart';
 import 'package:tasbih/features/analytics/presentation/analytics_screen.dart';
 import 'package:tasbih/features/dhikr/dhikr_providers.dart';
 import 'package:tasbih/features/dhikr/presentation/home/dhikr_screen.dart';
-import 'package:tasbih/features/quran/presentation/quran_screen.dart';
+import 'package:tasbih/features/quran/presentation/home/quran_screen.dart';
 import 'package:tasbih/features/settings/presentation/welcome_screen.dart';
 
 import '../helpers/pump_app.dart';

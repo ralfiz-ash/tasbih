@@ -37,8 +37,9 @@ lib/
 ## Rules
 
 1. Imports go one way: `app` → `features` → `core`. A feature may use another
-   feature's domain and providers, but not its data or screens: analytics reads
-   dhikr repositories.
+   feature's domain and the files directly in its root folder (providers, and shared
+   parts such as `khatm_card.dart` and `ayah_label.dart`), but not its data or
+   screens: analytics reads dhikr repositories, and khatm reads the Quran content.
 2. Within a feature, `presentation` and `data` depend on `domain`. `domain`
    imports no Flutter UI, Drift or Firebase code.
 3. Presentation never reads the database or an external service. It goes
@@ -98,7 +99,10 @@ home screen widget, must not open a second instance without first enabling
 | DhikrDailyRecordRepository | Reads daily history |
 | DhikrPresetRepository | Lists and hides predefined dhikr |
 | KhatmJourneyRepository | Khatm journeys |
-| KhatmReadingRecordRepository | Adds readings and moves the journey |
+| KhatmReadingRecordRepository | Adds readings, undoes the latest, and moves the journey |
+| QuranContentRepository | Loads the bundled Quran text and metadata |
+| QuranBookmarkRepository | Bookmarked ayahs |
+| ReadingPositionRepository | Last-read ayah, stored in AppPreferences |
 | ReminderSettingsRepository | Reminder settings, not scheduling |
 | AppPreferencesRepository | Key-value preferences |
 | CalendarPreferencesRepository | Typed calendar preferences, stored in AppPreferences |
@@ -208,6 +212,90 @@ daily records + counters → DhikrDaySummary → daySummaryProvider
 - While no dhikr has a daily goal, all counts are compared with the default daily goal
   from the settings (500 at first).
 - Overall targets are not used, because they do not belong to a number of days.
+
+### Quran content
+
+| | |
+| --- | --- |
+| Text | Tanzil Quran Text, Uthmani, version 1.1 (Hafs), from <https://tanzil.net>. CC BY 3.0; verbatim copies only |
+| Metadata | Tanzil Quran Metadata, version 1.0: surah names, juz and page starts. CC BY |
+| Font | Amiri Quran, SIL Open Font License 1.1 |
+| Extent | 114 surahs, 6,236 ayahs, 30 juz, 604 pages (Madinah Mushaf) |
+
+**Licence.** Tanzil allows use in any application when the source is indicated with a
+link to tanzil.net, its notice is included and the text is not changed. The app does this
+on the "About the Quran text" page (information button on the Quran tab), which names the edition
+and shows the notice. The notices of the text and the font are also in the licence list.
+`url_launcher` was added only to open that link.
+
+**Unchanged text.** The two XML files are bundled exactly as downloaded. Tests compare
+their SHA-256 checksums and count every surah and ayah. The reader shows the text of each
+ayah as it is; the ayah number after it is drawn by the app. `.gitattributes` stops Git
+from changing line endings.
+
+**Offline.** The files are assets of the app, and nothing is downloaded. They are read once,
+on a background isolate, and kept in memory. A damaged file gives an error with a retry
+button and never a partial text. The text is not copied into the database.
+
+**Packages considered** (December 2026). Both have MIT code, but say nothing about the
+rights to the fonts, page images and text they include. A licence for code does not cover
+those, so neither is used.
+
+| Package | Findings |
+| --- | --- |
+| `qcf_quran_plus` 0.1.1 | Active. About 67 MB of page fonts |
+| `imad_flutter` 1.1.1 | Active. About 112 MB with page images; brings Realm, Hive and audio packages that the app does not need |
+
+**Another edition** needs a new `QuranContentRepository` and an updated source page.
+Bookmarks and khatm positions are stored as surah and ayah, so they stay valid with any
+edition that numbers ayahs in the same way.
+
+### Quran reader
+
+- One page of the mushaf at a time, turned from left to right as in a printed Quran. A
+  page has the same ayahs as in the Madinah Mushaf, but its lines are filled to the width of
+  the screen, so line breaks differ from print. Long pages scroll.
+- The last position is saved when the reader opens, a page is turned or an ayah is
+  tapped. It is separate from the khatm: **reading in the app never changes a journey.**
+- The Arabic line height is large because pause marks stand high above the letters.
+
+### Khatm progress
+
+Calculated by `KhatmPlan` from the position reached and the page starts of the edition.
+Nothing calculated is stored.
+
+| Value | Calculation |
+| --- | --- |
+| Pages read | Finished pages, plus the share of the ayahs read on the current page |
+| Percentage | Pages read / 604, rounded down; 100 only after the last ayah |
+| Daily requirement | Pages left at the start of today / days left including today, rounded up. After the target date everything left is due today |
+| Read up to | The last ayah finished once today's requirement is read |
+| Ahead | More was read than an even distribution requires by tonight |
+| Behind | Less was read than it required by last night |
+| On track | Anything between |
+| At your pace | Days needed for the rest at the average since the start date |
+
+Pages are used, not ayahs, because ayahs differ too much in length for a fair daily
+portion. The share of a partly read page is an approximation: a long and a short ayah on
+the same page count equally.
+
+Rules:
+
+- Only a confirmed reading changes progress. The user names the last ayah finished;
+  the reading starts after the previous one.
+- A reading must move forward. The repository compares the previous position in the same
+  transaction, so a double tap cannot record a reading twice.
+- A reading belongs to today. After travelling west it belongs to the latest reading date,
+  so the history stays in order.
+- At most one journey is active. Another can start or resume when it is paused or
+  completed. Pausing keeps the target date, so the daily requirement grows.
+- The last ayah completes the journey. "Complete" records everything left, after a
+  confirmation.
+- Pausing and completing never delete readings. Only "Undo last reading" removes one,
+  after a confirmation, to correct a mistake. Completed journeys cannot be changed.
+
+`activeKhatmProvider` gives the target date, daily requirement and today's progress. A
+later reminder phase can use it; no notifications exist yet.
 
 ### Days and time zones
 

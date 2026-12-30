@@ -23,7 +23,8 @@ class KhatmPosition {
   /// Number of juz completed in total, 0 to 30.
   final int completedJuz;
 
-  /// Number of pages completed in total, in the user's own mushaf.
+  /// Number of whole pages completed in total, in the page layout of the app's
+  /// Quran edition.
   final int completedPages;
 
   Object get _fields =>

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/theme/app_colors.dart';
-import '../../progress_ring.dart';
+import '../../../../../core/widgets/progress_ring.dart';
 
 /// A raised round button inside a golden progress ring.
 class RingInput extends StatefulWidget {

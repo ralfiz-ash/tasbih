@@ -10,8 +10,10 @@ import 'package:tasbih/core/settings/app_settings_provider.dart';
 import 'package:tasbih/core/time/clock.dart';
 import 'package:tasbih/core/time/local_date.dart';
 import 'package:tasbih/features/dhikr/dhikr_providers.dart';
+import 'package:tasbih/features/quran/quran_providers.dart';
 
 import 'test_database.dart';
+import 'test_quran.dart';
 
 final testToday = LocalDate(2026, 12, 28);
 
@@ -27,6 +29,9 @@ ProviderContainer createContainer({
       appDatabaseProvider.overrideWithValue(database ?? openTestDatabase()),
       clockProvider.overrideWithValue(
         (clock ?? TestClock(DateTime(2026, 12, 28, 9))).call,
+      ),
+      quranContentRepositoryProvider.overrideWithValue(
+        const TestQuranRepository(),
       ),
       ...overrides,
     ],

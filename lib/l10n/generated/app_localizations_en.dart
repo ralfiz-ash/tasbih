@@ -25,10 +25,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navSettings => 'Settings';
 
   @override
-  String get quranPlaceholder =>
-      'Quran reading and khatm progress will appear here.';
-
-  @override
   String get pageNotFound => 'This page could not be found.';
 
   @override
@@ -451,4 +447,382 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get defaultDailyGoalHint =>
       'Analytics uses this while no dhikr has a daily goal of its own.';
+
+  @override
+  String pageUnit(int count, String text) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$text pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ayahUnit(int count, String text) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$text ayahs',
+      one: '1 ayah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayUnit(int count, String text) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$text days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quranContinue => 'Continue reading';
+
+  @override
+  String get quranStart => 'Start reading';
+
+  @override
+  String get quranStartHint => 'Your place is saved as you read.';
+
+  @override
+  String quranAyah(String number) {
+    return 'Ayah $number';
+  }
+
+  @override
+  String quranPage(String number) {
+    return 'Page $number';
+  }
+
+  @override
+  String quranJuz(String number) {
+    return 'Juz $number';
+  }
+
+  @override
+  String quranPlace(String surah, String ayah) {
+    return '$surah $ayah';
+  }
+
+  @override
+  String quranPlaceLine(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get quranSurahs => 'Surahs';
+
+  @override
+  String get quranJuzs => 'Juz';
+
+  @override
+  String get quranBookmarks => 'Bookmarks';
+
+  @override
+  String get quranMeccan => 'Meccan';
+
+  @override
+  String get quranMedinan => 'Medinan';
+
+  @override
+  String get quranSearch => 'Search surahs';
+
+  @override
+  String get quranNoResults => 'No surah matches your search.';
+
+  @override
+  String get quranNoBookmarks =>
+      'No bookmarks yet. Tap the bookmark below an open page to save your place.';
+
+  @override
+  String get quranAddBookmark => 'Bookmark this ayah';
+
+  @override
+  String get quranRemoveBookmark => 'Remove bookmark';
+
+  @override
+  String get quranPreviousAyah => 'Previous ayah';
+
+  @override
+  String get quranNextAyah => 'Next ayah';
+
+  @override
+  String get quranGoTo => 'Go to ayah';
+
+  @override
+  String get quranOpen => 'Open';
+
+  @override
+  String get quranMarkRead => 'Record reading up to here';
+
+  @override
+  String get fieldSurah => 'Surah';
+
+  @override
+  String get fieldAyah => 'Ayah';
+
+  @override
+  String errorAyah(String max) {
+    return 'Enter an ayah from 1 to $max.';
+  }
+
+  @override
+  String get quranSource => 'About the Quran text';
+
+  @override
+  String get quranSourceIntro =>
+      'This text is an unchanged copy from the Tanzil Project. It is stored in the app and works without internet.';
+
+  @override
+  String get quranSourceEdition => 'Edition';
+
+  @override
+  String get quranSourceLicense => 'Licence';
+
+  @override
+  String get quranSourcePages => 'Pages and juz';
+
+  @override
+  String quranSourcePagesValue(String layout) {
+    return '$layout, from the Tanzil metadata (CC BY)';
+  }
+
+  @override
+  String get quranSourceFont => 'Font';
+
+  @override
+  String get quranSourceLink => 'Open tanzil.net';
+
+  @override
+  String quranSourceLinkFailed(String url) {
+    return 'The page could not be opened. Visit $url';
+  }
+
+  @override
+  String get quranSourceNotice => 'Copyright notice';
+
+  @override
+  String get openSourceLicenses => 'All licences';
+
+  @override
+  String get khatm => 'Khatm journey';
+
+  @override
+  String get khatmDefaultTitle => 'Khatm al-Quran';
+
+  @override
+  String get khatmIntro => 'Read the whole Quran by a date you choose.';
+
+  @override
+  String get khatmStart => 'Start a journey';
+
+  @override
+  String get khatmNew => 'New journey';
+
+  @override
+  String get khatmEdit => 'Edit journey';
+
+  @override
+  String get khatmName => 'Name';
+
+  @override
+  String get khatmStartDate => 'Start date';
+
+  @override
+  String get khatmTargetDate => 'Target date';
+
+  @override
+  String khatmPerDay(String pages) {
+    return 'About $pages a day';
+  }
+
+  @override
+  String khatmPerDayFor(String days, String pages) {
+    return 'For $days, to finish $pages';
+  }
+
+  @override
+  String khatmErrorTitle(String max) {
+    return 'Enter a name of up to $max characters.';
+  }
+
+  @override
+  String get khatmErrorOrder =>
+      'The target date must not be before the start date.';
+
+  @override
+  String get khatmErrorPast => 'The target date has already passed.';
+
+  @override
+  String get khatmErrorActive =>
+      'Only one journey can be active. Pause or complete the current one first.';
+
+  @override
+  String get khatmPaused => 'Paused';
+
+  @override
+  String khatmNotStarted(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String get khatmAhead => 'Ahead of plan';
+
+  @override
+  String get khatmOnTrack => 'On track';
+
+  @override
+  String get khatmBehind => 'Behind plan';
+
+  @override
+  String get khatmOverdue => 'Target date passed';
+
+  @override
+  String get khatmToday => 'Today’s reading';
+
+  @override
+  String khatmReadUpTo(String place) {
+    return 'Read up to $place';
+  }
+
+  @override
+  String get khatmTodayDone => 'Today’s reading is done';
+
+  @override
+  String khatmTodayAmount(String read, String goal) {
+    return '$read of $goal read today';
+  }
+
+  @override
+  String get khatmRecord => 'Record reading';
+
+  @override
+  String get khatmRecordHint =>
+      'Choose the last ayah you finished. Opening or scrolling pages never changes your journey.';
+
+  @override
+  String khatmRecordFrom(String place) {
+    return 'From $place';
+  }
+
+  @override
+  String khatmRecordTo(String place) {
+    return 'To $place';
+  }
+
+  @override
+  String khatmRecordAlready(String place) {
+    return 'You have already recorded up to $place.';
+  }
+
+  @override
+  String get khatmRecordFinishes => 'This completes your journey.';
+
+  @override
+  String get khatmRecordConfirm => 'I have read this';
+
+  @override
+  String get khatmRecorded => 'Reading recorded.';
+
+  @override
+  String get khatmCompletedMessage =>
+      'You have completed your khatm. May Allah accept it.';
+
+  @override
+  String get khatmNotActive => 'This journey is not active now.';
+
+  @override
+  String get khatmPause => 'Pause journey';
+
+  @override
+  String get khatmResume => 'Resume journey';
+
+  @override
+  String get khatmPausedHint =>
+      'Your progress and history are kept. Resume when you are ready.';
+
+  @override
+  String get khatmComplete => 'Complete journey';
+
+  @override
+  String get khatmCompleteTitle => 'Complete this journey?';
+
+  @override
+  String khatmCompleteMessage(String pages) {
+    return 'This records the remaining $pages as read today. It cannot be undone.';
+  }
+
+  @override
+  String get khatmUndo => 'Undo last reading';
+
+  @override
+  String get khatmUndoTitle => 'Undo the last reading?';
+
+  @override
+  String khatmUndoMessage(String from, String to) {
+    return 'The reading from $from to $to is removed from your history, and the journey goes back to where it was before.';
+  }
+
+  @override
+  String get khatmProgress => 'Progress';
+
+  @override
+  String get khatmRemaining => 'Remaining';
+
+  @override
+  String get khatmDaysLeft => 'Days left';
+
+  @override
+  String get khatmExpected => 'At your pace';
+
+  @override
+  String get khatmExpectedUnknown => 'After your first reading';
+
+  @override
+  String get khatmCompletedOn => 'Last reading';
+
+  @override
+  String get khatmWeek => 'Last 7 days';
+
+  @override
+  String khatmAmountOnDate(String date, String pages) {
+    return '$date: $pages';
+  }
+
+  @override
+  String get khatmRecent => 'Recent readings';
+
+  @override
+  String get khatmSeeAll => 'See all';
+
+  @override
+  String get khatmHistory => 'Reading history';
+
+  @override
+  String get khatmHistoryEmpty => 'No reading recorded yet.';
+
+  @override
+  String khatmRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get khatmJourneys => 'Khatm journeys';
+
+  @override
+  String get khatmCurrent => 'Current';
+
+  @override
+  String get khatmCompletedList => 'Completed';
+
+  @override
+  String khatmPercentRead(String percent) {
+    return '$percent read';
+  }
 }

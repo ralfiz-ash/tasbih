@@ -128,12 +128,6 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get navSettings;
 
-  /// Temporary text until the Quran module is built
-  ///
-  /// In en, this message translates to:
-  /// **'Quran reading and khatm progress will appear here.'**
-  String get quranPlaceholder;
-
   /// Shown when a route does not exist
   ///
   /// In en, this message translates to:
@@ -907,6 +901,612 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Analytics uses this while no dhikr has a daily goal of its own.'**
   String get defaultDailyGoalHint;
+
+  /// Number of mushaf pages
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 page} other{{text} pages}}'**
+  String pageUnit(int count, String text);
+
+  /// Number of ayahs
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 ayah} other{{text} ayahs}}'**
+  String ayahUnit(int count, String text);
+
+  /// Number of days
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day} other{{text} days}}'**
+  String dayUnit(int count, String text);
+
+  /// Opens the reader at the last position
+  ///
+  /// In en, this message translates to:
+  /// **'Continue reading'**
+  String get quranContinue;
+
+  /// Opens the reader at the first ayah
+  ///
+  /// In en, this message translates to:
+  /// **'Start reading'**
+  String get quranStart;
+
+  /// Shown before the first reading
+  ///
+  /// In en, this message translates to:
+  /// **'Your place is saved as you read.'**
+  String get quranStartHint;
+
+  /// An ayah number
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah {number}'**
+  String quranAyah(String number);
+
+  /// A page number of the mushaf
+  ///
+  /// In en, this message translates to:
+  /// **'Page {number}'**
+  String quranPage(String number);
+
+  /// A juz number
+  ///
+  /// In en, this message translates to:
+  /// **'Juz {number}'**
+  String quranJuz(String number);
+
+  /// A surah name with an ayah number
+  ///
+  /// In en, this message translates to:
+  /// **'{surah} {ayah}'**
+  String quranPlace(String surah, String ayah);
+
+  /// Two short facts beside each other
+  ///
+  /// In en, this message translates to:
+  /// **'{first} · {second}'**
+  String quranPlaceLine(String first, String second);
+
+  /// List of surahs
+  ///
+  /// In en, this message translates to:
+  /// **'Surahs'**
+  String get quranSurahs;
+
+  /// List of juz
+  ///
+  /// In en, this message translates to:
+  /// **'Juz'**
+  String get quranJuzs;
+
+  /// List of bookmarked ayahs
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get quranBookmarks;
+
+  /// Surah revealed in Makkah
+  ///
+  /// In en, this message translates to:
+  /// **'Meccan'**
+  String get quranMeccan;
+
+  /// Surah revealed in Madinah
+  ///
+  /// In en, this message translates to:
+  /// **'Medinan'**
+  String get quranMedinan;
+
+  /// Search field above the surah list
+  ///
+  /// In en, this message translates to:
+  /// **'Search surahs'**
+  String get quranSearch;
+
+  /// Empty search result
+  ///
+  /// In en, this message translates to:
+  /// **'No surah matches your search.'**
+  String get quranNoResults;
+
+  /// Empty bookmark list
+  ///
+  /// In en, this message translates to:
+  /// **'No bookmarks yet. Tap the bookmark below an open page to save your place.'**
+  String get quranNoBookmarks;
+
+  /// Reader button
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark this ayah'**
+  String get quranAddBookmark;
+
+  /// Reader button and bookmark list
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get quranRemoveBookmark;
+
+  /// Reader button
+  ///
+  /// In en, this message translates to:
+  /// **'Previous ayah'**
+  String get quranPreviousAyah;
+
+  /// Reader button
+  ///
+  /// In en, this message translates to:
+  /// **'Next ayah'**
+  String get quranNextAyah;
+
+  /// Opens a surah and ayah selection
+  ///
+  /// In en, this message translates to:
+  /// **'Go to ayah'**
+  String get quranGoTo;
+
+  /// Opens the selected ayah
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get quranOpen;
+
+  /// Reader button that opens the khatm recording page
+  ///
+  /// In en, this message translates to:
+  /// **'Record reading up to here'**
+  String get quranMarkRead;
+
+  /// Selects a surah
+  ///
+  /// In en, this message translates to:
+  /// **'Surah'**
+  String get fieldSurah;
+
+  /// Number field for an ayah
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah'**
+  String get fieldAyah;
+
+  /// The ayah does not exist in the surah
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an ayah from 1 to {max}.'**
+  String errorAyah(String max);
+
+  /// Page with source and licence
+  ///
+  /// In en, this message translates to:
+  /// **'About the Quran text'**
+  String get quranSource;
+
+  /// Explains the source
+  ///
+  /// In en, this message translates to:
+  /// **'This text is an unchanged copy from the Tanzil Project. It is stored in the app and works without internet.'**
+  String get quranSourceIntro;
+
+  /// Edition of the Quran text
+  ///
+  /// In en, this message translates to:
+  /// **'Edition'**
+  String get quranSourceEdition;
+
+  /// Licence of the Quran text
+  ///
+  /// In en, this message translates to:
+  /// **'Licence'**
+  String get quranSourceLicense;
+
+  /// Origin of the page numbers
+  ///
+  /// In en, this message translates to:
+  /// **'Pages and juz'**
+  String get quranSourcePages;
+
+  /// Origin of the page numbers
+  ///
+  /// In en, this message translates to:
+  /// **'{layout}, from the Tanzil metadata (CC BY)'**
+  String quranSourcePagesValue(String layout);
+
+  /// Font of the Quran text
+  ///
+  /// In en, this message translates to:
+  /// **'Font'**
+  String get quranSourceFont;
+
+  /// Link to the source
+  ///
+  /// In en, this message translates to:
+  /// **'Open tanzil.net'**
+  String get quranSourceLink;
+
+  /// Shown when no browser opens
+  ///
+  /// In en, this message translates to:
+  /// **'The page could not be opened. Visit {url}'**
+  String quranSourceLinkFailed(String url);
+
+  /// Heading above the original notice
+  ///
+  /// In en, this message translates to:
+  /// **'Copyright notice'**
+  String get quranSourceNotice;
+
+  /// Opens the licence list
+  ///
+  /// In en, this message translates to:
+  /// **'All licences'**
+  String get openSourceLicenses;
+
+  /// A reading of the whole Quran
+  ///
+  /// In en, this message translates to:
+  /// **'Khatm journey'**
+  String get khatm;
+
+  /// Suggested name of a new journey
+  ///
+  /// In en, this message translates to:
+  /// **'Khatm al-Quran'**
+  String get khatmDefaultTitle;
+
+  /// Invites to start a journey
+  ///
+  /// In en, this message translates to:
+  /// **'Read the whole Quran by a date you choose.'**
+  String get khatmIntro;
+
+  /// Opens the form or saves it
+  ///
+  /// In en, this message translates to:
+  /// **'Start a journey'**
+  String get khatmStart;
+
+  /// Title of the form
+  ///
+  /// In en, this message translates to:
+  /// **'New journey'**
+  String get khatmNew;
+
+  /// Title of the form
+  ///
+  /// In en, this message translates to:
+  /// **'Edit journey'**
+  String get khatmEdit;
+
+  /// Name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get khatmName;
+
+  /// Start date
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get khatmStartDate;
+
+  /// Target date
+  ///
+  /// In en, this message translates to:
+  /// **'Target date'**
+  String get khatmTargetDate;
+
+  /// Daily portion
+  ///
+  /// In en, this message translates to:
+  /// **'About {pages} a day'**
+  String khatmPerDay(String pages);
+
+  /// Explains the daily portion
+  ///
+  /// In en, this message translates to:
+  /// **'For {days}, to finish {pages}'**
+  String khatmPerDayFor(String days, String pages);
+
+  /// Enter a name of up to {max} characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name of up to {max} characters.'**
+  String khatmErrorTitle(String max);
+
+  /// The target date must not be before the start date.
+  ///
+  /// In en, this message translates to:
+  /// **'The target date must not be before the start date.'**
+  String get khatmErrorOrder;
+
+  /// The target date has already passed.
+  ///
+  /// In en, this message translates to:
+  /// **'The target date has already passed.'**
+  String get khatmErrorPast;
+
+  /// Only one journey can be active. Pause or complete the current one first.
+  ///
+  /// In en, this message translates to:
+  /// **'Only one journey can be active. Pause or complete the current one first.'**
+  String get khatmErrorActive;
+
+  /// Journey status
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get khatmPaused;
+
+  /// Journey status
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String khatmNotStarted(String date);
+
+  /// Journey status
+  ///
+  /// In en, this message translates to:
+  /// **'Ahead of plan'**
+  String get khatmAhead;
+
+  /// Journey status
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get khatmOnTrack;
+
+  /// Journey status
+  ///
+  /// In en, this message translates to:
+  /// **'Behind plan'**
+  String get khatmBehind;
+
+  /// Journey status
+  ///
+  /// In en, this message translates to:
+  /// **'Target date passed'**
+  String get khatmOverdue;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s reading'**
+  String get khatmToday;
+
+  /// Goal of today
+  ///
+  /// In en, this message translates to:
+  /// **'Read up to {place}'**
+  String khatmReadUpTo(String place);
+
+  /// Today’s reading is done
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s reading is done'**
+  String get khatmTodayDone;
+
+  /// {read} of {goal} read today
+  ///
+  /// In en, this message translates to:
+  /// **'{read} of {goal} read today'**
+  String khatmTodayAmount(String read, String goal);
+
+  /// Button and page title
+  ///
+  /// In en, this message translates to:
+  /// **'Record reading'**
+  String get khatmRecord;
+
+  /// Choose the last ayah you finished. Opening or scrolling pages never changes your journey.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the last ayah you finished. Opening or scrolling pages never changes your journey.'**
+  String get khatmRecordHint;
+
+  /// Start of the reading
+  ///
+  /// In en, this message translates to:
+  /// **'From {place}'**
+  String khatmRecordFrom(String place);
+
+  /// End of the reading
+  ///
+  /// In en, this message translates to:
+  /// **'To {place}'**
+  String khatmRecordTo(String place);
+
+  /// You have already recorded up to {place}.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already recorded up to {place}.'**
+  String khatmRecordAlready(String place);
+
+  /// This completes your journey.
+  ///
+  /// In en, this message translates to:
+  /// **'This completes your journey.'**
+  String get khatmRecordFinishes;
+
+  /// Confirms the reading
+  ///
+  /// In en, this message translates to:
+  /// **'I have read this'**
+  String get khatmRecordConfirm;
+
+  /// Reading recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading recorded.'**
+  String get khatmRecorded;
+
+  /// You have completed your khatm. May Allah accept it.
+  ///
+  /// In en, this message translates to:
+  /// **'You have completed your khatm. May Allah accept it.'**
+  String get khatmCompletedMessage;
+
+  /// This journey is not active now.
+  ///
+  /// In en, this message translates to:
+  /// **'This journey is not active now.'**
+  String get khatmNotActive;
+
+  /// Pause journey
+  ///
+  /// In en, this message translates to:
+  /// **'Pause journey'**
+  String get khatmPause;
+
+  /// Resume journey
+  ///
+  /// In en, this message translates to:
+  /// **'Resume journey'**
+  String get khatmResume;
+
+  /// Your progress and history are kept. Resume when you are ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress and history are kept. Resume when you are ready.'**
+  String get khatmPausedHint;
+
+  /// Complete journey
+  ///
+  /// In en, this message translates to:
+  /// **'Complete journey'**
+  String get khatmComplete;
+
+  /// Complete this journey?
+  ///
+  /// In en, this message translates to:
+  /// **'Complete this journey?'**
+  String get khatmCompleteTitle;
+
+  /// This records the remaining {pages} as read today. It cannot be undone.
+  ///
+  /// In en, this message translates to:
+  /// **'This records the remaining {pages} as read today. It cannot be undone.'**
+  String khatmCompleteMessage(String pages);
+
+  /// Undo last reading
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last reading'**
+  String get khatmUndo;
+
+  /// Undo the last reading?
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the last reading?'**
+  String get khatmUndoTitle;
+
+  /// The reading from {from} to {to} is removed from your history, and the journey goes back to where it was before.
+  ///
+  /// In en, this message translates to:
+  /// **'The reading from {from} to {to} is removed from your history, and the journey goes back to where it was before.'**
+  String khatmUndoMessage(String from, String to);
+
+  /// Progress
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get khatmProgress;
+
+  /// Remaining
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get khatmRemaining;
+
+  /// Days left
+  ///
+  /// In en, this message translates to:
+  /// **'Days left'**
+  String get khatmDaysLeft;
+
+  /// Estimated end date
+  ///
+  /// In en, this message translates to:
+  /// **'At your pace'**
+  String get khatmExpected;
+
+  /// No estimate yet
+  ///
+  /// In en, this message translates to:
+  /// **'After your first reading'**
+  String get khatmExpectedUnknown;
+
+  /// Date of the last reading
+  ///
+  /// In en, this message translates to:
+  /// **'Last reading'**
+  String get khatmCompletedOn;
+
+  /// Heading of the graph
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get khatmWeek;
+
+  /// Screen reader text for one bar
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {pages}'**
+  String khatmAmountOnDate(String date, String pages);
+
+  /// Recent readings
+  ///
+  /// In en, this message translates to:
+  /// **'Recent readings'**
+  String get khatmRecent;
+
+  /// See all
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get khatmSeeAll;
+
+  /// Reading history
+  ///
+  /// In en, this message translates to:
+  /// **'Reading history'**
+  String get khatmHistory;
+
+  /// No reading recorded yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No reading recorded yet.'**
+  String get khatmHistoryEmpty;
+
+  /// From one place to another
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String khatmRange(String from, String to);
+
+  /// Khatm journeys
+  ///
+  /// In en, this message translates to:
+  /// **'Khatm journeys'**
+  String get khatmJourneys;
+
+  /// Current
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get khatmCurrent;
+
+  /// Completed
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get khatmCompletedList;
+
+  /// {percent} read
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} read'**
+  String khatmPercentRead(String percent);
 }
 
 class _AppLocalizationsDelegate

@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/theme/app_colors.dart';
+import '../theme/app_colors.dart';
 
 /// Paints a ring around [child], filled up to [fraction] in a shade from yellow to
 /// deep orange.

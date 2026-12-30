@@ -20,10 +20,6 @@
   "@navSettings": {
     "description": "Settings button and screen title"
   },
-  "quranPlaceholder": "Quran reading and khatm progress will appear here.",
-  "@quranPlaceholder": {
-    "description": "Temporary text until the Quran module is built"
-  },
   "pageNotFound": "This page could not be found.",
   "@pageNotFound": {
     "description": "Shown when a route does not exist"
@@ -617,5 +613,564 @@
   "defaultDailyGoalHint": "Analytics uses this while no dhikr has a daily goal of its own.",
   "@defaultDailyGoalHint": {
     "description": "Explains the default daily goal"
+  },
+  "pageUnit": "{count, plural, one{1 page} other{{text} pages}}",
+  "@pageUnit": {
+    "description": "Number of mushaf pages",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "ayahUnit": "{count, plural, one{1 ayah} other{{text} ayahs}}",
+  "@ayahUnit": {
+    "description": "Number of ayahs",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "dayUnit": "{count, plural, one{1 day} other{{text} days}}",
+  "@dayUnit": {
+    "description": "Number of days",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "quranContinue": "Continue reading",
+  "@quranContinue": {
+    "description": "Opens the reader at the last position"
+  },
+  "quranStart": "Start reading",
+  "@quranStart": {
+    "description": "Opens the reader at the first ayah"
+  },
+  "quranStartHint": "Your place is saved as you read.",
+  "@quranStartHint": {
+    "description": "Shown before the first reading"
+  },
+  "quranAyah": "Ayah {number}",
+  "@quranAyah": {
+    "description": "An ayah number",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quranPage": "Page {number}",
+  "@quranPage": {
+    "description": "A page number of the mushaf",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quranJuz": "Juz {number}",
+  "@quranJuz": {
+    "description": "A juz number",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quranPlace": "{surah} {ayah}",
+  "@quranPlace": {
+    "description": "A surah name with an ayah number",
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "String"
+      }
+    }
+  },
+  "quranPlaceLine": "{first} · {second}",
+  "@quranPlaceLine": {
+    "description": "Two short facts beside each other",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "quranSurahs": "Surahs",
+  "@quranSurahs": {
+    "description": "List of surahs"
+  },
+  "quranJuzs": "Juz",
+  "@quranJuzs": {
+    "description": "List of juz"
+  },
+  "quranBookmarks": "Bookmarks",
+  "@quranBookmarks": {
+    "description": "List of bookmarked ayahs"
+  },
+  "quranMeccan": "Meccan",
+  "@quranMeccan": {
+    "description": "Surah revealed in Makkah"
+  },
+  "quranMedinan": "Medinan",
+  "@quranMedinan": {
+    "description": "Surah revealed in Madinah"
+  },
+  "quranSearch": "Search surahs",
+  "@quranSearch": {
+    "description": "Search field above the surah list"
+  },
+  "quranNoResults": "No surah matches your search.",
+  "@quranNoResults": {
+    "description": "Empty search result"
+  },
+  "quranNoBookmarks": "No bookmarks yet. Tap the bookmark below an open page to save your place.",
+  "@quranNoBookmarks": {
+    "description": "Empty bookmark list"
+  },
+  "quranAddBookmark": "Bookmark this ayah",
+  "@quranAddBookmark": {
+    "description": "Reader button"
+  },
+  "quranRemoveBookmark": "Remove bookmark",
+  "@quranRemoveBookmark": {
+    "description": "Reader button and bookmark list"
+  },
+  "quranPreviousAyah": "Previous ayah",
+  "@quranPreviousAyah": {
+    "description": "Reader button"
+  },
+  "quranNextAyah": "Next ayah",
+  "@quranNextAyah": {
+    "description": "Reader button"
+  },
+  "quranGoTo": "Go to ayah",
+  "@quranGoTo": {
+    "description": "Opens a surah and ayah selection"
+  },
+  "quranOpen": "Open",
+  "@quranOpen": {
+    "description": "Opens the selected ayah"
+  },
+  "quranMarkRead": "Record reading up to here",
+  "@quranMarkRead": {
+    "description": "Reader button that opens the khatm recording page"
+  },
+  "fieldSurah": "Surah",
+  "@fieldSurah": {
+    "description": "Selects a surah"
+  },
+  "fieldAyah": "Ayah",
+  "@fieldAyah": {
+    "description": "Number field for an ayah"
+  },
+  "errorAyah": "Enter an ayah from 1 to {max}.",
+  "@errorAyah": {
+    "description": "The ayah does not exist in the surah",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "quranSource": "About the Quran text",
+  "@quranSource": {
+    "description": "Page with source and licence"
+  },
+  "quranSourceIntro": "This text is an unchanged copy from the Tanzil Project. It is stored in the app and works without internet.",
+  "@quranSourceIntro": {
+    "description": "Explains the source"
+  },
+  "quranSourceEdition": "Edition",
+  "@quranSourceEdition": {
+    "description": "Edition of the Quran text"
+  },
+  "quranSourceLicense": "Licence",
+  "@quranSourceLicense": {
+    "description": "Licence of the Quran text"
+  },
+  "quranSourcePages": "Pages and juz",
+  "@quranSourcePages": {
+    "description": "Origin of the page numbers"
+  },
+  "quranSourcePagesValue": "{layout}, from the Tanzil metadata (CC BY)",
+  "@quranSourcePagesValue": {
+    "description": "Origin of the page numbers",
+    "placeholders": {
+      "layout": {
+        "type": "String"
+      }
+    }
+  },
+  "quranSourceFont": "Font",
+  "@quranSourceFont": {
+    "description": "Font of the Quran text"
+  },
+  "quranSourceLink": "Open tanzil.net",
+  "@quranSourceLink": {
+    "description": "Link to the source"
+  },
+  "quranSourceLinkFailed": "The page could not be opened. Visit {url}",
+  "@quranSourceLinkFailed": {
+    "description": "Shown when no browser opens",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "quranSourceNotice": "Copyright notice",
+  "@quranSourceNotice": {
+    "description": "Heading above the original notice"
+  },
+  "openSourceLicenses": "All licences",
+  "@openSourceLicenses": {
+    "description": "Opens the licence list"
+  },
+  "khatm": "Khatm journey",
+  "@khatm": {
+    "description": "A reading of the whole Quran"
+  },
+  "khatmDefaultTitle": "Khatm al-Quran",
+  "@khatmDefaultTitle": {
+    "description": "Suggested name of a new journey"
+  },
+  "khatmIntro": "Read the whole Quran by a date you choose.",
+  "@khatmIntro": {
+    "description": "Invites to start a journey"
+  },
+  "khatmStart": "Start a journey",
+  "@khatmStart": {
+    "description": "Opens the form or saves it"
+  },
+  "khatmNew": "New journey",
+  "@khatmNew": {
+    "description": "Title of the form"
+  },
+  "khatmEdit": "Edit journey",
+  "@khatmEdit": {
+    "description": "Title of the form"
+  },
+  "khatmName": "Name",
+  "@khatmName": {
+    "description": "Name field"
+  },
+  "khatmStartDate": "Start date",
+  "@khatmStartDate": {
+    "description": "Start date"
+  },
+  "khatmTargetDate": "Target date",
+  "@khatmTargetDate": {
+    "description": "Target date"
+  },
+  "khatmPerDay": "About {pages} a day",
+  "@khatmPerDay": {
+    "description": "Daily portion",
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmPerDayFor": "For {days}, to finish {pages}",
+  "@khatmPerDayFor": {
+    "description": "Explains the daily portion",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmErrorTitle": "Enter a name of up to {max} characters.",
+  "@khatmErrorTitle": {
+    "description": "Enter a name of up to {max} characters.",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmErrorOrder": "The target date must not be before the start date.",
+  "@khatmErrorOrder": {
+    "description": "The target date must not be before the start date."
+  },
+  "khatmErrorPast": "The target date has already passed.",
+  "@khatmErrorPast": {
+    "description": "The target date has already passed."
+  },
+  "khatmErrorActive": "Only one journey can be active. Pause or complete the current one first.",
+  "@khatmErrorActive": {
+    "description": "Only one journey can be active. Pause or complete the current one first."
+  },
+  "khatmPaused": "Paused",
+  "@khatmPaused": {
+    "description": "Journey status"
+  },
+  "khatmNotStarted": "Starts {date}",
+  "@khatmNotStarted": {
+    "description": "Journey status",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmAhead": "Ahead of plan",
+  "@khatmAhead": {
+    "description": "Journey status"
+  },
+  "khatmOnTrack": "On track",
+  "@khatmOnTrack": {
+    "description": "Journey status"
+  },
+  "khatmBehind": "Behind plan",
+  "@khatmBehind": {
+    "description": "Journey status"
+  },
+  "khatmOverdue": "Target date passed",
+  "@khatmOverdue": {
+    "description": "Journey status"
+  },
+  "khatmToday": "Today’s reading",
+  "@khatmToday": {
+    "description": "Heading"
+  },
+  "khatmReadUpTo": "Read up to {place}",
+  "@khatmReadUpTo": {
+    "description": "Goal of today",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmTodayDone": "Today’s reading is done",
+  "@khatmTodayDone": {
+    "description": "Today’s reading is done"
+  },
+  "khatmTodayAmount": "{read} of {goal} read today",
+  "@khatmTodayAmount": {
+    "description": "{read} of {goal} read today",
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmRecord": "Record reading",
+  "@khatmRecord": {
+    "description": "Button and page title"
+  },
+  "khatmRecordHint": "Choose the last ayah you finished. Opening or scrolling pages never changes your journey.",
+  "@khatmRecordHint": {
+    "description": "Choose the last ayah you finished. Opening or scrolling pages never changes your journey."
+  },
+  "khatmRecordFrom": "From {place}",
+  "@khatmRecordFrom": {
+    "description": "Start of the reading",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmRecordTo": "To {place}",
+  "@khatmRecordTo": {
+    "description": "End of the reading",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmRecordAlready": "You have already recorded up to {place}.",
+  "@khatmRecordAlready": {
+    "description": "You have already recorded up to {place}.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmRecordFinishes": "This completes your journey.",
+  "@khatmRecordFinishes": {
+    "description": "This completes your journey."
+  },
+  "khatmRecordConfirm": "I have read this",
+  "@khatmRecordConfirm": {
+    "description": "Confirms the reading"
+  },
+  "khatmRecorded": "Reading recorded.",
+  "@khatmRecorded": {
+    "description": "Reading recorded."
+  },
+  "khatmCompletedMessage": "You have completed your khatm. May Allah accept it.",
+  "@khatmCompletedMessage": {
+    "description": "You have completed your khatm. May Allah accept it."
+  },
+  "khatmNotActive": "This journey is not active now.",
+  "@khatmNotActive": {
+    "description": "This journey is not active now."
+  },
+  "khatmPause": "Pause journey",
+  "@khatmPause": {
+    "description": "Pause journey"
+  },
+  "khatmResume": "Resume journey",
+  "@khatmResume": {
+    "description": "Resume journey"
+  },
+  "khatmPausedHint": "Your progress and history are kept. Resume when you are ready.",
+  "@khatmPausedHint": {
+    "description": "Your progress and history are kept. Resume when you are ready."
+  },
+  "khatmComplete": "Complete journey",
+  "@khatmComplete": {
+    "description": "Complete journey"
+  },
+  "khatmCompleteTitle": "Complete this journey?",
+  "@khatmCompleteTitle": {
+    "description": "Complete this journey?"
+  },
+  "khatmCompleteMessage": "This records the remaining {pages} as read today. It cannot be undone.",
+  "@khatmCompleteMessage": {
+    "description": "This records the remaining {pages} as read today. It cannot be undone.",
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmUndo": "Undo last reading",
+  "@khatmUndo": {
+    "description": "Undo last reading"
+  },
+  "khatmUndoTitle": "Undo the last reading?",
+  "@khatmUndoTitle": {
+    "description": "Undo the last reading?"
+  },
+  "khatmUndoMessage": "The reading from {from} to {to} is removed from your history, and the journey goes back to where it was before.",
+  "@khatmUndoMessage": {
+    "description": "The reading from {from} to {to} is removed from your history, and the journey goes back to where it was before.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmProgress": "Progress",
+  "@khatmProgress": {
+    "description": "Progress"
+  },
+  "khatmRemaining": "Remaining",
+  "@khatmRemaining": {
+    "description": "Remaining"
+  },
+  "khatmDaysLeft": "Days left",
+  "@khatmDaysLeft": {
+    "description": "Days left"
+  },
+  "khatmExpected": "At your pace",
+  "@khatmExpected": {
+    "description": "Estimated end date"
+  },
+  "khatmExpectedUnknown": "After your first reading",
+  "@khatmExpectedUnknown": {
+    "description": "No estimate yet"
+  },
+  "khatmCompletedOn": "Last reading",
+  "@khatmCompletedOn": {
+    "description": "Date of the last reading"
+  },
+  "khatmWeek": "Last 7 days",
+  "@khatmWeek": {
+    "description": "Heading of the graph"
+  },
+  "khatmAmountOnDate": "{date}: {pages}",
+  "@khatmAmountOnDate": {
+    "description": "Screen reader text for one bar",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmRecent": "Recent readings",
+  "@khatmRecent": {
+    "description": "Recent readings"
+  },
+  "khatmSeeAll": "See all",
+  "@khatmSeeAll": {
+    "description": "See all"
+  },
+  "khatmHistory": "Reading history",
+  "@khatmHistory": {
+    "description": "Reading history"
+  },
+  "khatmHistoryEmpty": "No reading recorded yet.",
+  "@khatmHistoryEmpty": {
+    "description": "No reading recorded yet."
+  },
+  "khatmRange": "{from} – {to}",
+  "@khatmRange": {
+    "description": "From one place to another",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmJourneys": "Khatm journeys",
+  "@khatmJourneys": {
+    "description": "Khatm journeys"
+  },
+  "khatmCurrent": "Current",
+  "@khatmCurrent": {
+    "description": "Current"
+  },
+  "khatmCompletedList": "Completed",
+  "@khatmCompletedList": {
+    "description": "Completed"
+  },
+  "khatmPercentRead": "{percent} read",
+  "@khatmPercentRead": {
+    "description": "{percent} read",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
   }
 }

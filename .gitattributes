@@ -1,0 +1,2 @@
+# Tanzil's terms allow only unchanged copies, so Git must not convert these.
+assets/quran/*.xml -text

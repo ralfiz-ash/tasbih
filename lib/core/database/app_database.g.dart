@@ -2897,6 +2897,307 @@ class KhatmReadingRecordsCompanion
   }
 }
 
+class $QuranBookmarksTable extends QuranBookmarks
+    with TableInfo<$QuranBookmarksTable, QuranBookmarkRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $QuranBookmarksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _surahMeta = const VerificationMeta('surah');
+  @override
+  late final GeneratedColumn<int> surah = GeneratedColumn<int>(
+    'surah',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ayahMeta = const VerificationMeta('ayah');
+  @override
+  late final GeneratedColumn<int> ayah = GeneratedColumn<int>(
+    'ayah',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, surah, ayah, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'quran_bookmarks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<QuranBookmarkRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('surah')) {
+      context.handle(
+        _surahMeta,
+        surah.isAcceptableOrUnknown(data['surah']!, _surahMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_surahMeta);
+    }
+    if (data.containsKey('ayah')) {
+      context.handle(
+        _ayahMeta,
+        ayah.isAcceptableOrUnknown(data['ayah']!, _ayahMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ayahMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {surah, ayah},
+  ];
+  @override
+  QuranBookmarkRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return QuranBookmarkRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      surah: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}surah'],
+      )!,
+      ayah: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ayah'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $QuranBookmarksTable createAlias(String alias) {
+    return $QuranBookmarksTable(attachedDatabase, alias);
+  }
+}
+
+class QuranBookmarkRow extends DataClass
+    implements Insertable<QuranBookmarkRow> {
+  final int id;
+  final int surah;
+  final int ayah;
+  final DateTime createdAt;
+  const QuranBookmarkRow({
+    required this.id,
+    required this.surah,
+    required this.ayah,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['surah'] = Variable<int>(surah);
+    map['ayah'] = Variable<int>(ayah);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  QuranBookmarksCompanion toCompanion(bool nullToAbsent) {
+    return QuranBookmarksCompanion(
+      id: Value(id),
+      surah: Value(surah),
+      ayah: Value(ayah),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory QuranBookmarkRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return QuranBookmarkRow(
+      id: serializer.fromJson<int>(json['id']),
+      surah: serializer.fromJson<int>(json['surah']),
+      ayah: serializer.fromJson<int>(json['ayah']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'surah': serializer.toJson<int>(surah),
+      'ayah': serializer.toJson<int>(ayah),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  QuranBookmarkRow copyWith({
+    int? id,
+    int? surah,
+    int? ayah,
+    DateTime? createdAt,
+  }) => QuranBookmarkRow(
+    id: id ?? this.id,
+    surah: surah ?? this.surah,
+    ayah: ayah ?? this.ayah,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  QuranBookmarkRow copyWithCompanion(QuranBookmarksCompanion data) {
+    return QuranBookmarkRow(
+      id: data.id.present ? data.id.value : this.id,
+      surah: data.surah.present ? data.surah.value : this.surah,
+      ayah: data.ayah.present ? data.ayah.value : this.ayah,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('QuranBookmarkRow(')
+          ..write('id: $id, ')
+          ..write('surah: $surah, ')
+          ..write('ayah: $ayah, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, surah, ayah, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is QuranBookmarkRow &&
+          other.id == this.id &&
+          other.surah == this.surah &&
+          other.ayah == this.ayah &&
+          other.createdAt == this.createdAt);
+}
+
+class QuranBookmarksCompanion extends UpdateCompanion<QuranBookmarkRow> {
+  final Value<int> id;
+  final Value<int> surah;
+  final Value<int> ayah;
+  final Value<DateTime> createdAt;
+  const QuranBookmarksCompanion({
+    this.id = const Value.absent(),
+    this.surah = const Value.absent(),
+    this.ayah = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  QuranBookmarksCompanion.insert({
+    this.id = const Value.absent(),
+    required int surah,
+    required int ayah,
+    required DateTime createdAt,
+  }) : surah = Value(surah),
+       ayah = Value(ayah),
+       createdAt = Value(createdAt);
+  static Insertable<QuranBookmarkRow> custom({
+    Expression<int>? id,
+    Expression<int>? surah,
+    Expression<int>? ayah,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (surah != null) 'surah': surah,
+      if (ayah != null) 'ayah': ayah,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  QuranBookmarksCompanion copyWith({
+    Value<int>? id,
+    Value<int>? surah,
+    Value<int>? ayah,
+    Value<DateTime>? createdAt,
+  }) {
+    return QuranBookmarksCompanion(
+      id: id ?? this.id,
+      surah: surah ?? this.surah,
+      ayah: ayah ?? this.ayah,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (surah.present) {
+      map['surah'] = Variable<int>(surah.value);
+    }
+    if (ayah.present) {
+      map['ayah'] = Variable<int>(ayah.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('QuranBookmarksCompanion(')
+          ..write('id: $id, ')
+          ..write('surah: $surah, ')
+          ..write('ayah: $ayah, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $ReminderSettingsTable extends ReminderSettings
     with TableInfo<$ReminderSettingsTable, ReminderSettingRow> {
   @override
@@ -3704,6 +4005,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $KhatmJourneysTable khatmJourneys = $KhatmJourneysTable(this);
   late final $KhatmReadingRecordsTable khatmReadingRecords =
       $KhatmReadingRecordsTable(this);
+  late final $QuranBookmarksTable quranBookmarks = $QuranBookmarksTable(this);
   late final $ReminderSettingsTable reminderSettings = $ReminderSettingsTable(
     this,
   );
@@ -3730,6 +4032,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     dhikrPresets,
     khatmJourneys,
     khatmReadingRecords,
+    quranBookmarks,
     reminderSettings,
     appPreferences,
     idxDhikrDailyRecordsLocalDate,
@@ -5661,6 +5964,196 @@ typedef $$KhatmReadingRecordsTableProcessedTableManager =
       KhatmReadingRecordRow,
       PrefetchHooks Function({bool journeyId})
     >;
+typedef $$QuranBookmarksTableCreateCompanionBuilder =
+    QuranBookmarksCompanion Function({
+      Value<int> id,
+      required int surah,
+      required int ayah,
+      required DateTime createdAt,
+    });
+typedef $$QuranBookmarksTableUpdateCompanionBuilder =
+    QuranBookmarksCompanion Function({
+      Value<int> id,
+      Value<int> surah,
+      Value<int> ayah,
+      Value<DateTime> createdAt,
+    });
+
+class $$QuranBookmarksTableFilterComposer
+    extends Composer<_$AppDatabase, $QuranBookmarksTable> {
+  $$QuranBookmarksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get surah => $composableBuilder(
+    column: $table.surah,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get ayah => $composableBuilder(
+    column: $table.ayah,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$QuranBookmarksTableOrderingComposer
+    extends Composer<_$AppDatabase, $QuranBookmarksTable> {
+  $$QuranBookmarksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get surah => $composableBuilder(
+    column: $table.surah,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get ayah => $composableBuilder(
+    column: $table.ayah,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$QuranBookmarksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $QuranBookmarksTable> {
+  $$QuranBookmarksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get surah =>
+      $composableBuilder(column: $table.surah, builder: (column) => column);
+
+  GeneratedColumn<int> get ayah =>
+      $composableBuilder(column: $table.ayah, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$QuranBookmarksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $QuranBookmarksTable,
+          QuranBookmarkRow,
+          $$QuranBookmarksTableFilterComposer,
+          $$QuranBookmarksTableOrderingComposer,
+          $$QuranBookmarksTableAnnotationComposer,
+          $$QuranBookmarksTableCreateCompanionBuilder,
+          $$QuranBookmarksTableUpdateCompanionBuilder,
+          (
+            QuranBookmarkRow,
+            BaseReferences<
+              _$AppDatabase,
+              $QuranBookmarksTable,
+              QuranBookmarkRow
+            >,
+          ),
+          QuranBookmarkRow,
+          PrefetchHooks Function()
+        > {
+  $$QuranBookmarksTableTableManager(
+    _$AppDatabase db,
+    $QuranBookmarksTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$QuranBookmarksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$QuranBookmarksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$QuranBookmarksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> surah = const Value.absent(),
+                Value<int> ayah = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => QuranBookmarksCompanion(
+                id: id,
+                surah: surah,
+                ayah: ayah,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int surah,
+                required int ayah,
+                required DateTime createdAt,
+              }) => QuranBookmarksCompanion.insert(
+                id: id,
+                surah: surah,
+                ayah: ayah,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$QuranBookmarksTable, QuranBookmarkRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $QuranBookmarksTable,
+                    QuranBookmarkRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$QuranBookmarksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $QuranBookmarksTable,
+      QuranBookmarkRow,
+      $$QuranBookmarksTableFilterComposer,
+      $$QuranBookmarksTableOrderingComposer,
+      $$QuranBookmarksTableAnnotationComposer,
+      $$QuranBookmarksTableCreateCompanionBuilder,
+      $$QuranBookmarksTableUpdateCompanionBuilder,
+      (
+        QuranBookmarkRow,
+        BaseReferences<_$AppDatabase, $QuranBookmarksTable, QuranBookmarkRow>,
+      ),
+      QuranBookmarkRow,
+      PrefetchHooks Function()
+    >;
 typedef $$ReminderSettingsTableCreateCompanionBuilder =
     ReminderSettingsCompanion Function({
       Value<int> id,
@@ -6132,6 +6625,8 @@ class $AppDatabaseManager {
       $$KhatmJourneysTableTableManager(_db, _db.khatmJourneys);
   $$KhatmReadingRecordsTableTableManager get khatmReadingRecords =>
       $$KhatmReadingRecordsTableTableManager(_db, _db.khatmReadingRecords);
+  $$QuranBookmarksTableTableManager get quranBookmarks =>
+      $$QuranBookmarksTableTableManager(_db, _db.quranBookmarks);
   $$ReminderSettingsTableTableManager get reminderSettings =>
       $$ReminderSettingsTableTableManager(_db, _db.reminderSettings);
   $$AppPreferencesTableTableManager get appPreferences =>

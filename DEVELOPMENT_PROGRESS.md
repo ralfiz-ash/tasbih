@@ -7,10 +7,11 @@ Each phase starts only after the previous one is approved.
 | 0 | Project foundation | Done |
 | 1 | Database, core infrastructure and Hijri calendar | Done |
 | 2 | Dhikr module and app design | Approved 2026-12-29 |
-| 3 | Dhikr history, daily summary and analytics | Built, awaiting approval |
+| 3 | Dhikr history, daily summary and analytics | Approved 2026-12-30 |
+| 4 | Quran reader and Khatm al-Quran journeys | Approved 2026-12-30 |
 
-Later phases are agreed one at a time. Modules still to build: Quran, Khatm,
-detailed analytics, announcements, reminders and home screen widgets.
+Later phases are agreed one at a time. Modules still to build:
+reminders, announcements, home screen widgets and detailed analytics.
 
 ## Phase 0: foundation (2026-12-24)
 
@@ -168,6 +169,43 @@ Limitations:
 - The 7 and 30 day goals always cover the full range, so new users start low.
 - A phone that changes its time zone while the app stays open shows the new day when
   the app is resumed or at the next midnight. Counts always use the right day.
+
+## Phase 4: Quran reader and Khatm (2026-12-30)
+
+Done:
+
+- Quran tab: continue reading, khatm summary, surahs, juz, bookmarks and surah search
+- Reader by mushaf page, with going to any ayah, bookmarks and the last position
+- Khatm journeys: create, edit, pause, resume, complete, record and undo a reading
+- Khatm dashboard, list of journeys and reading history
+- Tanzil text and metadata bundled unchanged; source and licence shown in the app
+- Database version 3 (Quran bookmarks), with a tested migration
+
+Content source, licences and calculations are in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+Checks:
+
+| Check | Result |
+| --- | --- |
+| `dart run build_runner build` | Succeeded |
+| `dart format .` | Clean |
+| `flutter analyze` | No issues |
+| `flutter test` | 225 passed |
+| Quran files | Checksums, 114 surahs and 6,236 ayahs match the source |
+| Screens rendered in light, dark, landscape, and on a small phone with double text size | Reviewed, problems fixed |
+| Android debug build | Succeeded |
+| iOS simulator debug build | Succeeded |
+| Run on a device or simulator | Not done; left to the project owner |
+
+Limitations:
+
+- Line breaks differ from the printed mushaf.
+- No translation, transliteration, tafsir or audio.
+- The text size follows the phone's setting; the reader has no control of its own.
+- Readings are always recorded for today and in order. A missed day cannot be added
+  later.
+- One active journey at a time.
+- No reminders yet.
 
 ## Open items
 

@@ -9,12 +9,12 @@ import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/arabic_text_style.dart';
+import '../../../../core/widgets/progress_ring.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/dhikr_counter.dart';
 import '../../domain/dhikr_counter_overview.dart';
 import '../../domain/goal_progress.dart';
 import '../counter_actions.dart';
-import '../progress_ring.dart';
 
 /// A counter in the list: today's count, its texts and its totals.
 ///
