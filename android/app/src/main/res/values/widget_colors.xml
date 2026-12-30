@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From lib/core/theme. The plain names follow the theme of the phone. -->
+<resources>
+    <color name="widget_card">@color/widget_card_light</color>
+    <color name="widget_text">@color/widget_text_light</color>
+    <color name="widget_muted">@color/widget_muted_light</color>
+    <color name="widget_button_edge">@color/widget_hero_light</color>
+    <color name="widget_hero">@color/widget_hero_light</color>
+
+    <color name="widget_card_light">#FFFFFF</color>
+    <color name="widget_text_light">#1A1128</color>
+    <color name="widget_muted_light">#5F5C6B</color>
+    <color name="widget_hero_light">#1A1128</color>
+
+    <color name="widget_card_dark">#1D1C23</color>
+    <color name="widget_text_dark">#F2F1F5</color>
+    <color name="widget_muted_dark">#ABA8B5</color>
+    <color name="widget_hero_dark">#20163A</color>
+
+    <color name="widget_violet">#7B5CF0</color>
+    <color name="widget_gold">#F9CF3A</color>
+    <color name="widget_gold_end">#EB8F1E</color>
+    <color name="widget_track">#33808090</color>
+</resources>

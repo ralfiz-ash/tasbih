@@ -10,7 +10,7 @@ Each phase starts only after the previous one is approved.
 | 3 | Dhikr history, daily summary and analytics | Approved 2026-12-30 |
 | 4 | Quran reader and Khatm al-Quran journeys | Approved 2026-12-30 |
 | 5 to 7 | Reminders, detailed analytics, announcements | Skipped for now |
-| 8 | Android and iOS home screen widgets | Built 2026-12-30, waiting for review |
+| 8 | Android and iOS home screen widgets | Approved 2026-12-30 |
 
 Later phases are agreed one at a time. Modules still to build:
 reminders, announcements and detailed analytics.

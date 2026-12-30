@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_dhikr">الذكر</string>
+    <string name="widget_dhikr_description">يعرض ذكرًا وعدده، ويعدّ بلمسة واحدة.</string>
+    <string name="widget_quran">القرآن</string>
+    <string name="widget_quran_description">تابع القراءة من حيث توقفت، مع تقدم ختمتك.</string>
+    <string name="widget_choose">اختر ذكرًا</string>
+    <string name="widget_show_arabic">عرض النص العربي</string>
+    <string name="widget_open_app">افتح تسبيح لإعداد هذه الأداة.</string>
+    <string name="widget_no_dhikr">أضف ذكرًا في تسبيح أولًا. المس لفتح التطبيق.</string>
+</resources>

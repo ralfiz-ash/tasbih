@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_card">@color/widget_card_dark</color>
+    <color name="widget_text">@color/widget_text_dark</color>
+    <color name="widget_muted">@color/widget_muted_dark</color>
+    <color name="widget_button_edge">@color/widget_violet</color>
+    <color name="widget_hero">@color/widget_hero_dark</color>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_dhikr">Dhikr</string>
+    <string name="widget_dhikr_description">Shows a dhikr with its counts, and counts with one tap.</string>
+    <string name="widget_quran">Quran</string>
+    <string name="widget_quran_description">Continue reading where you stopped, with your khatm progress.</string>
+    <string name="widget_choose">Choose a dhikr</string>
+    <string name="widget_show_arabic">Show the Arabic text</string>
+    <string name="widget_open_app">Open Tasbih to set up this widget.</string>
+    <string name="widget_no_dhikr">Add a dhikr in Tasbih first. Tap to open the app.</string>
+
+    <!-- Shown only in the widget picker. -->
+    <string name="widget_sample_title" translatable="false">SubhanAllah</string>
+    <string name="widget_sample_arabic" translatable="false">سُبْحَانَ اللَّهِ</string>
+    <string name="widget_sample_total" translatable="false">1,250</string>
+    <string name="widget_sample_today" translatable="false">20 / 33</string>
+    <string name="widget_sample_place" translatable="false">Al-Baqara 255</string>
+</resources>

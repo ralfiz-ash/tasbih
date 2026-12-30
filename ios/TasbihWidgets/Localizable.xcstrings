@@ -1,0 +1,96 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Choose a dhikr": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر ذكرًا"
+          }
+        }
+      }
+    },
+    "Continue reading where you stopped, with your khatm progress.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تابع القراءة من حيث توقفت، مع تقدم ختمتك."
+          }
+        }
+      }
+    },
+    "Count once": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدّ مرة"
+          }
+        }
+      }
+    },
+    "Dhikr": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الذكر"
+          }
+        }
+      }
+    },
+    "Open Tasbih to set up this widget.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح تسبيح لإعداد هذه الأداة."
+          }
+        }
+      }
+    },
+    "Quran": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القرآن"
+          }
+        }
+      }
+    },
+    "Show the Arabic text": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض النص العربي"
+          }
+        }
+      }
+    },
+    "Shows a dhikr with its counts, and counts with one tap.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض ذكرًا وعدده، ويعدّ بلمسة واحدة."
+          }
+        }
+      }
+    },
+    "Shows the dhikr you used last. Tap to open it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض آخر ذكر استخدمته. المس لفتحه."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
