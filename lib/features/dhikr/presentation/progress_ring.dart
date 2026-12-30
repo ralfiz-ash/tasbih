@@ -4,7 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 
-/// Paints a golden ring around [child], filled up to [fraction].
+/// Paints a ring around [child], filled up to [fraction] in a shade from yellow to
+/// deep orange.
 class ProgressRing extends StatelessWidget {
   const ProgressRing({
     required this.fraction,
@@ -46,6 +47,9 @@ class _RingPainter extends CustomPainter {
     required this.clockwise,
   });
 
+  /// The shade at the tip, deeper than the brand orange.
+  static const _tip = Color(0xFFE2641B);
+
   final double fraction;
   final double width;
   final Color start;
@@ -74,18 +78,39 @@ class _RingPainter extends CustomPainter {
     canvas
       ..translate(size.width / 2, size.height / 2)
       ..rotate(-pi / 2)
-      ..translate(-size.width / 2, -size.height / 2)
-      ..drawArc(
-        bounds.deflate(width / 2),
-        0,
-        2 * pi * fraction,
+      ..translate(-size.width / 2, -size.height / 2);
+
+    final full = fraction >= 1;
+    final sweep = 2 * pi * min(fraction, 1);
+    final line = bounds.deflate(width / 2);
+    canvas.drawArc(
+      line,
+      0,
+      sweep,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = width
+        // The whole shade covers the filled part, however short it is. A full
+        // ring returns to the first colour, so that no seam is visible.
+        ..shader = SweepGradient(
+          endAngle: sweep,
+          colors: full ? [start, end, _tip, end, start] : [start, end, _tip],
+        ).createShader(bounds),
+    );
+    if (!full) {
+      // A rounded tip, while the start stays straight.
+      final tip = line.center + Offset.fromDirection(sweep, line.width / 2);
+      canvas.drawArc(
+        Rect.fromCircle(center: tip, radius: width / 2),
+        // Slightly more than a half, to leave no hairline before it.
+        sweep - 0.08,
+        pi + 0.16,
         false,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = width
-          ..shader = SweepGradient(colors: [start, end]).createShader(bounds),
-      )
-      ..restore();
+        Paint()..color = _tip,
+      );
+    }
+    canvas.restore();
   }
 
   @override

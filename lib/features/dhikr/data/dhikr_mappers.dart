@@ -2,7 +2,6 @@ import '../../../core/database/app_database.dart';
 import '../domain/dhikr_counter.dart';
 import '../domain/dhikr_daily_record.dart';
 import '../domain/dhikr_preset.dart';
-import '../domain/dhikr_session.dart';
 
 extension DhikrCounterMapper on DhikrCounterRow {
   DhikrCounter toEntity() => DhikrCounter(
@@ -29,17 +28,6 @@ extension DhikrDailyRecordMapper on DhikrDailyRecordRow {
     count: count,
     createdAt: createdAt,
     updatedAt: updatedAt,
-  );
-}
-
-extension DhikrSessionMapper on DhikrSessionRow {
-  DhikrSession toEntity() => DhikrSession(
-    id: id,
-    counterId: counterId,
-    startedAt: startedAt,
-    endedAt: endedAt,
-    count: count,
-    createdAt: createdAt,
   );
 }
 

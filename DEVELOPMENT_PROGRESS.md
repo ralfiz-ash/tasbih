@@ -7,6 +7,7 @@ Each phase starts only after the previous one is approved.
 | 0 | Project foundation | Done |
 | 1 | Database, core infrastructure and Hijri calendar | Done |
 | 2 | Dhikr module and app design | Approved 2026-12-29 |
+| 3 | Dhikr history, daily summary and analytics | Built, awaiting approval |
 
 Later phases are agreed one at a time. Modules still to build: Quran, Khatm,
 detailed analytics, announcements, reminders and home screen widgets.
@@ -118,6 +119,55 @@ Limitations:
 - The Quran tab is a placeholder.
 - Vocalized Arabic uses the Damascus font on iOS, because the default misplaces
   vowel marks.
+
+## Phase 3: history, daily tracking and analytics (2026-12-29)
+
+Done:
+
+- History page, opened from Analytics: any day by arrows or date picker, its total,
+  dhikr used and goals reached, and a tile for each dhikr with its count and a small
+  graph of the three days before
+- Analytics gauge for today, 7 days or 30 days, animated, as a percentage or a count
+- Default daily goal in the settings (500 at first)
+- Daily rollover checked for midnight, resuming and time zone changes
+
+Changed after the first review: counting sessions are no longer stored, and the
+separate pages for a day and for one dhikr are gone. The database is at version 2, with
+a tested migration.
+
+Changed after the second review:
+
+- The home date starts as Hijri and flips to Gregorian, as in 30 Dec 2025
+- New Dhikr, Undo and Reset are restyled, and the progress ring is a gradient
+- Only a dhikr with a daily goal has a progress ring in the list; others show today's
+  count on a plain tile
+- On the counting screen only the dhikr scrolls, with a scrollbar when it is long.
+  Today's and the overall count always stay visible
+- Counts in the list are never shortened, cut off or split. Totals that do not fit
+  beside the options button get a row of their own. Tested from 999 to 99,999,999, at
+  320 to 800 wide and up to three times the text size
+
+Checks:
+
+| Check | Result |
+| --- | --- |
+| `dart run build_runner build` | Succeeded |
+| `dart format .` | Clean |
+| `flutter analyze` | No issues |
+| `flutter test` | 142 passed |
+| All tests in the time zones Asia/Kolkata, Pacific/Kiritimati and Pacific/Pago_Pago | Passed |
+| Screens rendered in light, dark, English, Arabic, and on a small phone with double text size | Reviewed |
+| Android debug build | Succeeded |
+| iOS simulator debug build | Succeeded |
+| iPhone 16e simulator | Upgraded an existing database without losing a count; checked the gauge, the flip and History. Android not run |
+
+Limitations:
+
+- Past days are compared with the current daily goals. Storing the goal of each day
+  would need a database migration.
+- The 7 and 30 day goals always cover the full range, so new users start low.
+- A phone that changes its time zone while the app stays open shows the new day when
+  the app is resumed or at the next midnight. Counts always use the right day.
 
 ## Open items
 

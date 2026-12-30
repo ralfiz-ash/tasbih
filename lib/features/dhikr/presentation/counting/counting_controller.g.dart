@@ -71,7 +71,7 @@ final class CountingControllerProvider
 }
 
 String _$countingControllerHash() =>
-    r'3b6bba4ae9910b0f0474a3720da814072973be21';
+    r'881107a86ea9812a46512542a90d14507c109764';
 
 /// Runs the counting session of the open counting screen.
 ///

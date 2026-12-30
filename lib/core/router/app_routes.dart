@@ -6,6 +6,8 @@ abstract final class AppRoutes {
   static const analytics = '/analytics';
   static const settings = '/settings';
 
+  static const history = '/history';
+
   static String counter(int id) => '/dhikr/$id';
   static String editCounter(int id) => '/dhikr/$id/edit';
 }

@@ -1,3 +1,5 @@
+import 'goal_progress.dart';
+
 class DhikrCounter {
   const DhikrCounter({
     required this.id,
@@ -48,6 +50,13 @@ class DhikrCounter {
   /// since every change also changes [updatedAt].
   bool get isUntouched =>
       isUnnamed && totalCount == 0 && updatedAt == createdAt;
+
+  /// Progress of [count] towards the daily goal; null while it is disabled.
+  GoalProgress? dailyProgressFor(int count) {
+    final limit = dailyLimit;
+    if (!dailyLimitEnabled || limit == null) return null;
+    return GoalProgress(count: count, goal: limit);
+  }
 
   /// Nullable fields take a function, so that `() => null` clears them.
   DhikrCounter copyWith({

@@ -22,7 +22,6 @@ void main() {
     counterId: id,
     counters: container.read(dhikrCounterRepositoryProvider),
     dailyRecords: container.read(dhikrDailyRecordRepositoryProvider),
-    sessions: container.read(dhikrSessionRepositoryProvider),
     clock: clock.call,
   );
 
@@ -37,15 +36,6 @@ void main() {
           ?.count ??
       0;
 
-  Future<List<int>> sessionCounts(int id) async => [
-    for (final s
-        in await container
-            .read(dhikrSessionRepositoryProvider)
-            .watchForCounter(id)
-            .first)
-      s.count,
-  ];
-
   test('every fast tap counts exactly once', () async {
     final id = await addCounter(container);
     final session = open(id);
@@ -53,7 +43,6 @@ void main() {
 
     expect(await total(id), 50);
     expect(await onDay(id, testToday), 50);
-    expect(await sessionCounts(id), [50]);
   });
 
   test('reports each goal once and counts beyond both', () async {
@@ -99,7 +88,6 @@ void main() {
     expect(await session.undo(), isTrue);
     expect(await total(id), 5);
     expect(await onDay(id, testToday), 5);
-    expect(await sessionCounts(id), [1]);
 
     expect(await session.undo(), isTrue);
     expect(await session.undo(), isFalse);
@@ -132,36 +120,11 @@ void main() {
 
     expect(await total(id), 0);
     expect(await onDay(id, testToday), 2);
-    expect(await sessionCounts(id), [2]);
     expect(await session.undo(), isFalse);
 
     await session.count();
     expect(await total(id), 1);
     expect(await onDay(id, testToday), 3);
-  });
-
-  test('continues an unfinished session of the same day only', () async {
-    final id = await addCounter(container);
-    await open(id).count();
-    final resumed = open(id);
-    await resumed.count();
-    expect(await sessionCounts(id), [2]);
-
-    await resumed.close();
-    expect(
-      await container.read(dhikrSessionRepositoryProvider).getOpen(id),
-      isNull,
-    );
-    await open(id).count();
-    clock.advance(const Duration(days: 1));
-    await open(id).count();
-    expect(await sessionCounts(id), unorderedEquals([2, 1, 1]));
-  });
-
-  test('opening a counter without counting stores no session', () async {
-    final id = await addCounter(container);
-    await open(id).close();
-    expect(await sessionCounts(id), isEmpty);
   });
 
   test('a failed count is reported and does not block the queue', () async {

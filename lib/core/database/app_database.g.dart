@@ -1191,406 +1191,6 @@ class DhikrDailyRecordsCompanion extends UpdateCompanion<DhikrDailyRecordRow> {
   }
 }
 
-class $DhikrSessionsTable extends DhikrSessions
-    with TableInfo<$DhikrSessionsTable, DhikrSessionRow> {
-  @override
-  final GeneratedDatabase attachedDatabase;
-  final String? _alias;
-  $DhikrSessionsTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _idMeta = const VerificationMeta('id');
-  @override
-  late final GeneratedColumn<int> id = GeneratedColumn<int>(
-    'id',
-    aliasedName,
-    false,
-    hasAutoIncrement: true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
-  );
-  static const VerificationMeta _counterIdMeta = const VerificationMeta(
-    'counterId',
-  );
-  @override
-  late final GeneratedColumn<int> counterId = GeneratedColumn<int>(
-    'counter_id',
-    aliasedName,
-    false,
-    type: DriftSqlType.int,
-    requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES dhikr_counters (id) ON DELETE RESTRICT',
-    ),
-  );
-  static const VerificationMeta _startedAtMeta = const VerificationMeta(
-    'startedAt',
-  );
-  @override
-  late final GeneratedColumn<DateTime> startedAt = GeneratedColumn<DateTime>(
-    'started_at',
-    aliasedName,
-    false,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _endedAtMeta = const VerificationMeta(
-    'endedAt',
-  );
-  @override
-  late final GeneratedColumn<DateTime> endedAt = GeneratedColumn<DateTime>(
-    'ended_at',
-    aliasedName,
-    true,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: false,
-  );
-  static const VerificationMeta _countMeta = const VerificationMeta('count');
-  @override
-  late final GeneratedColumn<int> count = GeneratedColumn<int>(
-    'count',
-    aliasedName,
-    false,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    defaultValue: const Constant(0),
-  );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta(
-    'createdAt',
-  );
-  @override
-  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
-    'created_at',
-    aliasedName,
-    false,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: true,
-  );
-  @override
-  List<GeneratedColumn> get $columns => [
-    id,
-    counterId,
-    startedAt,
-    endedAt,
-    count,
-    createdAt,
-  ];
-  @override
-  String get aliasedName => _alias ?? actualTableName;
-  @override
-  String get actualTableName => $name;
-  static const String $name = 'dhikr_sessions';
-  @override
-  VerificationContext validateIntegrity(
-    Insertable<DhikrSessionRow> instance, {
-    bool isInserting = false,
-  }) {
-    final context = VerificationContext();
-    final data = instance.toColumns(true);
-    if (data.containsKey('id')) {
-      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
-    }
-    if (data.containsKey('counter_id')) {
-      context.handle(
-        _counterIdMeta,
-        counterId.isAcceptableOrUnknown(data['counter_id']!, _counterIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_counterIdMeta);
-    }
-    if (data.containsKey('started_at')) {
-      context.handle(
-        _startedAtMeta,
-        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_startedAtMeta);
-    }
-    if (data.containsKey('ended_at')) {
-      context.handle(
-        _endedAtMeta,
-        endedAt.isAcceptableOrUnknown(data['ended_at']!, _endedAtMeta),
-      );
-    }
-    if (data.containsKey('count')) {
-      context.handle(
-        _countMeta,
-        count.isAcceptableOrUnknown(data['count']!, _countMeta),
-      );
-    }
-    if (data.containsKey('created_at')) {
-      context.handle(
-        _createdAtMeta,
-        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_createdAtMeta);
-    }
-    return context;
-  }
-
-  @override
-  Set<GeneratedColumn> get $primaryKey => {id};
-  @override
-  DhikrSessionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
-    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return DhikrSessionRow(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      counterId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}counter_id'],
-      )!,
-      startedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}started_at'],
-      )!,
-      endedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}ended_at'],
-      ),
-      count: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}count'],
-      )!,
-      createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created_at'],
-      )!,
-    );
-  }
-
-  @override
-  $DhikrSessionsTable createAlias(String alias) {
-    return $DhikrSessionsTable(attachedDatabase, alias);
-  }
-}
-
-class DhikrSessionRow extends DataClass implements Insertable<DhikrSessionRow> {
-  final int id;
-  final int counterId;
-  final DateTime startedAt;
-  final DateTime? endedAt;
-  final int count;
-  final DateTime createdAt;
-  const DhikrSessionRow({
-    required this.id,
-    required this.counterId,
-    required this.startedAt,
-    this.endedAt,
-    required this.count,
-    required this.createdAt,
-  });
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    map['id'] = Variable<int>(id);
-    map['counter_id'] = Variable<int>(counterId);
-    map['started_at'] = Variable<DateTime>(startedAt);
-    if (!nullToAbsent || endedAt != null) {
-      map['ended_at'] = Variable<DateTime>(endedAt);
-    }
-    map['count'] = Variable<int>(count);
-    map['created_at'] = Variable<DateTime>(createdAt);
-    return map;
-  }
-
-  DhikrSessionsCompanion toCompanion(bool nullToAbsent) {
-    return DhikrSessionsCompanion(
-      id: Value(id),
-      counterId: Value(counterId),
-      startedAt: Value(startedAt),
-      endedAt: endedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(endedAt),
-      count: Value(count),
-      createdAt: Value(createdAt),
-    );
-  }
-
-  factory DhikrSessionRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return DhikrSessionRow(
-      id: serializer.fromJson<int>(json['id']),
-      counterId: serializer.fromJson<int>(json['counterId']),
-      startedAt: serializer.fromJson<DateTime>(json['startedAt']),
-      endedAt: serializer.fromJson<DateTime?>(json['endedAt']),
-      count: serializer.fromJson<int>(json['count']),
-      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
-    );
-  }
-  @override
-  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
-      'counterId': serializer.toJson<int>(counterId),
-      'startedAt': serializer.toJson<DateTime>(startedAt),
-      'endedAt': serializer.toJson<DateTime?>(endedAt),
-      'count': serializer.toJson<int>(count),
-      'createdAt': serializer.toJson<DateTime>(createdAt),
-    };
-  }
-
-  DhikrSessionRow copyWith({
-    int? id,
-    int? counterId,
-    DateTime? startedAt,
-    Value<DateTime?> endedAt = const Value.absent(),
-    int? count,
-    DateTime? createdAt,
-  }) => DhikrSessionRow(
-    id: id ?? this.id,
-    counterId: counterId ?? this.counterId,
-    startedAt: startedAt ?? this.startedAt,
-    endedAt: endedAt.present ? endedAt.value : this.endedAt,
-    count: count ?? this.count,
-    createdAt: createdAt ?? this.createdAt,
-  );
-  DhikrSessionRow copyWithCompanion(DhikrSessionsCompanion data) {
-    return DhikrSessionRow(
-      id: data.id.present ? data.id.value : this.id,
-      counterId: data.counterId.present ? data.counterId.value : this.counterId,
-      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
-      endedAt: data.endedAt.present ? data.endedAt.value : this.endedAt,
-      count: data.count.present ? data.count.value : this.count,
-      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
-    );
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('DhikrSessionRow(')
-          ..write('id: $id, ')
-          ..write('counterId: $counterId, ')
-          ..write('startedAt: $startedAt, ')
-          ..write('endedAt: $endedAt, ')
-          ..write('count: $count, ')
-          ..write('createdAt: $createdAt')
-          ..write(')'))
-        .toString();
-  }
-
-  @override
-  int get hashCode =>
-      Object.hash(id, counterId, startedAt, endedAt, count, createdAt);
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is DhikrSessionRow &&
-          other.id == this.id &&
-          other.counterId == this.counterId &&
-          other.startedAt == this.startedAt &&
-          other.endedAt == this.endedAt &&
-          other.count == this.count &&
-          other.createdAt == this.createdAt);
-}
-
-class DhikrSessionsCompanion extends UpdateCompanion<DhikrSessionRow> {
-  final Value<int> id;
-  final Value<int> counterId;
-  final Value<DateTime> startedAt;
-  final Value<DateTime?> endedAt;
-  final Value<int> count;
-  final Value<DateTime> createdAt;
-  const DhikrSessionsCompanion({
-    this.id = const Value.absent(),
-    this.counterId = const Value.absent(),
-    this.startedAt = const Value.absent(),
-    this.endedAt = const Value.absent(),
-    this.count = const Value.absent(),
-    this.createdAt = const Value.absent(),
-  });
-  DhikrSessionsCompanion.insert({
-    this.id = const Value.absent(),
-    required int counterId,
-    required DateTime startedAt,
-    this.endedAt = const Value.absent(),
-    this.count = const Value.absent(),
-    required DateTime createdAt,
-  }) : counterId = Value(counterId),
-       startedAt = Value(startedAt),
-       createdAt = Value(createdAt);
-  static Insertable<DhikrSessionRow> custom({
-    Expression<int>? id,
-    Expression<int>? counterId,
-    Expression<DateTime>? startedAt,
-    Expression<DateTime>? endedAt,
-    Expression<int>? count,
-    Expression<DateTime>? createdAt,
-  }) {
-    return RawValuesInsertable({
-      if (id != null) 'id': id,
-      if (counterId != null) 'counter_id': counterId,
-      if (startedAt != null) 'started_at': startedAt,
-      if (endedAt != null) 'ended_at': endedAt,
-      if (count != null) 'count': count,
-      if (createdAt != null) 'created_at': createdAt,
-    });
-  }
-
-  DhikrSessionsCompanion copyWith({
-    Value<int>? id,
-    Value<int>? counterId,
-    Value<DateTime>? startedAt,
-    Value<DateTime?>? endedAt,
-    Value<int>? count,
-    Value<DateTime>? createdAt,
-  }) {
-    return DhikrSessionsCompanion(
-      id: id ?? this.id,
-      counterId: counterId ?? this.counterId,
-      startedAt: startedAt ?? this.startedAt,
-      endedAt: endedAt ?? this.endedAt,
-      count: count ?? this.count,
-      createdAt: createdAt ?? this.createdAt,
-    );
-  }
-
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    if (id.present) {
-      map['id'] = Variable<int>(id.value);
-    }
-    if (counterId.present) {
-      map['counter_id'] = Variable<int>(counterId.value);
-    }
-    if (startedAt.present) {
-      map['started_at'] = Variable<DateTime>(startedAt.value);
-    }
-    if (endedAt.present) {
-      map['ended_at'] = Variable<DateTime>(endedAt.value);
-    }
-    if (count.present) {
-      map['count'] = Variable<int>(count.value);
-    }
-    if (createdAt.present) {
-      map['created_at'] = Variable<DateTime>(createdAt.value);
-    }
-    return map;
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('DhikrSessionsCompanion(')
-          ..write('id: $id, ')
-          ..write('counterId: $counterId, ')
-          ..write('startedAt: $startedAt, ')
-          ..write('endedAt: $endedAt, ')
-          ..write('count: $count, ')
-          ..write('createdAt: $createdAt')
-          ..write(')'))
-        .toString();
-  }
-}
-
 class $DhikrPresetsTable extends DhikrPresets
     with TableInfo<$DhikrPresetsTable, DhikrPresetRow> {
   @override
@@ -4100,7 +3700,6 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $DhikrCountersTable dhikrCounters = $DhikrCountersTable(this);
   late final $DhikrDailyRecordsTable dhikrDailyRecords =
       $DhikrDailyRecordsTable(this);
-  late final $DhikrSessionsTable dhikrSessions = $DhikrSessionsTable(this);
   late final $DhikrPresetsTable dhikrPresets = $DhikrPresetsTable(this);
   late final $KhatmJourneysTable khatmJourneys = $KhatmJourneysTable(this);
   late final $KhatmReadingRecordsTable khatmReadingRecords =
@@ -4112,10 +3711,6 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final Index idxDhikrDailyRecordsLocalDate = Index(
     'idx_dhikr_daily_records_local_date',
     'CREATE INDEX idx_dhikr_daily_records_local_date ON dhikr_daily_records (local_date)',
-  );
-  late final Index idxDhikrSessionsCounterStarted = Index(
-    'idx_dhikr_sessions_counter_started',
-    'CREATE INDEX idx_dhikr_sessions_counter_started ON dhikr_sessions (counter_id, started_at)',
   );
   late final Index idxKhatmReadingRecordsJourneyDate = Index(
     'idx_khatm_reading_records_journey_date',
@@ -4132,14 +3727,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     dhikrCounters,
     dhikrDailyRecords,
-    dhikrSessions,
     dhikrPresets,
     khatmJourneys,
     khatmReadingRecords,
     reminderSettings,
     appPreferences,
     idxDhikrDailyRecordsLocalDate,
-    idxDhikrSessionsCounterStarted,
     idxKhatmReadingRecordsJourneyDate,
     idxReminderSettingsTypeEntity,
   ];
@@ -4206,24 +3799,6 @@ final class $$DhikrCountersTableReferences
     final cache = $_typedResult.readTableOrNull(
       _dhikrDailyRecordsRefsTable($_db),
     );
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
-  }
-
-  static MultiTypedResultKey<$DhikrSessionsTable, List<DhikrSessionRow>>
-  _dhikrSessionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
-    db.dhikrSessions,
-    aliasName: 'dhikr_counters__id__dhikr_sessions__counter_id',
-  );
-
-  $$DhikrSessionsTableProcessedTableManager get dhikrSessionsRefs {
-    final manager = $$DhikrSessionsTableTableManager(
-      $_db,
-      $_db.dhikrSessions,
-    ).filter((f) => f.counterId.id.sqlEquals($_itemColumn<int>('id')!));
-
-    final cache = $_typedResult.readTableOrNull(_dhikrSessionsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -4320,31 +3895,6 @@ class $$DhikrCountersTableFilterComposer
           }) => $$DhikrDailyRecordsTableFilterComposer(
             $db: $db,
             $table: $db.dhikrDailyRecords,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-
-  Expression<bool> dhikrSessionsRefs(
-    Expression<bool> Function($$DhikrSessionsTableFilterComposer f) f,
-  ) {
-    final $$DhikrSessionsTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.dhikrSessions,
-      getReferencedColumn: (t) => t.counterId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$DhikrSessionsTableFilterComposer(
-            $db: $db,
-            $table: $db.dhikrSessions,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -4519,31 +4069,6 @@ class $$DhikrCountersTableAnnotationComposer
         );
     return f(composer);
   }
-
-  Expression<T> dhikrSessionsRefs<T extends Object>(
-    Expression<T> Function($$DhikrSessionsTableAnnotationComposer a) f,
-  ) {
-    final $$DhikrSessionsTableAnnotationComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.dhikrSessions,
-      getReferencedColumn: (t) => t.counterId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$DhikrSessionsTableAnnotationComposer(
-            $db: $db,
-            $table: $db.dhikrSessions,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
 }
 
 class $$DhikrCountersTableTableManager
@@ -4559,10 +4084,7 @@ class $$DhikrCountersTableTableManager
           $$DhikrCountersTableUpdateCompanionBuilder,
           (DhikrCounterRow, $$DhikrCountersTableReferences),
           DhikrCounterRow,
-          PrefetchHooks Function({
-            bool dhikrDailyRecordsRefs,
-            bool dhikrSessionsRefs,
-          })
+          PrefetchHooks Function({bool dhikrDailyRecordsRefs})
         > {
   $$DhikrCountersTableTableManager(_$AppDatabase db, $DhikrCountersTable table)
     : super(
@@ -4643,61 +4165,39 @@ class $$DhikrCountersTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback:
-              ({dhikrDailyRecordsRefs = false, dhikrSessionsRefs = false}) {
-                return PrefetchHooks(
-                  db: db,
-                  explicitlyWatchedTables: [
-                    if (dhikrDailyRecordsRefs) db.dhikrDailyRecords,
-                    if (dhikrSessionsRefs) db.dhikrSessions,
-                  ],
-                  addJoins: null,
-                  getPrefetchedDataCallback: (items) async {
-                    return [
-                      if (dhikrDailyRecordsRefs)
-                        await $_getPrefetchedDataByColumns<
-                          DhikrCounterRow,
-                          $DhikrCountersTable,
-                          DhikrDailyRecordRow,
-                          $DhikrDailyRecordsTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$DhikrCountersTableReferences
-                              ._dhikrDailyRecordsRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$DhikrCountersTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).dhikrDailyRecordsRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'counter_id',
-                          typedResults: items,
-                        ),
-                      if (dhikrSessionsRefs)
-                        await $_getPrefetchedDataByColumns<
-                          DhikrCounterRow,
-                          $DhikrCountersTable,
-                          DhikrSessionRow,
-                          $DhikrSessionsTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$DhikrCountersTableReferences
-                              ._dhikrSessionsRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$DhikrCountersTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).dhikrSessionsRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'counter_id',
-                          typedResults: items,
-                        ),
-                    ];
-                  },
-                );
+          prefetchHooksCallback: ({dhikrDailyRecordsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (dhikrDailyRecordsRefs) db.dhikrDailyRecords,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (dhikrDailyRecordsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      DhikrCounterRow,
+                      $DhikrCountersTable,
+                      DhikrDailyRecordRow,
+                      $DhikrDailyRecordsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$DhikrCountersTableReferences
+                          ._dhikrDailyRecordsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$DhikrCountersTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).dhikrDailyRecordsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'counter_id',
+                      typedResults: items,
+                    ),
+                ];
               },
+            );
+          },
         ),
       );
 }
@@ -4714,10 +4214,7 @@ typedef $$DhikrCountersTableProcessedTableManager =
       $$DhikrCountersTableUpdateCompanionBuilder,
       (DhikrCounterRow, $$DhikrCountersTableReferences),
       DhikrCounterRow,
-      PrefetchHooks Function({
-        bool dhikrDailyRecordsRefs,
-        bool dhikrSessionsRefs,
-      })
+      PrefetchHooks Function({bool dhikrDailyRecordsRefs})
     >;
 typedef $$DhikrDailyRecordsTableCreateCompanionBuilder =
     DhikrDailyRecordsCompanion Function({
@@ -5063,340 +4560,6 @@ typedef $$DhikrDailyRecordsTableProcessedTableManager =
       $$DhikrDailyRecordsTableUpdateCompanionBuilder,
       (DhikrDailyRecordRow, $$DhikrDailyRecordsTableReferences),
       DhikrDailyRecordRow,
-      PrefetchHooks Function({bool counterId})
-    >;
-typedef $$DhikrSessionsTableCreateCompanionBuilder =
-    DhikrSessionsCompanion Function({
-      Value<int> id,
-      required int counterId,
-      required DateTime startedAt,
-      Value<DateTime?> endedAt,
-      Value<int> count,
-      required DateTime createdAt,
-    });
-typedef $$DhikrSessionsTableUpdateCompanionBuilder =
-    DhikrSessionsCompanion Function({
-      Value<int> id,
-      Value<int> counterId,
-      Value<DateTime> startedAt,
-      Value<DateTime?> endedAt,
-      Value<int> count,
-      Value<DateTime> createdAt,
-    });
-
-final class $$DhikrSessionsTableReferences
-    extends
-        BaseReferences<_$AppDatabase, $DhikrSessionsTable, DhikrSessionRow> {
-  $$DhikrSessionsTableReferences(
-    super.$_db,
-    super.$_table,
-    super.$_typedResult,
-  );
-
-  static $DhikrCountersTable _counterIdTable(_$AppDatabase db) => db
-      .dhikrCounters
-      .createAlias('dhikr_sessions__counter_id__dhikr_counters__id');
-
-  $$DhikrCountersTableProcessedTableManager get counterId {
-    final $_column = $_itemColumn<int>('counter_id')!;
-
-    final manager = $$DhikrCountersTableTableManager(
-      $_db,
-      $_db.dhikrCounters,
-    ).filter((f) => f.id.sqlEquals($_column));
-    final item = $_typedResult.readTableOrNull(_counterIdTable($_db));
-    if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
-  }
-}
-
-class $$DhikrSessionsTableFilterComposer
-    extends Composer<_$AppDatabase, $DhikrSessionsTable> {
-  $$DhikrSessionsTableFilterComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<DateTime> get startedAt => $composableBuilder(
-    column: $table.startedAt,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<DateTime> get endedAt => $composableBuilder(
-    column: $table.endedAt,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<int> get count => $composableBuilder(
-    column: $table.count,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  $$DhikrCountersTableFilterComposer get counterId {
-    final $$DhikrCountersTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.counterId,
-      referencedTable: $db.dhikrCounters,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$DhikrCountersTableFilterComposer(
-            $db: $db,
-            $table: $db.dhikrCounters,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
-}
-
-class $$DhikrSessionsTableOrderingComposer
-    extends Composer<_$AppDatabase, $DhikrSessionsTable> {
-  $$DhikrSessionsTableOrderingComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<DateTime> get startedAt => $composableBuilder(
-    column: $table.startedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<DateTime> get endedAt => $composableBuilder(
-    column: $table.endedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<int> get count => $composableBuilder(
-    column: $table.count,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  $$DhikrCountersTableOrderingComposer get counterId {
-    final $$DhikrCountersTableOrderingComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.counterId,
-      referencedTable: $db.dhikrCounters,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$DhikrCountersTableOrderingComposer(
-            $db: $db,
-            $table: $db.dhikrCounters,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
-}
-
-class $$DhikrSessionsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $DhikrSessionsTable> {
-  $$DhikrSessionsTableAnnotationComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
-
-  GeneratedColumn<DateTime> get startedAt =>
-      $composableBuilder(column: $table.startedAt, builder: (column) => column);
-
-  GeneratedColumn<DateTime> get endedAt =>
-      $composableBuilder(column: $table.endedAt, builder: (column) => column);
-
-  GeneratedColumn<int> get count =>
-      $composableBuilder(column: $table.count, builder: (column) => column);
-
-  GeneratedColumn<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
-
-  $$DhikrCountersTableAnnotationComposer get counterId {
-    final $$DhikrCountersTableAnnotationComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.counterId,
-      referencedTable: $db.dhikrCounters,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$DhikrCountersTableAnnotationComposer(
-            $db: $db,
-            $table: $db.dhikrCounters,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
-}
-
-class $$DhikrSessionsTableTableManager
-    extends
-        RootTableManager<
-          _$AppDatabase,
-          $DhikrSessionsTable,
-          DhikrSessionRow,
-          $$DhikrSessionsTableFilterComposer,
-          $$DhikrSessionsTableOrderingComposer,
-          $$DhikrSessionsTableAnnotationComposer,
-          $$DhikrSessionsTableCreateCompanionBuilder,
-          $$DhikrSessionsTableUpdateCompanionBuilder,
-          (DhikrSessionRow, $$DhikrSessionsTableReferences),
-          DhikrSessionRow,
-          PrefetchHooks Function({bool counterId})
-        > {
-  $$DhikrSessionsTableTableManager(_$AppDatabase db, $DhikrSessionsTable table)
-    : super(
-        TableManagerState(
-          db: db,
-          table: table,
-          createFilteringComposer: () =>
-              $$DhikrSessionsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$DhikrSessionsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$DhikrSessionsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                Value<int> counterId = const Value.absent(),
-                Value<DateTime> startedAt = const Value.absent(),
-                Value<DateTime?> endedAt = const Value.absent(),
-                Value<int> count = const Value.absent(),
-                Value<DateTime> createdAt = const Value.absent(),
-              }) => DhikrSessionsCompanion(
-                id: id,
-                counterId: counterId,
-                startedAt: startedAt,
-                endedAt: endedAt,
-                count: count,
-                createdAt: createdAt,
-              ),
-          createCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                required int counterId,
-                required DateTime startedAt,
-                Value<DateTime?> endedAt = const Value.absent(),
-                Value<int> count = const Value.absent(),
-                required DateTime createdAt,
-              }) => DhikrSessionsCompanion.insert(
-                id: id,
-                counterId: counterId,
-                startedAt: startedAt,
-                endedAt: endedAt,
-                count: count,
-                createdAt: createdAt,
-              ),
-          withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$DhikrSessionsTable, DhikrSessionRow>(table),
-                  $$DhikrSessionsTableReferences(db, table, e),
-                ),
-              )
-              .toList(),
-          prefetchHooksCallback: ({counterId = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (counterId) {
-                      state = state.withJoin(
-                        currentTable: table,
-                        currentColumn: table.counterId,
-                        referencedTable: $$DhikrSessionsTableReferences
-                            ._counterIdTable(db),
-                        referencedColumn: $$DhikrSessionsTableReferences
-                            ._counterIdTable(db)
-                            .id,
-                      ) as T;
-                    }
-
-                    return state;
-                  },
-              getPrefetchedDataCallback: (items) async {
-                return [];
-              },
-            );
-          },
-        ),
-      );
-}
-
-typedef $$DhikrSessionsTableProcessedTableManager =
-    ProcessedTableManager<
-      _$AppDatabase,
-      $DhikrSessionsTable,
-      DhikrSessionRow,
-      $$DhikrSessionsTableFilterComposer,
-      $$DhikrSessionsTableOrderingComposer,
-      $$DhikrSessionsTableAnnotationComposer,
-      $$DhikrSessionsTableCreateCompanionBuilder,
-      $$DhikrSessionsTableUpdateCompanionBuilder,
-      (DhikrSessionRow, $$DhikrSessionsTableReferences),
-      DhikrSessionRow,
       PrefetchHooks Function({bool counterId})
     >;
 typedef $$DhikrPresetsTableCreateCompanionBuilder =
@@ -6963,8 +6126,6 @@ class $AppDatabaseManager {
       $$DhikrCountersTableTableManager(_db, _db.dhikrCounters);
   $$DhikrDailyRecordsTableTableManager get dhikrDailyRecords =>
       $$DhikrDailyRecordsTableTableManager(_db, _db.dhikrDailyRecords);
-  $$DhikrSessionsTableTableManager get dhikrSessions =>
-      $$DhikrSessionsTableTableManager(_db, _db.dhikrSessions);
   $$DhikrPresetsTableTableManager get dhikrPresets =>
       $$DhikrPresetsTableTableManager(_db, _db.dhikrPresets);
   $$KhatmJourneysTableTableManager get khatmJourneys =>

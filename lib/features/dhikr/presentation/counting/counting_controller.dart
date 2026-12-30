@@ -49,19 +49,13 @@ class CountingController extends _$CountingController {
 
   @override
   CountingState build(int counterId) {
-    final session = _session = CountingSession(
+    _session = CountingSession(
       counterId: counterId,
       counters: ref.watch(dhikrCounterRepositoryProvider),
       dailyRecords: ref.watch(dhikrDailyRecordRepositoryProvider),
-      sessions: ref.watch(dhikrSessionRepositoryProvider),
       clock: ref.watch(clockProvider),
     );
-    ref.onDispose(() {
-      _noticeTimer?.cancel();
-      // Nobody is left to tell about a failure. An unfinished session is
-      // continued or ended the next time this counter is used.
-      session.close().ignore();
-    });
+    ref.onDispose(() => _noticeTimer?.cancel());
     return const CountingState();
   }
 

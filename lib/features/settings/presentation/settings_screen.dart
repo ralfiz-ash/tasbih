@@ -12,6 +12,7 @@ import '../../../core/theme/app_dimensions.dart';
 import '../../../core/widgets/hijri_date_text.dart';
 import '../../../core/widgets/sub_page.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import 'default_goal_field.dart';
 import 'user_name_field.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -50,6 +51,30 @@ class SettingsScreen extends ConsumerWidget {
                         content: UserNameField(
                           submitLabel: l10n.save,
                           initialName: settings.userName ?? '',
+                          onSaved: () => Navigator.of(context).pop(),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              _Section(
+                title: l10n.navDhikr,
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.flag_outlined),
+                    title: Text(l10n.defaultDailyGoal),
+                    subtitle: Text(
+                      formatCount(context, settings.defaultDailyGoal),
+                    ),
+                    trailing: const Icon(Icons.edit_outlined),
+                    onTap: () => showDialog<void>(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                        title: Text(l10n.defaultDailyGoal),
+                        scrollable: true,
+                        content: DefaultGoalField(
+                          initialGoal: settings.defaultDailyGoal,
                           onSaved: () => Navigator.of(context).pop(),
                         ),
                       ),

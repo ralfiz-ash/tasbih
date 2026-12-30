@@ -3,6 +3,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../time/local_date.dart';
+import 'app_database.steps.dart';
 import 'converters.dart';
 import 'seed/dhikr_preset_seed.dart';
 import 'tables/dhikr_tables.dart';
@@ -16,7 +17,6 @@ part 'app_database.g.dart';
   tables: [
     DhikrCounters,
     DhikrDailyRecords,
-    DhikrSessions,
     DhikrPresets,
     KhatmJourneys,
     KhatmReadingRecords,
@@ -32,20 +32,30 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'tasbih'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
-    // Also runs when an older app opens a newer database. Failing keeps the
-    // user's data untouched; never replace this with dropping tables.
-    onUpgrade: (m, from, to) async =>
-        throw StateError('No migration from schema version $from to $to'),
+    onUpgrade: (m, from, to) async {
+      // An older app opened a newer database. Failing keeps the user's data
+      // untouched.
+      if (from > to) {
+        throw StateError('No migration from schema version $from to $to');
+      }
+      await _upgrade(m, from, to);
+    },
     beforeOpen: (details) async {
       // SQLite leaves foreign keys off unless each connection enables them.
       await customStatement('PRAGMA foreign_keys = ON');
       await seedDhikrPresets();
     },
+  );
+
+  static final _upgrade = stepByStep(
+    // Counting sessions are no longer stored. All counts are also in the daily
+    // records, which stay.
+    from1To2: (m, schema) => m.deleteTable('dhikr_sessions'),
   );
 
   /// Adds missing presets and leaves existing ones unchanged.

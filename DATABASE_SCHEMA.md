@@ -4,14 +4,14 @@ Local storage is SQLite through Drift. The database is defined in
 `lib/core/database/app_database.dart` and its tables in
 `lib/core/database/tables/`.
 
-**Current version:** 1. The file is `tasbih.sqlite` in the app's documents
+**Current version:** 2. The file is `tasbih.sqlite` in the app's documents
 directory, opened on a background isolate.
 
 ## Conventions
 
 | Concept | Stored as | Reason |
 | --- | --- | --- |
-| Moment (`createdAt`, `startedAt`) | UTC ISO-8601 text, milliseconds | Unambiguous |
+| Moment (`createdAt`, `updatedAt`) | UTC ISO-8601 text, milliseconds | Unambiguous |
 | Calendar day (`localDate`, `readingDate`) | `YYYY-MM-DD` text | UTC conversion can never move it to another day; sorts chronologically |
 | Time of day (`reminderTime`) | Minutes after midnight | Stays the same when travelling |
 | Boolean | 0 or 1 | SQLite has no boolean type |
@@ -47,17 +47,6 @@ auto-incrementing integer primary key.
 | createdAt, updatedAt | moment | |
 
 There is no Hijri column; see [Hijri dates](#hijri-dates).
-
-### DhikrSessions
-
-| Field | Type | Notes |
-| --- | --- | --- |
-| id | integer | Primary key |
-| counterId | integer | → DhikrCounters |
-| startedAt | moment | |
-| endedAt | moment, nullable | Null while open |
-| count | integer | 0 or more |
-| createdAt | moment | |
 
 ### DhikrPresets
 
@@ -118,21 +107,19 @@ amount read. The amount is the difference from the previous record.
 | updatedAt | moment | |
 
 Keys in use: `calendar.type`, `calendar.adjustment_days`,
-`calendar.arabic_month_names`, `user.name`, `app.appearance`, `app.language` and
-`dhikr.counting_style`.
+`calendar.arabic_month_names`, `user.name`, `app.appearance`, `app.language`,
+`dhikr.counting_style` and `dhikr.default_daily_goal`.
 
 ## Relationships and deletion
 
 | Child | Parent | On delete |
 | --- | --- | --- |
 | DhikrDailyRecords.counterId | DhikrCounters.id | Restrict |
-| DhikrSessions.counterId | DhikrCounters.id | Restrict |
 | KhatmReadingRecords.journeyId | KhatmJourneys.id | Restrict |
 
 - Nothing cascades. SQLite refuses to delete a counter or journey that has
   history, and refuses children without a parent.
-- Deleting a counter first deletes its daily records and sessions, in the same
-  transaction. Resetting never changes them.
+- Deleting a counter first deletes its daily records, in the same transaction. Resetting never changes them.
 - `relatedEntityId` cannot be a foreign key, because it refers to different
   tables. The repositories delete an entity's reminders in the same transaction.
 - Foreign keys are enabled each time the database is opened.
@@ -143,7 +130,6 @@ Keys in use: `calendar.type`, `calendar.adjustment_days`,
 | --- | --- |
 | Unique (counterId, localDate) on DhikrDailyRecords | One record per day; a counter's history |
 | (localDate) on DhikrDailyRecords | Statistics across all counters |
-| (counterId, startedAt) on DhikrSessions | A counter's sessions, newest first |
 | (journeyId, readingDate) on KhatmReadingRecords | A journey's readings by date |
 | (reminderType, relatedEntityId) on ReminderSettings | An entity's reminders |
 
@@ -168,15 +154,19 @@ would add a second one.
 
 ## Migrations
 
-- `onCreate` creates version 1.
-- `onUpgrade` fails for unknown versions, including an older app opening a newer
-  database. It leaves the data untouched. Never drop and recreate tables.
-- `drift_schemas/app_database/drift_schema_v1.json` is the saved version 1
-  schema. A test fails when the tables no longer match it.
+| Version | Change |
+| --- | --- |
+| 1 | First schema |
+| 2 | Removed DhikrSessions with its index. Its counts are also in DhikrDailyRecords, so no count is lost |
 
-Until the first public release, version 1 can still be changed: delete the
-snapshot, regenerate it, and reinstall development builds. After release, for
-every change:
+- `onCreate` creates the current version. `onUpgrade` runs one step per version,
+  using the generated `app_database.steps.dart`.
+- An older app opening a newer database fails and leaves the data untouched. Never
+  drop and recreate tables.
+- `drift_schemas/app_database/` holds the saved schema of each version. Tests upgrade
+  from each of them, and fail when the tables no longer match the latest one.
+
+For every change:
 
 1. Change the tables. New columns must be nullable or have a default.
 2. Increase `schemaVersion`.
@@ -191,12 +181,13 @@ every change:
    ```
 
    This saves the new schema and generates step-by-step migration code and tests.
-4. Use the generated `stepByStep` function as `onUpgrade`, with one step for each
-   version, so users can upgrade from any earlier version.
+4. Add the new step to `stepByStep` in `app_database.dart`, so users can upgrade from
+   any earlier version.
 5. Use `Migrator.alterTable` to change or remove columns; it copies existing rows.
    Turn foreign keys off during such a change, then run
    `PRAGMA foreign_key_check`.
-6. Fill in the generated data tests, so that they prove existing rows survive.
+6. Prove in `test/core/database/app_database_test.dart` that existing rows survive, and
+   delete the tests generated in `test/drift/`.
 7. Refresh the schemas used by the tests:
 
    ```bash

@@ -39,6 +39,9 @@ class LocalDate implements Comparable<LocalDate> {
     }
   }
 
+  static final min = LocalDate(1, 1, 1);
+  static final max = LocalDate(9999, 12, 31);
+
   static final _pattern = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$');
 
   final int year;
@@ -49,6 +52,9 @@ class LocalDate implements Comparable<LocalDate> {
   int get epochDay =>
       DateTime.utc(year, month, day).millisecondsSinceEpoch ~/
       Duration.millisecondsPerDay;
+
+  /// The first moment of this day in the current time zone.
+  DateTime get startOfDay => DateTime(year, month, day);
 
   LocalDate addDays(int days) {
     // UTC has no daylight saving, so every day is exactly 24 hours.

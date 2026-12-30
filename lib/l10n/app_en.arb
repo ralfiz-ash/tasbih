@@ -383,22 +383,6 @@
   "@hijriArabicMonths": {
     "description": "Month names in Arabic script"
   },
-  "analyticsToday": "Today’s goals",
-  "@analyticsToday": {
-    "description": "Title of the gauge card"
-  },
-  "analyticsRemaining": "Remaining",
-  "@analyticsRemaining": {
-    "description": "Repetitions left today"
-  },
-  "analyticsCounted": "Counted today",
-  "@analyticsCounted": {
-    "description": "Shown when no counter has a daily goal"
-  },
-  "analyticsNoGoals": "Set a daily goal on a dhikr to see your progress.",
-  "@analyticsNoGoals": {
-    "description": "Shown when no counter has a daily goal"
-  },
   "analyticsWeek": "7 days",
   "@analyticsWeek": {
     "description": "Count of the last 7 days"
@@ -535,5 +519,103 @@
   "start": "Start",
   "@start": {
     "description": "Starts automatic counting"
+  },
+  "history": "History",
+  "@history": {
+    "description": "Screen title and button"
+  },
+  "yesterday": "Yesterday",
+  "@yesterday": {
+    "description": "Title of a day"
+  },
+  "historyEmptyTitle": "No history yet",
+  "@historyEmptyTitle": {
+    "description": "Empty history"
+  },
+  "historyEmptyMessage": "Your daily counts appear here once you start counting.",
+  "@historyEmptyMessage": {
+    "description": "Empty history"
+  },
+  "historyNothingToday": "Nothing counted yet today",
+  "@historyNothingToday": {
+    "description": "Today without counts"
+  },
+  "historyNothingOnDay": "No dhikr on this day",
+  "@historyNothingOnDay": {
+    "description": "A past day without counts"
+  },
+  "chooseDate": "Choose a date",
+  "@chooseDate": {
+    "description": "Opens the date picker"
+  },
+  "previousDay": "Previous day",
+  "@previousDay": {
+    "description": "Button"
+  },
+  "nextDay": "Next day",
+  "@nextDay": {
+    "description": "Button"
+  },
+  "dayRepetitions": "Repetitions",
+  "@dayRepetitions": {
+    "description": "Label of the total count of a day"
+  },
+  "dayDhikrUsed": "Dhikr used",
+  "@dayDhikrUsed": {
+    "description": "Label of the number of dhikr counted on a day"
+  },
+  "dayGoalsReached": "Goals reached",
+  "@dayGoalsReached": {
+    "description": "Label of the reached daily goals"
+  },
+  "dayGoalsNote": "Compared with your current daily goals.",
+  "@dayGoalsNote": {
+    "description": "Note on a past day, because earlier goals are not stored"
+  },
+  "historyComparison": "{change} vs 3-day average",
+  "@historyComparison": {
+    "description": "Count of a day compared with the average of the three days before, such as +22%",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "historyNoComparison": "No counts in the 3 days before",
+  "@historyNoComparison": {
+    "description": "Shown instead of the comparison with the three days before"
+  },
+  "analyticsProgress": "Goal progress",
+  "@analyticsProgress": {
+    "description": "Title of the gauge in Analytics"
+  },
+  "analyticsDefaultGoal": "No dhikr has a daily goal, so all counts are compared with your default of {goal} a day. You can change it in Settings.",
+  "@analyticsDefaultGoal": {
+    "description": "Explains the gauge when no dhikr has a daily goal",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "analyticsOnlyGoals": "The graph includes only dhikr with a daily goal.",
+  "@analyticsOnlyGoals": {
+    "description": "Explains why the gauge shows fewer repetitions than the figures"
+  },
+  "showCount": "Show the count",
+  "@showCount": {
+    "description": "Hint for screen readers"
+  },
+  "showPercentage": "Show the percentage",
+  "@showPercentage": {
+    "description": "Hint for screen readers"
+  },
+  "defaultDailyGoal": "Default daily goal",
+  "@defaultDailyGoal": {
+    "description": "Setting: repetitions a day used when no dhikr has a goal"
+  },
+  "defaultDailyGoalHint": "Analytics uses this while no dhikr has a daily goal of its own.",
+  "@defaultDailyGoalHint": {
+    "description": "Explains the default daily goal"
   }
 }

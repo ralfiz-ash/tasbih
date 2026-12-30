@@ -7,7 +7,6 @@ import 'package:tasbih/core/time/local_time.dart';
 import 'package:tasbih/features/dhikr/data/drift_dhikr_counter_repository.dart';
 import 'package:tasbih/features/dhikr/data/drift_dhikr_daily_record_repository.dart';
 import 'package:tasbih/features/dhikr/data/drift_dhikr_preset_repository.dart';
-import 'package:tasbih/features/dhikr/data/drift_dhikr_session_repository.dart';
 import 'package:tasbih/features/dhikr/domain/dhikr_preset.dart';
 import 'package:tasbih/features/settings/data/drift_reminder_settings_repository.dart';
 import 'package:tasbih/features/settings/domain/repeat_days.dart';
@@ -19,7 +18,6 @@ void main() {
   late TestClock clock;
   late DriftDhikrCounterRepository counters;
   late DriftDhikrDailyRecordRepository daily;
-  late DriftDhikrSessionRepository sessions;
 
   final today = LocalDate(2026, 12, 28);
   final yesterday = today.addDays(-1);
@@ -29,7 +27,6 @@ void main() {
     clock = TestClock();
     counters = DriftDhikrCounterRepository(db, clock.call);
     daily = DriftDhikrDailyRecordRepository(db);
-    sessions = DriftDhikrSessionRepository(db, clock.call);
   });
 
   group('counters', () {
@@ -94,12 +91,7 @@ void main() {
       final deleted = await counters.create(name: 'Deleted');
       final kept = await counters.create(name: 'Kept');
       for (final counter in [deleted, kept]) {
-        final session = await sessions.start(counter.id);
-        await counters.recordCount(
-          counterId: counter.id,
-          date: today,
-          sessionId: session.id,
-        );
+        await counters.recordCount(counterId: counter.id, date: today);
       }
       for (final (type, id) in [
         (ReminderType.dhikr, deleted.id),
@@ -122,8 +114,6 @@ void main() {
         (await daily.watchRange(today, today).first).single.counterId,
         kept.id,
       );
-      expect(await sessions.watchForCounter(deleted.id).first, isEmpty);
-      expect(await sessions.watchForCounter(kept.id).first, hasLength(1));
       expect((await reminders.watchAll().first).map((r) => r.type), [
         ReminderType.dhikr,
         ReminderType.khatm,
@@ -136,15 +126,10 @@ void main() {
   });
 
   group('counting', () {
-    test('updates the total, daily record and session together', () async {
+    test('updates the total and daily record together', () async {
       final counter = await counters.create(name: 'Test');
-      final session = await sessions.start(counter.id);
       for (var i = 0; i < 3; i++) {
-        await counters.recordCount(
-          counterId: counter.id,
-          date: today,
-          sessionId: session.id,
-        );
+        await counters.recordCount(counterId: counter.id, date: today);
       }
       await counters.recordCount(counterId: counter.id, date: yesterday);
 
@@ -154,7 +139,6 @@ void main() {
         (yesterday, 1),
         (today, 3),
       ]);
-      expect((await sessions.getOpen(counter.id))?.count, 3);
     });
 
     test('keeps every count made at the same time', () async {
@@ -186,16 +170,6 @@ void main() {
       expect((await daily.getForDate(counter.id, today))?.count, 0);
     });
 
-    test('changes nothing when the session is unknown', () async {
-      final counter = await counters.create(name: 'Test');
-      await expectLater(
-        counters.recordCount(counterId: counter.id, date: today, sessionId: 99),
-        throwsA(isA<RecordNotFoundException>()),
-      );
-      expect((await counters.getById(counter.id))?.totalCount, 0);
-      expect(await daily.getForDate(counter.id, today), isNull);
-    });
-
     test('continues after the daily and target limits are reached', () async {
       final counter = await counters.create(
         name: 'Test',
@@ -217,17 +191,14 @@ void main() {
 
     test('keeps history when the total is reset', () async {
       final counter = await counters.create(name: 'Test');
-      final session = await sessions.start(counter.id);
       await counters.recordCount(
         counterId: counter.id,
         date: today,
         amount: 33,
-        sessionId: session.id,
       );
       expect((await counters.resetTotal(counter.id)).totalCount, 0);
 
       expect((await daily.getForDate(counter.id, today))?.count, 33);
-      expect((await sessions.getOpen(counter.id))?.count, 33);
     });
 
     test('notifies listeners', () async {
@@ -238,29 +209,6 @@ void main() {
       await counters.recordCount(counterId: counter.id, date: today);
       await expectation;
     });
-  });
-
-  test('sessions start, end once and are listed newest first', () async {
-    final counter = await counters.create(name: 'Test');
-    final first = await sessions.start(counter.id);
-    expect(first.endedAt, isNull);
-
-    clock.advance(const Duration(minutes: 5));
-    final ended = await sessions.end(first.id);
-    expect(ended.endedAt, clock.now);
-    clock.advance(const Duration(minutes: 5));
-    expect(await sessions.end(first.id), ended);
-    expect(await sessions.getOpen(counter.id), isNull);
-
-    final second = await sessions.start(counter.id);
-    expect(
-      (await sessions.watchForCounter(counter.id).first).map((s) => s.id),
-      [second.id, first.id],
-    );
-    await expectLater(
-      sessions.start(99),
-      throwsA(isA<RecordNotFoundException>()),
-    );
   });
 
   test('presets map every seeded category and can be hidden', () async {

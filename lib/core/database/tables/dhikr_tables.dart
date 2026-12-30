@@ -55,24 +55,6 @@ class DhikrDailyRecords extends Table {
   List<String> get customConstraints => ['CHECK (count >= 0)'];
 }
 
-@DataClassName('DhikrSessionRow')
-@TableIndex(
-  name: 'idx_dhikr_sessions_counter_started',
-  columns: {#counterId, #startedAt},
-)
-class DhikrSessions extends Table {
-  IntColumn get id => integer().autoIncrement()();
-  IntColumn get counterId =>
-      integer().references(DhikrCounters, #id, onDelete: KeyAction.restrict)();
-  DateTimeColumn get startedAt => dateTime()();
-  DateTimeColumn get endedAt => dateTime().nullable()();
-  IntColumn get count => integer().withDefault(const Constant(0))();
-  DateTimeColumn get createdAt => dateTime()();
-
-  @override
-  List<String> get customConstraints => ['CHECK (count >= 0)'];
-}
-
 @DataClassName('DhikrPresetRow')
 class DhikrPresets extends Table {
   IntColumn get id => integer().autoIncrement()();

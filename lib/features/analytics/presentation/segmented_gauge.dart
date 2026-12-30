@@ -4,13 +4,18 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 
-/// A half circle of rounded segments, filled up to [fraction].
+/// A half circle of rounded segments that fill up to [fraction].
+///
+/// Fills from the start when it appears, and moves to a changed [fraction]. Give
+/// it a new key to fill it from the start again.
 class SegmentedGauge extends StatelessWidget {
   const SegmentedGauge({
     required this.fraction,
     required this.child,
     super.key,
   });
+
+  static const _segments = 21;
 
   /// From 0 to 1.
   final double fraction;
@@ -21,15 +26,29 @@ class SegmentedGauge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
+    // Any progress fills a segment, and only a reached goal fills them all.
+    final filledSegments = fraction <= 0
+        ? 0
+        : fraction >= 1
+        ? _segments
+        : (fraction * _segments).round().clamp(1, _segments - 1);
 
     return AspectRatio(
       aspectRatio: 1.9,
-      child: CustomPaint(
-        painter: _GaugePainter(
-          fraction: fraction,
-          filled: colors.gauge,
-          track: colors.track,
-          mirrored: Directionality.of(context) == TextDirection.rtl,
+      child: TweenAnimationBuilder(
+        tween: Tween<double>(begin: 0, end: filledSegments.toDouble()),
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 600),
+        curve: Curves.easeOutCubic,
+        builder: (context, value, child) => CustomPaint(
+          painter: _GaugePainter(
+            filledSegments: value,
+            filled: colors.gauge,
+            track: colors.track,
+            mirrored: Directionality.of(context) == TextDirection.rtl,
+          ),
+          child: child,
         ),
         child: Align(
           alignment: Alignment.bottomCenter,
@@ -50,28 +69,22 @@ class SegmentedGauge extends StatelessWidget {
 
 class _GaugePainter extends CustomPainter {
   const _GaugePainter({
-    required this.fraction,
+    required this.filledSegments,
     required this.filled,
     required this.track,
     required this.mirrored,
   });
 
-  static const _segments = 21;
+  static const _segments = SegmentedGauge._segments;
 
-  final double fraction;
+  /// The fraction of the last segment is painted as a lighter color.
+  final double filledSegments;
   final Color filled;
   final Color track;
   final bool mirrored;
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Any progress fills a segment, and only a reached goal fills them all.
-    final count = fraction <= 0
-        ? 0
-        : fraction >= 1
-        ? _segments
-        : (fraction * _segments).round().clamp(1, _segments - 1);
-
     final length = size.width * 0.15;
     final thickness = size.width * 0.05;
     final outer = min(size.width / 2, size.height - thickness / 2);
@@ -88,7 +101,15 @@ class _GaugePainter extends CustomPainter {
       canvas
         ..save()
         ..rotate(pi * i / (_segments - 1))
-        ..drawRRect(bar, Paint()..color = i < count ? filled : track)
+        ..drawRRect(
+          bar,
+          Paint()
+            ..color = Color.lerp(
+              track,
+              filled,
+              (filledSegments - i).clamp(0, 1),
+            )!,
+        )
         ..restore();
     }
     canvas.restore();
@@ -96,7 +117,7 @@ class _GaugePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_GaugePainter old) =>
-      old.fraction != fraction ||
+      old.filledSegments != filledSegments ||
       old.filled != filled ||
       old.track != track ||
       old.mirrored != mirrored;

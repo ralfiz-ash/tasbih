@@ -47,4 +47,18 @@ void main() {
     }
     expect((await repository.watch().first).userName, isNull);
   });
+
+  test('remembers a valid default daily goal, at first 500', () async {
+    Future<int> goal() async =>
+        (await repository.watch().first).defaultDailyGoal;
+    expect(await goal(), 500);
+    await repository.setDefaultDailyGoal(1000);
+    for (final invalid in [0, -1, AppSettings.maxDailyGoal + 1]) {
+      await expectLater(
+        repository.setDefaultDailyGoal(invalid),
+        throwsA(isA<InvalidRecordException>()),
+      );
+    }
+    expect(await goal(), 1000);
+  });
 }

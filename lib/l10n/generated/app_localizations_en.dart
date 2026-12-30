@@ -284,19 +284,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hijriArabicMonths => 'Arabic month names';
 
   @override
-  String get analyticsToday => 'Today’s goals';
-
-  @override
-  String get analyticsRemaining => 'Remaining';
-
-  @override
-  String get analyticsCounted => 'Counted today';
-
-  @override
-  String get analyticsNoGoals =>
-      'Set a daily goal on a dhikr to see your progress.';
-
-  @override
   String get analyticsWeek => '7 days';
 
   @override
@@ -391,4 +378,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get start => 'Start';
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get historyEmptyTitle => 'No history yet';
+
+  @override
+  String get historyEmptyMessage =>
+      'Your daily counts appear here once you start counting.';
+
+  @override
+  String get historyNothingToday => 'Nothing counted yet today';
+
+  @override
+  String get historyNothingOnDay => 'No dhikr on this day';
+
+  @override
+  String get chooseDate => 'Choose a date';
+
+  @override
+  String get previousDay => 'Previous day';
+
+  @override
+  String get nextDay => 'Next day';
+
+  @override
+  String get dayRepetitions => 'Repetitions';
+
+  @override
+  String get dayDhikrUsed => 'Dhikr used';
+
+  @override
+  String get dayGoalsReached => 'Goals reached';
+
+  @override
+  String get dayGoalsNote => 'Compared with your current daily goals.';
+
+  @override
+  String historyComparison(String change) {
+    return '$change vs 3-day average';
+  }
+
+  @override
+  String get historyNoComparison => 'No counts in the 3 days before';
+
+  @override
+  String get analyticsProgress => 'Goal progress';
+
+  @override
+  String analyticsDefaultGoal(String goal) {
+    return 'No dhikr has a daily goal, so all counts are compared with your default of $goal a day. You can change it in Settings.';
+  }
+
+  @override
+  String get analyticsOnlyGoals =>
+      'The graph includes only dhikr with a daily goal.';
+
+  @override
+  String get showCount => 'Show the count';
+
+  @override
+  String get showPercentage => 'Show the percentage';
+
+  @override
+  String get defaultDailyGoal => 'Default daily goal';
+
+  @override
+  String get defaultDailyGoalHint =>
+      'Analytics uses this while no dhikr has a daily goal of its own.';
 }

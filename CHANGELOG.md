@@ -8,7 +8,7 @@
 - App shell with Dhikr, Quran and Analytics tabs in a floating navigation bar.
 - Light, dark and system themes.
 - English and Arabic localization with right-to-left layout.
-- SQLite database with eight tables, foreign keys, indexes and a saved schema for
+- SQLite database with seven tables, foreign keys, indexes and a saved schema for
   migration tests.
 - Domain entities and repositories for dhikr, khatm, reminders and preferences.
 - Six predefined dhikr.
@@ -16,19 +16,24 @@
   English and Arabic formatting.
 - Welcome screen that asks for the user's name once, and a greeting on the home
   screen.
-- Dhikr list with search, today's count in a progress ring, and suggestions for new
+- Dhikr list with search, today's count (in a progress ring when it has a daily goal), and suggestions for new
   users.
+- Large counts are always shown in full in the list, on a row of their own if needed.
 - New Dhikr starts counting at once without a name. Name, texts and goals can be
   added later.
 - Deleting a dhikr with its history, after a confirmation.
 - Automatic counting at a pace set by three taps or in seconds.
+- History of any day, opened from Analytics, with a tile for each dhikr that compares it
+  with the three days before.
+- Default daily goal in the settings, used by Analytics while no dhikr has a goal.
 - Edit icon beside the name of an unnamed dhikr.
-- The date on the home screen is Gregorian and flips to Hijri when tapped.
+- The date on the home screen is Hijri and flips to Gregorian (30 Dec 2025) when tapped.
 - Form to edit a dhikr, with an optional daily goal and overall target.
 - Counting screen with five counting styles (ring button, swipe, slide, misbaha
   beads on a curved cord, large tap area), undo, reset with confirmation and a message when a goal is
   reached.
-- Analytics card with today's goals and the counts of today, 7 days and 30 days.
+- Analytics gauge for today, 7 days or 30 days, which redraws for each range and flips
+  from the percentage to the count.
 - Settings for name, appearance, language and the Hijri calendar, all saved on the
   device.
 - Reserved Firebase integration folder, without Firebase packages.
@@ -36,6 +41,8 @@
 
 ### Changed
 
+- Counting sessions are no longer stored. Upgrading removes them and keeps all counts
+  (database version 2).
 - Settings moved from a tab to a button in the home header.
 - Theme and language choices are now saved.
 - Failed reads are no longer retried automatically; screens show an error with a

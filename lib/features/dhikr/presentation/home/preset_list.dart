@@ -9,6 +9,7 @@ import '../../dhikr_providers.dart';
 import '../../domain/dhikr_preset.dart';
 import '../../domain/save_dhikr_counter.dart';
 import '../dhikr_view_providers.dart';
+import 'new_dhikr_button.dart';
 
 /// Shown while there are no counters: predefined dhikr to add with one tap.
 class EmptyCounters extends ConsumerWidget {
@@ -64,11 +65,7 @@ class EmptyCounters extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: AppDimensions.spaceM),
-        FilledButton.icon(
-          onPressed: onNew,
-          icon: const Icon(Icons.add),
-          label: Text(l10n.newDhikr),
-        ),
+        NewDhikrButton(onPressed: onNew),
         const SizedBox(height: AppDimensions.spaceM),
         for (final preset in presets)
           Padding(

@@ -7,6 +7,7 @@ import '../../core/settings/app_settings_provider.dart';
 import '../../features/analytics/presentation/analytics_screen.dart';
 import '../../features/dhikr/presentation/counting/counting_screen.dart';
 import '../../features/dhikr/presentation/form/dhikr_form_screen.dart';
+import '../../features/dhikr/presentation/history/history_screen.dart';
 import '../../features/dhikr/presentation/home/dhikr_screen.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
@@ -54,6 +55,10 @@ GoRouter appRouter(Ref ref) {
         path: '${AppRoutes.dhikr}/:id/edit',
         builder: (context, state) =>
             _withId(state, (id) => DhikrFormScreen(counterId: id)),
+      ),
+      GoRoute(
+        path: AppRoutes.history,
+        builder: (context, state) => const HistoryScreen(),
       ),
       // The branch order must match the destinations in AppShell.
       StatefulShellRoute.indexedStack(

@@ -608,30 +608,6 @@ abstract class AppLocalizations {
   /// **'Arabic month names'**
   String get hijriArabicMonths;
 
-  /// Title of the gauge card
-  ///
-  /// In en, this message translates to:
-  /// **'Today’s goals'**
-  String get analyticsToday;
-
-  /// Repetitions left today
-  ///
-  /// In en, this message translates to:
-  /// **'Remaining'**
-  String get analyticsRemaining;
-
-  /// Shown when no counter has a daily goal
-  ///
-  /// In en, this message translates to:
-  /// **'Counted today'**
-  String get analyticsCounted;
-
-  /// Shown when no counter has a daily goal
-  ///
-  /// In en, this message translates to:
-  /// **'Set a daily goal on a dhikr to see your progress.'**
-  String get analyticsNoGoals;
-
   /// Count of the last 7 days
   ///
   /// In en, this message translates to:
@@ -799,6 +775,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start'**
   String get start;
+
+  /// Screen title and button
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get history;
+
+  /// Title of a day
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// Empty history
+  ///
+  /// In en, this message translates to:
+  /// **'No history yet'**
+  String get historyEmptyTitle;
+
+  /// Empty history
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily counts appear here once you start counting.'**
+  String get historyEmptyMessage;
+
+  /// Today without counts
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing counted yet today'**
+  String get historyNothingToday;
+
+  /// A past day without counts
+  ///
+  /// In en, this message translates to:
+  /// **'No dhikr on this day'**
+  String get historyNothingOnDay;
+
+  /// Opens the date picker
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get chooseDate;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get previousDay;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get nextDay;
+
+  /// Label of the total count of a day
+  ///
+  /// In en, this message translates to:
+  /// **'Repetitions'**
+  String get dayRepetitions;
+
+  /// Label of the number of dhikr counted on a day
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr used'**
+  String get dayDhikrUsed;
+
+  /// Label of the reached daily goals
+  ///
+  /// In en, this message translates to:
+  /// **'Goals reached'**
+  String get dayGoalsReached;
+
+  /// Note on a past day, because earlier goals are not stored
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with your current daily goals.'**
+  String get dayGoalsNote;
+
+  /// Count of a day compared with the average of the three days before, such as +22%
+  ///
+  /// In en, this message translates to:
+  /// **'{change} vs 3-day average'**
+  String historyComparison(String change);
+
+  /// Shown instead of the comparison with the three days before
+  ///
+  /// In en, this message translates to:
+  /// **'No counts in the 3 days before'**
+  String get historyNoComparison;
+
+  /// Title of the gauge in Analytics
+  ///
+  /// In en, this message translates to:
+  /// **'Goal progress'**
+  String get analyticsProgress;
+
+  /// Explains the gauge when no dhikr has a daily goal
+  ///
+  /// In en, this message translates to:
+  /// **'No dhikr has a daily goal, so all counts are compared with your default of {goal} a day. You can change it in Settings.'**
+  String analyticsDefaultGoal(String goal);
+
+  /// Explains why the gauge shows fewer repetitions than the figures
+  ///
+  /// In en, this message translates to:
+  /// **'The graph includes only dhikr with a daily goal.'**
+  String get analyticsOnlyGoals;
+
+  /// Hint for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Show the count'**
+  String get showCount;
+
+  /// Hint for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Show the percentage'**
+  String get showPercentage;
+
+  /// Setting: repetitions a day used when no dhikr has a goal
+  ///
+  /// In en, this message translates to:
+  /// **'Default daily goal'**
+  String get defaultDailyGoal;
+
+  /// Explains the default daily goal
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics uses this while no dhikr has a daily goal of its own.'**
+  String get defaultDailyGoalHint;
 }
 
 class _AppLocalizationsDelegate

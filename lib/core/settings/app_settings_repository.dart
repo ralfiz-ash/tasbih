@@ -13,6 +13,10 @@ abstract interface class AppSettingsRepository {
 
   /// Pass null to follow the device.
   Future<void> setLanguage(String? languageCode);
+
+  /// Throws InvalidRecordException when [goal] is not from 1 to
+  /// [AppSettings.maxDailyGoal].
+  Future<void> setDefaultDailyGoal(int goal);
 }
 
 /// Keeps settings in the AppPreferences table, on this device only.
@@ -22,12 +26,13 @@ class StoredAppSettingsRepository implements AppSettingsRepository {
   static const userNameKey = 'user.name';
   static const appearanceKey = 'app.appearance';
   static const languageKey = 'app.language';
+  static const defaultDailyGoalKey = 'dhikr.default_daily_goal';
 
   final AppPreferencesRepository _preferences;
 
   @override
   Stream<AppSettings> watch() => _preferences
-      .watch({userNameKey, appearanceKey, languageKey})
+      .watch({userNameKey, appearanceKey, languageKey, defaultDailyGoalKey})
       .map((stored) {
         final values = {for (final p in stored) p.key: p.value};
         return AppSettings(
@@ -36,6 +41,9 @@ class StoredAppSettingsRepository implements AppSettingsRepository {
               AppAppearance.values.asNameMap()[values[appearanceKey]] ??
               AppAppearance.system,
           languageCode: values[languageKey],
+          defaultDailyGoal:
+              int.tryParse(values[defaultDailyGoalKey] ?? '') ??
+              AppSettings.initialDailyGoal,
         );
       });
 
@@ -56,4 +64,12 @@ class StoredAppSettingsRepository implements AppSettingsRepository {
   Future<void> setLanguage(String? languageCode) => languageCode == null
       ? _preferences.remove(languageKey)
       : _preferences.setAll({languageKey: languageCode});
+
+  @override
+  Future<void> setDefaultDailyGoal(int goal) async {
+    if (goal < 1 || goal > AppSettings.maxDailyGoal) {
+      throw const InvalidRecordException('The daily goal is out of range');
+    }
+    await _preferences.setAll({defaultDailyGoalKey: '$goal'});
+  }
 }

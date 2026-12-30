@@ -5,57 +5,76 @@ import '../../dhikr/domain/dhikr_counter.dart';
 import '../../dhikr/domain/dhikr_daily_record.dart';
 import '../../dhikr/domain/goal_progress.dart';
 
-/// Recent dhikr activity across all counters.
-class DhikrSummary {
-  const DhikrSummary({
-    required this.today,
-    required this.lastWeek,
-    required this.lastMonth,
-    this.goalProgress,
+/// The days up to and including today that a figure covers.
+enum SummaryRange {
+  today(1),
+  week(7),
+  month(30);
+
+  const SummaryRange(this.days);
+
+  final int days;
+}
+
+/// Activity across all counters during one range.
+class RangeSummary {
+  const RangeSummary({
+    required this.total,
+    required this.progress,
+    required this.usesDefaultGoal,
+    required this.leavesOutCounts,
   });
 
-  /// Days covered by [lastMonth], today included.
-  static const monthDays = 30;
-  static const weekDays = 7;
+  /// All repetitions, with or without a goal.
+  final int total;
 
-  /// [records] must cover the last [monthDays] days up to [date].
-  factory DhikrSummary.of({
-    required LocalDate date,
-    required List<DhikrCounter> counters,
-    required List<DhikrDailyRecord> records,
-  }) {
-    int countSince(LocalDate first) => records
-        .where((r) => !(r.localDate < first) && !(r.localDate > date))
-        .fold(0, (sum, r) => sum + r.count);
+  /// The daily goals of all counters, times the days of the range.
+  final GoalProgress progress;
 
-    final today = {
-      for (final r in records)
-        if (r.localDate == date) r.counterId: r.count,
-    };
-    var done = 0;
-    var goal = 0;
-    for (final counter in counters) {
-      final limit = counter.dailyLimit;
-      if (!counter.dailyLimitEnabled || limit == null) {
-        continue;
-      }
-      // Extra repetitions of one dhikr do not make up for another.
-      done += min(today[counter.id] ?? 0, limit);
-      goal += limit;
-    }
+  /// Whether no counter has a daily goal, so that [progress] compares all
+  /// repetitions with the default goal.
+  final bool usesDefaultGoal;
 
-    return DhikrSummary(
-      today: countSince(date),
-      lastWeek: countSince(date.addDays(1 - weekDays)),
-      lastMonth: countSince(date.addDays(1 - monthDays)),
-      goalProgress: goal == 0 ? null : GoalProgress(count: done, goal: goal),
-    );
+  /// Whether [total] contains repetitions of counters without a goal, which
+  /// [progress] does not.
+  final bool leavesOutCounts;
+}
+
+/// Summarizes [range]. [records] must cover it, and may contain other days.
+RangeSummary summarizeRange(
+  SummaryRange range, {
+  required LocalDate today,
+  required List<DhikrCounter> counters,
+  required List<DhikrDailyRecord> records,
+  required int defaultDailyGoal,
+}) {
+  final first = today.addDays(1 - range.days);
+  final counts = <int, int>{};
+  for (final record in records) {
+    if (record.localDate < first || record.localDate > today) continue;
+    counts[record.counterId] = (counts[record.counterId] ?? 0) + record.count;
   }
+  final total = counts.values.fold(0, (sum, count) => sum + count);
 
-  final int today;
-  final int lastWeek;
-  final int lastMonth;
-
-  /// Today's progress over all daily limits; null when there are none.
-  final GoalProgress? goalProgress;
+  var done = 0;
+  var goal = 0;
+  var withGoal = 0;
+  for (final counter in counters) {
+    final limit = counter.dailyLimit;
+    if (!counter.dailyLimitEnabled || limit == null) continue;
+    final count = counts[counter.id] ?? 0;
+    // Extra repetitions of one dhikr do not make up for another.
+    done += min(count, limit * range.days);
+    goal += limit * range.days;
+    withGoal += count;
+  }
+  final usesDefaultGoal = goal == 0;
+  return RangeSummary(
+    total: total,
+    progress: usesDefaultGoal
+        ? GoalProgress(count: total, goal: defaultDailyGoal * range.days)
+        : GoalProgress(count: done, goal: goal),
+    usesDefaultGoal: usesDefaultGoal,
+    leavesOutCounts: !usesDefaultGoal && withGoal < total,
+  );
 }

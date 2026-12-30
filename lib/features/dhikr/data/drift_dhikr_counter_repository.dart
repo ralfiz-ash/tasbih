@@ -94,7 +94,6 @@ class DriftDhikrCounterRepository implements DhikrCounterRepository {
     required int counterId,
     required LocalDate date,
     int amount = 1,
-    int? sessionId,
   }) => guardDatabase(() {
     if (amount == 0) {
       throw const InvalidRecordException('The amount must not be zero');
@@ -109,9 +108,6 @@ class DriftDhikrCounterRepository implements DhikrCounterRepository {
         DhikrCountersCompanion(totalCount: Value(counter.totalCount + amount)),
       );
       await _addToDailyRecord(counterId, date, amount);
-      if (sessionId != null) {
-        await _addToSession(sessionId, counterId, amount);
-      }
       return updated;
     });
   });
@@ -123,9 +119,6 @@ class DriftDhikrCounterRepository implements DhikrCounterRepository {
       await (_db.delete(
         _db.dhikrDailyRecords,
       )..where((r) => r.counterId.equals(id))).go();
-      await (_db.delete(
-        _db.dhikrSessions,
-      )..where((s) => s.counterId.equals(id))).go();
       final statement = _db.delete(_db.dhikrCounters)
         ..where((c) => c.id.equals(id));
       if (await statement.go() == 0) throw _notFound(id);
@@ -165,23 +158,6 @@ class DriftDhikrCounterRepository implements DhikrCounterRepository {
         count: Value(record.count + amount),
         updatedAt: Value(now),
       ),
-    );
-  }
-
-  Future<void> _addToSession(int sessionId, int counterId, int amount) async {
-    final query = _db.select(_db.dhikrSessions)
-      ..where((s) => s.id.equals(sessionId))
-      ..where((s) => s.counterId.equals(counterId));
-    final session = await query.getSingleOrNull();
-    if (session == null) {
-      throw RecordNotFoundException(
-        'Counter $counterId has no session $sessionId',
-      );
-    }
-    final statement = _db.update(_db.dhikrSessions)
-      ..where((s) => s.id.equals(sessionId));
-    await statement.write(
-      DhikrSessionsCompanion(count: Value(session.count + amount)),
     );
   }
 

@@ -57,7 +57,6 @@ void main() {
     expect(await names('table'), {
       'dhikr_counters',
       'dhikr_daily_records',
-      'dhikr_sessions',
       'dhikr_presets',
       'khatm_journeys',
       'khatm_reading_records',
@@ -66,7 +65,6 @@ void main() {
     });
     expect(await names('index'), {
       'idx_dhikr_daily_records_local_date',
-      'idx_dhikr_sessions_counter_started',
       'idx_khatm_reading_records_journey_date',
       'idx_reminder_settings_type_entity',
     });
@@ -107,18 +105,6 @@ void main() {
     test('reject children without a parent', () async {
       final db = openTestDatabase();
       await expectLater(insertDaily(db, 99), failsWith('FOREIGN KEY'));
-      await expectLater(
-        db
-            .into(db.dhikrSessions)
-            .insert(
-              DhikrSessionsCompanion.insert(
-                counterId: 99,
-                startedAt: now,
-                createdAt: now,
-              ),
-            ),
-        failsWith('FOREIGN KEY'),
-      );
       await expectLater(
         db
             .into(db.khatmReadingRecords)
@@ -227,14 +213,55 @@ void main() {
   });
 
   group('migrations', () {
-    test('the current tables match the saved version 1 schema', () async {
+    test('every saved version upgrades to the current tables', () async {
       final verifier = SchemaVerifier(GeneratedHelper());
-      final connection = await verifier.startAt(1);
-      final db = AppDatabase(connection);
+      for (final version in GeneratedHelper.versions) {
+        final db = AppDatabase(await verifier.startAt(version));
+        // Also fails when a table changes without a new schema version.
+        await verifier.migrateAndValidate(db, GeneratedHelper.versions.last);
+        expect(db.schemaVersion, GeneratedHelper.versions.last);
+        await db.close();
+      }
+    });
+
+    test('version 2 drops the sessions and keeps everything else', () async {
+      final verifier = SchemaVerifier(GeneratedHelper());
+      final schema = await verifier.schemaAt(1);
+      const time = '2026-12-28T09:00:00.000Z';
+      schema.rawDatabase.execute('''
+        INSERT INTO dhikr_counters (id, name, total_count, daily_limit_enabled,
+            daily_limit, created_at, updated_at)
+          VALUES (7, 'Istighfar', 45, 1, 33, '$time', '$time');
+        INSERT INTO dhikr_daily_records
+            (counter_id, local_date, count, created_at, updated_at)
+          VALUES (7, '2026-12-27', 5, '$time', '$time'),
+                 (7, '2026-12-28', 40, '$time', '$time');
+        INSERT INTO dhikr_sessions (counter_id, started_at, count, created_at)
+          VALUES (7, '$time', 40, '$time');
+        INSERT INTO app_preferences (key, value, updated_at)
+          VALUES ('user.name', 'Ashiq', '$time');
+      ''');
+      final db = AppDatabase(schema.newConnection());
       addTearDown(db.close);
-      // Fails when a table changes without a new schema version.
-      await verifier.migrateAndValidate(db, 1);
-      expect(db.schemaVersion, GeneratedHelper.versions.last);
+
+      final counter = await db.select(db.dhikrCounters).getSingle();
+      expect(
+        (counter.name, counter.totalCount, counter.dailyLimit),
+        ('Istighfar', 45, 33),
+      );
+      final records = await db.select(db.dhikrDailyRecords).get();
+      expect(records.map((r) => (r.localDate, r.count)), [
+        (LocalDate(2026, 12, 27), 5),
+        (LocalDate(2026, 12, 28), 40),
+      ]);
+      final name = await db.select(db.appPreferences).getSingle();
+      expect(name.value, 'Ashiq');
+      final sessions = await db
+          .customSelect(
+            "SELECT 1 FROM sqlite_master WHERE name LIKE '%session%'",
+          )
+          .get();
+      expect(sessions, isEmpty);
     });
 
     test('an unknown version fails without changing data', () async {
@@ -257,7 +284,7 @@ void main() {
       final restored = AppDatabase(
         NativeDatabase(
           file,
-          setup: (raw) => raw.execute('PRAGMA user_version = 1'),
+          setup: (raw) => raw.execute('PRAGMA user_version = 2'),
         ),
       );
       addTearDown(restored.close);

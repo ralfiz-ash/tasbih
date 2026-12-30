@@ -2,7 +2,6 @@ import '../../../core/time/local_date.dart';
 import 'dhikr_counter.dart';
 import 'dhikr_daily_record.dart';
 import 'dhikr_preset.dart';
-import 'dhikr_session.dart';
 
 /// All repositories report failures as StorageException.
 abstract interface class DhikrCounterRepository {
@@ -31,26 +30,24 @@ abstract interface class DhikrCounterRepository {
   /// in the meantime.
   Future<DhikrCounter> update(DhikrCounter counter);
 
-  /// Adds [amount] to the counter, to its record for [date] and, when given,
-  /// to the session, all in one transaction.
+  /// Adds [amount] to the counter and to its record for [date], in one
+  /// transaction.
   ///
   /// Counts beyond the daily or target limit are recorded like any other.
   ///
-  /// A negative [amount] undoes earlier counts. Nothing changes when any of the
-  /// three would drop below zero.
+  /// A negative [amount] undoes earlier counts. Nothing changes when either
+  /// would drop below zero.
   Future<DhikrCounter> recordCount({
     required int counterId,
     required LocalDate date,
     int amount = 1,
-    int? sessionId,
   });
 
   /// Sets the overall total to zero. This deletes no history: daily records,
-  /// today's included, and sessions are kept.
+  /// today's included, are kept.
   Future<DhikrCounter> resetTotal(int id);
 
-  /// Permanently deletes a counter with its daily records, sessions and
-  /// reminders.
+  /// Permanently deletes a counter with its daily records and reminders.
   Future<void> delete(int id);
 }
 
@@ -66,20 +63,6 @@ abstract interface class DhikrDailyRecordRepository {
     LocalDate to, {
     int? counterId,
   });
-}
-
-/// Session counts change through [DhikrCounterRepository.recordCount].
-abstract interface class DhikrSessionRepository {
-  Future<DhikrSession> start(int counterId);
-
-  /// Ends the session. Does nothing when it has already ended.
-  Future<DhikrSession> end(int id);
-
-  /// The latest session that has not ended, for resuming after a restart.
-  Future<DhikrSession?> getOpen(int counterId);
-
-  /// Newest first.
-  Stream<List<DhikrSession>> watchForCounter(int counterId);
 }
 
 abstract interface class DhikrPresetRepository {

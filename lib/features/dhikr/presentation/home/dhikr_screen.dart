@@ -15,6 +15,7 @@ import '../../domain/dhikr_counter_overview.dart';
 import '../dhikr_view_providers.dart';
 import 'counter_card.dart';
 import 'home_header.dart';
+import 'new_dhikr_button.dart';
 import 'preset_list.dart';
 
 /// The home screen: greeting, search and the list of counters.
@@ -120,14 +121,7 @@ class _DhikrScreenState extends ConsumerState<DhikrScreen> {
                     style: Theme.of(context).textTheme.titleLarge
                         ?.copyWith(fontWeight: FontWeight.w700),
                   ),
-                  FilledButton.icon(
-                    onPressed: _startNew,
-                    icon: const Icon(Icons.add),
-                    label: Text(l10n.newDhikr),
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size(64, 40),
-                    ),
-                  ),
+                  NewDhikrButton(onPressed: _startNew),
                 ],
               ),
             ],

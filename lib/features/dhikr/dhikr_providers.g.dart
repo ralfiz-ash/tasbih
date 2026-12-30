@@ -106,54 +106,6 @@ final class DhikrDailyRecordRepositoryProvider
 String _$dhikrDailyRecordRepositoryHash() =>
     r'72a9dfa1443522bd6e86ab9854ed23d22ab707a7';
 
-@ProviderFor(dhikrSessionRepository)
-final dhikrSessionRepositoryProvider = DhikrSessionRepositoryProvider._();
-
-final class DhikrSessionRepositoryProvider
-    extends
-        $FunctionalProvider<
-          DhikrSessionRepository,
-          DhikrSessionRepository,
-          DhikrSessionRepository
-        >
-    with $Provider<DhikrSessionRepository> {
-  DhikrSessionRepositoryProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'dhikrSessionRepositoryProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$dhikrSessionRepositoryHash();
-
-  @$internal
-  @override
-  $ProviderElement<DhikrSessionRepository> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
-
-  @override
-  DhikrSessionRepository create(Ref ref) {
-    return dhikrSessionRepository(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(DhikrSessionRepository value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<DhikrSessionRepository>(value),
-    );
-  }
-}
-
-String _$dhikrSessionRepositoryHash() =>
-    r'2e60b1753ef4dba512f6cf47b24374ba505b97f4';
-
 @ProviderFor(dhikrPresetRepository)
 final dhikrPresetRepositoryProvider = DhikrPresetRepositoryProvider._();
 

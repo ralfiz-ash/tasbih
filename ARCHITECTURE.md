@@ -96,21 +96,20 @@ home screen widget, must not open a second instance without first enabling
 | --- | --- |
 | DhikrCounterRepository | Counters, limits, counting, undo, reset, deleting |
 | DhikrDailyRecordRepository | Reads daily history |
-| DhikrSessionRepository | Starts, ends and lists sessions |
 | DhikrPresetRepository | Lists and hides predefined dhikr |
 | KhatmJourneyRepository | Khatm journeys |
 | KhatmReadingRecordRepository | Adds readings and moves the journey |
 | ReminderSettingsRepository | Reminder settings, not scheduling |
 | AppPreferencesRepository | Key-value preferences |
 | CalendarPreferencesRepository | Typed calendar preferences, stored in AppPreferences |
-| AppSettingsRepository | Name, appearance and language, stored in AppPreferences |
+| AppSettingsRepository | Name, appearance, language and default daily goal, stored in AppPreferences |
 | CountingStyleRepository | Counting style, stored in AppPreferences |
 
 - Interfaces are in `domain/`, and Drift implementations in `data/`. The
   preference, calendar and settings repositories are in `core`, because every
   feature may need them.
 - `DhikrCounterRepository.recordCount` is the only way to change counts. It
-  updates the counter, daily record and session in one transaction. A negative
+  updates the counter and daily record in one transaction. A negative
   amount is an undo.
 - `update` methods ignore counts and positions, so saving a form that was opened
   earlier cannot overwrite newer progress.
@@ -125,7 +124,7 @@ home screen widget, must not open a second instance without first enabling
 Decided on 2026-12-28.
 
 **Reset is not deletion.** Resetting a counter sets its overall total to zero.
-Daily records and sessions stay, so history, statistics and today's daily progress
+Daily records stay, so history, statistics and today's daily progress
 do not change. The interface must say this when asking for confirmation, and must
 not describe a reset as deleting anything.
 
@@ -138,7 +137,7 @@ While it runs the screen stays on through a small platform channel
 would have added ten more for one line of native code per platform.
 
 **Deleting removes everything.** Decided on 2026-12-29, replacing the archive.
-Deleting a counter permanently removes its daily records, sessions and reminders in
+Deleting a counter permanently removes its daily records and reminders in
 one transaction, so its counts also leave the analytics. The interface always asks
 first.
 
@@ -171,16 +170,56 @@ Drift streams → dhikrOverviewsProvider → list and counting screen
   displays a count that was not saved.
 - `CountingSession` (domain) runs operations one after another. Fast taps are
   neither lost nor mixed with an undo or reset.
-- It starts a session at the first count, continues an unfinished one of the same
-  day, and ends it when the screen closes.
-- It remembers the day of each count, so an undo after midnight corrects the right
-  day. A reset clears what can be undone.
+- It remembers the day of each count, so an undo after midnight corrects the right day.
+  A reset clears what can be undone and changes no daily record.
+- Start and end times are not stored. Decided on 2026-12-29: the daily counts are enough,
+  and sessions would only make the database grow.
 - A goal is reported only by the count that equals it, so it is announced once, and
   again only if the goal is raised and reached again.
 - `SaveDhikrCounter` (domain) validates the form and rejects duplicate names.
 
 Every counting style is a widget with one `onCount` callback. To add one, extend
 `CountingStyle`, `CountInput` and the options sheet.
+
+### History
+
+```text
+daily records + counters → DhikrDaySummary → daySummaryProvider
+```
+
+- Totals always come from the daily records, which a reset does not change, and not
+  from the counter's overall total.
+- A dhikr whose counts were all undone is left out.
+- Past days are compared with the current daily goals, because earlier goals are not
+  stored. The page says so. A dhikr created later does not count as a missed goal.
+
+- One page shows the selected day. Its tiles compare each dhikr with the average of the
+  three days before; days without counts are 0. When all three are 0 there is no
+  percentage, and a dashed line replaces the graph.
+
+### Analytics
+
+`summarizeRange` compares today, the last 7 days and the last 30 days with a goal:
+
+- The goal is the sum of all enabled daily goals, times the days of the range.
+- Only dhikr with a daily goal count towards it, each up to its own goal for the whole
+  range. More on one day makes up for less on another, but one dhikr never makes up
+  for another.
+- While no dhikr has a daily goal, all counts are compared with the default daily goal
+  from the settings (500 at first).
+- Overall targets are not used, because they do not belong to a number of days.
+
+### Days and time zones
+
+- A count belongs to the calendar day shown on the phone at that moment, stored as
+  `YYYY-MM-DD`. It never moves to another day, whatever happens to the time zone later.
+- One record per counter and day is guaranteed by a unique key and by adding counts in
+  a transaction.
+- `currentDateProvider` notices a new day by one timer for the next local midnight and
+  when the app resumes. Everything that shows today watches it. It does not poll.
+- Travelling west across midnight makes the earlier day current again. Its record
+  continues, and the later day stays in the history. When that day begins again, its
+  record continues too.
 
 ### Providers
 

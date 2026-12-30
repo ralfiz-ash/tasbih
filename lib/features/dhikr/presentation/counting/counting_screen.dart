@@ -17,9 +17,10 @@ import '../../domain/dhikr_counter.dart';
 import '../../domain/dhikr_counter_overview.dart';
 import '../counter_actions.dart';
 import '../dhikr_view_providers.dart';
-import '../goal_progress_bar.dart';
 import 'auto_count_dialog.dart';
 import 'auto_counter.dart';
+import 'count_totals.dart';
+import 'counting_actions.dart';
 import 'counting_controller.dart';
 import 'counting_options_sheet.dart';
 import 'styles/count_input.dart';
@@ -182,15 +183,7 @@ class _CountingBody extends ConsumerWidget {
     final daily = overview.dailyProgress;
     final progress = daily ?? overview.overallProgress;
 
-    final info = _CenteredScroll(
-      child: Column(
-        children: [
-          _DhikrText(counter: counter),
-          const SizedBox(height: AppDimensions.spaceM),
-          _Totals(overview: overview),
-        ],
-      ),
-    );
+    final info = _Info(overview: overview);
 
     final input = Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppDimensions.spaceL),
@@ -205,27 +198,15 @@ class _CountingBody extends ConsumerWidget {
               onCount: count,
             ),
     );
-    final actions = Wrap(
-      spacing: AppDimensions.spaceM,
-      alignment: WrapAlignment.center,
-      children: [
-        TextButton.icon(
-          onPressed: state.canUndo ? ref.read(provider.notifier).undo : null,
-          icon: const Icon(Icons.undo),
-          label: Text(l10n.undo),
-        ),
-        TextButton.icon(
-          onPressed: counter.totalCount > 0
-              ? () => confirmReset(context, ref, counter)
-              : null,
-          icon: const Icon(Icons.restart_alt),
-          label: Text(l10n.reset),
-        ),
-      ],
+    final actions = CountingActions(
+      onUndo: state.canUndo ? ref.read(provider.notifier).undo : null,
+      onReset: counter.totalCount > 0
+          ? () => confirmReset(context, ref, counter)
+          : null,
     );
     final notice = _NoticeBar(notice: state.notice, autoDelay: autoDelay);
 
-    // Counting must never need scrolling, so only the text above it scrolls.
+    // Counting must never need scrolling, so only a long dhikr above it scrolls.
     return LayoutBuilder(
       builder: (context, constraints) {
         if (constraints.maxWidth > constraints.maxHeight) {
@@ -237,7 +218,9 @@ class _CountingBody extends ConsumerWidget {
                   children: [
                     notice,
                     Expanded(child: input),
+                    const SizedBox(height: AppDimensions.spaceM),
                     actions,
+                    const SizedBox(height: AppDimensions.spaceS),
                   ],
                 ),
               ),
@@ -249,10 +232,14 @@ class _CountingBody extends ConsumerWidget {
             Expanded(child: info),
             notice,
             SizedBox(
-              height: min(320, constraints.maxHeight * 0.44),
+              // A small phone needs more of its height for the dhikr.
+              height: min(
+                320,
+                max(constraints.maxHeight * 0.4, constraints.maxHeight - 420),
+              ),
               child: input,
             ),
-            const SizedBox(height: AppDimensions.spaceS),
+            const SizedBox(height: AppDimensions.spaceM),
             actions,
             const SizedBox(height: AppDimensions.spaceS),
           ],
@@ -262,22 +249,68 @@ class _CountingBody extends ConsumerWidget {
   }
 }
 
-/// Centres [child] and scrolls it when the space is too small.
-class _CenteredScroll extends StatelessWidget {
-  const _CenteredScroll({required this.child});
+/// The dhikr with its counts below. A long dhikr scrolls, with a visible
+/// scrollbar, while the counts stay in place.
+class _Info extends StatefulWidget {
+  const _Info({required this.overview});
 
-  final Widget child;
+  final DhikrCounterOverview overview;
+
+  @override
+  State<_Info> createState() => _InfoState();
+}
+
+class _InfoState extends State<_Info> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: AppDimensions.spaceL),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: AppDimensions.maxContentWidth,
-          ),
-          child: child,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          maxWidth: AppDimensions.maxContentWidth,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Flexible(
+              child: RawScrollbar(
+                controller: _scroll,
+                // Only painted when the dhikr does not fit.
+                thumbVisibility: true,
+                thumbColor: Theme.of(context).colorScheme.primary
+                    .withValues(alpha: 0.6),
+                thickness: 4,
+                radius: const Radius.circular(2),
+                crossAxisMargin: 8,
+                child: SingleChildScrollView(
+                  controller: _scroll,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppDimensions.spaceL,
+                  ),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: _DhikrText(counter: widget.overview.counter),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppDimensions.spaceL,
+                12,
+                AppDimensions.spaceL,
+                0,
+              ),
+              child: CountTotals(overview: widget.overview),
+            ),
+          ],
         ),
       ),
     );
@@ -337,53 +370,6 @@ class _DhikrText extends ConsumerWidget {
             ),
           ),
       ],
-    );
-  }
-}
-
-/// Today's and the overall count, with progress where a goal is set.
-class _Totals extends StatelessWidget {
-  const _Totals({required this.overview});
-
-  final DhikrCounterOverview overview;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(AppDimensions.spaceM),
-        child: Column(
-          children: [
-            for (final (label, count, progress) in [
-              (l10n.today, overview.todayCount, overview.dailyProgress),
-              (
-                l10n.overall,
-                overview.counter.totalCount,
-                overview.overallProgress,
-              ),
-            ])
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: progress != null
-                    ? GoalProgressBar(label: label, progress: progress)
-                    : MergeSemantics(
-                        child: Row(
-                          children: [
-                            Expanded(child: Text(label)),
-                            Text(
-                              formatCount(context, count),
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(fontWeight: FontWeight.w700),
-                            ),
-                          ],
-                        ),
-                      ),
-              ),
-          ],
-        ),
-      ),
     );
   }
 }

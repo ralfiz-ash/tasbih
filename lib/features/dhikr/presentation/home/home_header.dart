@@ -85,16 +85,20 @@ class _SettingsButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppDimensions.radiusField),
       child: Padding(
         padding: const EdgeInsets.all(AppDimensions.spaceS),
-        child: Column(
-          children: [
-            Icon(Icons.settings_outlined, color: color, size: 20),
-            const SizedBox(height: 2),
-            Text(
-              AppLocalizations.of(context).navSettings,
-              style: Theme.of(context).textTheme.labelSmall
-                  ?.copyWith(color: color),
-            ),
-          ],
+        // Leaves space for the greeting on a small phone.
+        child: MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 2,
+          child: Column(
+            children: [
+              Icon(Icons.settings_outlined, color: color, size: 20),
+              const SizedBox(height: 2),
+              Text(
+                AppLocalizations.of(context).navSettings,
+                style: Theme.of(context).textTheme.labelSmall
+                    ?.copyWith(color: color),
+              ),
+            ],
+          ),
         ),
       ),
     );

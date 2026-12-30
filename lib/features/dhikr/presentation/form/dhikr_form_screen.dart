@@ -1,10 +1,10 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/error/storage_exception.dart';
 import '../../../../core/localization/number_format.dart';
 import '../../../../core/text/text_normalizer.dart';
+import '../../../../core/text/whole_number_input.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/arabic_text_style.dart';
 import '../../../../core/widgets/load_error.dart';
@@ -286,13 +286,7 @@ class _LimitField extends StatelessWidget {
                 key: ValueKey(title),
                 controller: controller,
                 keyboardType: TextInputType.number,
-                inputFormatters: [
-                  // Western, Arabic and Persian digits.
-                  FilteringTextInputFormatter.allow(
-                    RegExp('[0-9\u0660-\u0669\u06F0-\u06F9]'),
-                  ),
-                  LengthLimitingTextInputFormatter(9),
-                ],
+                inputFormatters: wholeNumberInput(maxDigits: 9),
                 decoration: InputDecoration(
                   labelText: l10n.limitValue,
                   errorText: error,

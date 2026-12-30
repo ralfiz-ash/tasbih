@@ -1,15 +1,14 @@
-import 'dart:math';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart' show NumberFormat;
+import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/time/current_date_provider.dart';
+import '../../../../core/widgets/flip_switcher.dart';
 import '../../../../core/widgets/hijri_date_text.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
-/// Today's Gregorian date, which flips to the Hijri date when tapped.
+/// Today's Hijri date, which flips to the Gregorian date when tapped.
 class FlipDate extends ConsumerStatefulWidget {
   const FlipDate({super.key});
 
@@ -18,16 +17,17 @@ class FlipDate extends ConsumerStatefulWidget {
 }
 
 class _FlipDateState extends ConsumerState<FlipDate> {
-  bool _showHijri = false;
+  bool _showHijri = true;
 
-  /// For example `28 12 2026`, with the digits of the app's language.
+  /// For example `28 Dec 2026`, with the digits of the app's language.
   String _gregorian(BuildContext context) {
     final date = ref.watch(currentDateProvider);
-    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    final language = Localizations.localeOf(context).languageCode;
     String digits(int number, String pattern) =>
-        NumberFormat(pattern, arabic ? 'ar_EG' : 'en').format(number);
-    return '${digits(date.day, '00')} ${digits(date.month, '00')} '
-        '${digits(date.year, '0000')}';
+        NumberFormat(pattern, language == 'ar' ? 'ar_EG' : 'en').format(number);
+    final month = DateFormat.MMM(language)
+        .format(DateTime.utc(date.year, date.month, date.day));
+    return '${digits(date.day, '00')} $month ${digits(date.year, '0000')}';
   }
 
   @override
@@ -46,27 +46,8 @@ class _FlipDateState extends ConsumerState<FlipDate> {
         // Makes the small label easier to hit.
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 450),
-            // One side turns away in the first half, the other one appears in
-            // the second half.
-            switchInCurve: const Interval(0.5, 1, curve: Curves.easeOut),
-            switchOutCurve: const Interval(0.5, 1, curve: Curves.easeOut),
-            transitionBuilder: (child, animation) => AnimatedBuilder(
-              animation: animation,
-              builder: (context, child) => Transform(
-                alignment: Alignment.center,
-                transform: Matrix4.identity()
-                  ..setEntry(3, 2, 0.004)
-                  ..rotateX((1 - animation.value) * pi / 2),
-                child: child,
-              ),
-              child: child,
-            ),
-            layoutBuilder: (current, previous) => Stack(
-              alignment: AlignmentDirectional.centerStart,
-              children: [...previous, ?current],
-            ),
+          child: FlipSwitcher(
+            alignment: AlignmentDirectional.centerStart,
             child: DecoratedBox(
               key: ValueKey(_showHijri),
               decoration: ShapeDecoration(

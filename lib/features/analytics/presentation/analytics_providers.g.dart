@@ -48,7 +48,7 @@ final class RecentRecordsProvider
   }
 }
 
-String _$recentRecordsHash() => r'1b96d12933d536a958080ecc4d36aba894132e9c';
+String _$recentRecordsHash() => r'aef0b9550dbce1acd4c3b5886b098aced0dac469';
 
 @ProviderFor(activeCounters)
 final activeCountersProvider = ActiveCountersProvider._();
@@ -97,11 +97,13 @@ final dhikrSummaryProvider = DhikrSummaryProvider._();
 final class DhikrSummaryProvider
     extends
         $FunctionalProvider<
-          AsyncValue<DhikrSummary>,
-          DhikrSummary,
-          FutureOr<DhikrSummary>
+          AsyncValue<Map<SummaryRange, RangeSummary>>,
+          Map<SummaryRange, RangeSummary>,
+          FutureOr<Map<SummaryRange, RangeSummary>>
         >
-    with $FutureModifier<DhikrSummary>, $FutureProvider<DhikrSummary> {
+    with
+        $FutureModifier<Map<SummaryRange, RangeSummary>>,
+        $FutureProvider<Map<SummaryRange, RangeSummary>> {
   DhikrSummaryProvider._()
     : super(
         from: null,
@@ -118,14 +120,14 @@ final class DhikrSummaryProvider
 
   @$internal
   @override
-  $FutureProviderElement<DhikrSummary> $createElement(
+  $FutureProviderElement<Map<SummaryRange, RangeSummary>> $createElement(
     $ProviderPointer pointer,
   ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<DhikrSummary> create(Ref ref) {
+  FutureOr<Map<SummaryRange, RangeSummary>> create(Ref ref) {
     return dhikrSummary(ref);
   }
 }
 
-String _$dhikrSummaryHash() => r'a802ab00af63fbaa781514b4af09b73490548675';
+String _$dhikrSummaryHash() => r'afe6d827f24b6a254bf487565b1d55ba1dd9b73a';

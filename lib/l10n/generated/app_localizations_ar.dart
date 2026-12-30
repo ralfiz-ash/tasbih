@@ -282,19 +282,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hijriArabicMonths => 'أسماء الأشهر بالعربية';
 
   @override
-  String get analyticsToday => 'أهداف اليوم';
-
-  @override
-  String get analyticsRemaining => 'متبقٍ';
-
-  @override
-  String get analyticsCounted => 'عدد اليوم';
-
-  @override
-  String get analyticsNoGoals =>
-      'حدّد هدفًا يوميًا لأحد أذكارك لمتابعة تقدّمك.';
-
-  @override
   String get analyticsWeek => '٧ أيام';
 
   @override
@@ -389,4 +376,75 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get start => 'ابدأ';
+
+  @override
+  String get history => 'السجل';
+
+  @override
+  String get yesterday => 'أمس';
+
+  @override
+  String get historyEmptyTitle => 'لا يوجد سجل بعد';
+
+  @override
+  String get historyEmptyMessage => 'تظهر أعدادك اليومية هنا عندما تبدأ العدّ.';
+
+  @override
+  String get historyNothingToday => 'لم تعدّ شيئًا اليوم بعد';
+
+  @override
+  String get historyNothingOnDay => 'لا يوجد ذكر في هذا اليوم';
+
+  @override
+  String get chooseDate => 'اختر تاريخًا';
+
+  @override
+  String get previousDay => 'اليوم السابق';
+
+  @override
+  String get nextDay => 'اليوم التالي';
+
+  @override
+  String get dayRepetitions => 'التكرارات';
+
+  @override
+  String get dayDhikrUsed => 'الأذكار';
+
+  @override
+  String get dayGoalsReached => 'الأهداف المحققة';
+
+  @override
+  String get dayGoalsNote => 'مقارنةً بأهدافك اليومية الحالية.';
+
+  @override
+  String historyComparison(String change) {
+    return '$change عن متوسط ٣ أيام';
+  }
+
+  @override
+  String get historyNoComparison => 'لا أذكار في الأيام الثلاثة السابقة';
+
+  @override
+  String get analyticsProgress => 'التقدّم نحو الهدف';
+
+  @override
+  String analyticsDefaultGoal(String goal) {
+    return 'لا يوجد هدف يومي لأي ذكر، لذلك تُقارَن كل الأذكار بهدفك الافتراضي: $goal في اليوم. يمكنك تغييره من الإعدادات.';
+  }
+
+  @override
+  String get analyticsOnlyGoals => 'يشمل الرسم الأذكار التي لها هدف يومي فقط.';
+
+  @override
+  String get showCount => 'عرض العدد';
+
+  @override
+  String get showPercentage => 'عرض النسبة';
+
+  @override
+  String get defaultDailyGoal => 'الهدف اليومي الافتراضي';
+
+  @override
+  String get defaultDailyGoalHint =>
+      'يُستخدم في الإحصاءات ما دام لا يوجد هدف يومي لأي ذكر.';
 }

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/semantics.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +12,7 @@ import 'package:tasbih/features/dhikr/domain/auto_count_setup.dart';
 import 'package:tasbih/features/dhikr/domain/counting_style.dart';
 import 'package:tasbih/features/dhikr/domain/dhikr_counter.dart';
 import 'package:tasbih/features/dhikr/presentation/counting/auto_counter.dart';
+import 'package:tasbih/features/dhikr/presentation/counting/count_totals.dart';
 import 'package:tasbih/features/dhikr/presentation/counting/styles/bead_input.dart';
 import 'package:tasbih/features/dhikr/presentation/counting/styles/count_input.dart';
 import 'package:tasbih/features/dhikr/presentation/counting/styles/ring_input.dart';
@@ -20,6 +21,7 @@ import 'package:tasbih/features/dhikr/presentation/counting/styles/surface_input
 import 'package:tasbih/features/dhikr/presentation/counting/styles/swipe_input.dart';
 import 'package:tasbih/features/dhikr/presentation/dhikr_view_providers.dart';
 import 'package:tasbih/features/dhikr/presentation/home/counter_card.dart';
+import 'package:tasbih/features/dhikr/presentation/progress_ring.dart';
 
 import '../../helpers/pump_app.dart';
 import '../../helpers/test_database.dart';
@@ -54,6 +56,7 @@ void main() {
     int total = 0,
     CountingStyle style = CountingStyle.ring,
     String name = 'Istighfar',
+    String arabicText = 'أستغفر الله',
     TestClock? clock,
   }) async {
     late int id;
@@ -64,7 +67,7 @@ void main() {
         id = await addCounter(
           container,
           name: name,
-          arabicText: 'أستغفر الله',
+          arabicText: arabicText,
           dailyLimit: dailyLimit,
           targetLimit: targetLimit,
           total: total,
@@ -123,6 +126,145 @@ void main() {
       expect(find.byIcon(Icons.check_circle), findsOneWidget);
       expect(find.text('Overall 12 / 100'), findsOneWidget);
     });
+
+    testWidgets('shows a progress ring only for a daily goal', (tester) async {
+      await pumpApp(
+        tester,
+        prepare: (c) async {
+          await addCounter(c, name: 'Daily', dailyLimit: 10, total: 4);
+          await addCounter(c, name: 'Free', total: 7);
+          await addCounter(c, name: 'Target', targetLimit: 100, total: 8);
+        },
+      );
+      for (final (name, rings) in [('Daily', 1), ('Free', 0), ('Target', 0)]) {
+        final card = find.ancestor(
+          of: find.text(name),
+          matching: find.byType(CounterCard),
+        );
+        expect(
+          find.descendant(of: card, matching: find.byType(ProgressRing)),
+          findsNWidgets(rings),
+          reason: name,
+        );
+        expect(
+          find.descendant(of: card, matching: find.text('Today')),
+          findsOneWidget,
+        );
+      }
+    });
+
+    for (final (width, scale) in [
+      (320.0, 1.0),
+      (320.0, 2.0),
+      (320.0, 3.0),
+      (400.0, 1.0),
+      (800.0, 1.0),
+    ]) {
+      testWidgets('shows large counts in full at $width, text x$scale', (
+        tester,
+      ) async {
+        tester.view
+          ..physicalSize = Size(width, 9000)
+          ..devicePixelRatio = 1;
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        const counts = {
+          999: '999',
+          10675: '10,675',
+          299098: '299,098',
+          1250000: '1,250,000',
+          99999999: '99,999,999',
+        };
+        await pumpApp(
+          tester,
+          prepare: (c) async {
+            for (final count in counts.keys) {
+              await addCounter(c, name: 'Free $count', total: count);
+              await addCounter(
+                c,
+                name: 'Goals $count',
+                total: count,
+                dailyLimit: 1000000,
+                targetLimit: 100000000,
+              );
+            }
+          },
+        );
+        expect(tester.takeException(), isNull);
+
+        for (final MapEntry(key: count, value: number) in counts.entries) {
+          for (final name in ['Free $count', 'Goals $count']) {
+            final card = find.ancestor(
+              of: find.text(name),
+              matching: find.byType(CounterCard),
+            );
+            final overall = find.descendant(
+              of: card,
+              matching: find.text(
+                name.startsWith('Free')
+                    ? 'Overall $number'
+                    : 'Overall $number / 100,000,000',
+              ),
+            );
+            expect(overall, findsOneWidget, reason: name);
+
+            // Today's count, too, is in the card at a readable size.
+            final today = find.descendant(
+              of: card,
+              matching: find.textContaining(
+                count > 1000000 && name.startsWith('Goals')
+                    ? '1,000,000 / 1,000,000 +'
+                    : number,
+              ),
+            );
+            expect(
+              today,
+              findsAtLeast(count > 1000000 && name.startsWith('Goals') ? 1 : 2),
+              reason: name,
+            );
+
+            final menu = tester.getRect(
+              find.descendant(of: card, matching: find.byTooltip('Options')),
+            );
+            for (final text
+                in find
+                    .descendant(of: card, matching: find.byType(RichText))
+                    .evaluate()) {
+              final paragraph = text.renderObject! as RenderParagraph;
+              final rect = tester.getRect(find.byWidget(text.widget));
+              if (paragraph.text.toPlainText().contains(RegExp('[0-9]'))) {
+                expect(rect.overlaps(menu), isFalse, reason: name);
+                expect(
+                  tester.getRect(card).expandToInclude(rect),
+                  tester.getRect(card),
+                  reason: name,
+                );
+              }
+            }
+
+            // No number is split over two lines.
+            final paragraph = tester.renderObject<RenderParagraph>(
+              find.descendant(of: overall, matching: find.byType(RichText)),
+            );
+            for (final match in RegExp(
+              '[0-9,]+',
+            ).allMatches(paragraph.text.toPlainText())) {
+              expect(
+                paragraph.getBoxesForSelection(
+                  TextSelection(
+                    baseOffset: match.start,
+                    extentOffset: match.end,
+                  ),
+                ),
+                hasLength(1),
+                reason: '$name: ${match[0]}',
+              );
+            }
+          }
+        }
+      });
+    }
 
     testWidgets('searches names and Arabic text', (tester) async {
       await pumpApp(
@@ -260,6 +402,46 @@ void main() {
       expect((await stored(container, id)).totalCount, 9);
       expect(await todayCount(container, id), 9);
       expect(find.text('9'), findsWidgets);
+    });
+
+    testWidgets('a long dhikr scrolls while the counts stay visible', (
+      tester,
+    ) async {
+      final (container, id) = await pumpCounting(
+        tester,
+        name: List.filled(
+          25,
+          'Allahumma salli ala',
+        ).join(' ').substring(0, 200),
+        arabicText: List.filled(20, 'اللهم صل على محمد وعلى آل محمد').join(' '),
+        dailyLimit: 10,
+        total: 3,
+      );
+      final info = tester.getRect(find.byType(CountTotals));
+      final input = tester.getRect(find.byType(CountInput));
+      expect(info.bottom, lessThanOrEqualTo(input.top));
+      final text = find.descendant(
+        of: find.byType(RawScrollbar),
+        matching: find.byType(Scrollable),
+      );
+      final position = tester.state<ScrollableState>(text).position;
+      expect(position.maxScrollExtent, greaterThan(100));
+      expect(
+        tester.widget<RawScrollbar>(find.byType(RawScrollbar)).thumbVisibility,
+        isTrue,
+      );
+
+      await tester.drag(text, const Offset(0, -150));
+      await tester.pumpAndSettle();
+      expect(position.pixels, greaterThan(50));
+      expect(tester.getRect(find.byType(CountTotals)), info);
+      // Scrolling does not count, and counting does not scroll.
+      expect((await stored(container, id)).totalCount, 3);
+      final scrolled = position.pixels;
+      await tester.tap(find.byType(RingInput));
+      await tester.pumpAndSettle();
+      expect(find.text('4 / 10').hitTestable(), findsOneWidget);
+      expect(position.pixels, scrolled);
     });
 
     testWidgets('a second finger does not count twice', (tester) async {

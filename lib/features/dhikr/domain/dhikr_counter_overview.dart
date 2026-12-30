@@ -10,11 +10,7 @@ class DhikrCounterOverview {
   final int todayCount;
 
   /// Null while the daily limit is disabled.
-  GoalProgress? get dailyProgress {
-    final limit = counter.dailyLimit;
-    if (!counter.dailyLimitEnabled || limit == null) return null;
-    return GoalProgress(count: todayCount, goal: limit);
-  }
+  GoalProgress? get dailyProgress => counter.dailyProgressFor(todayCount);
 
   /// Null while the overall target is disabled.
   GoalProgress? get overallProgress {

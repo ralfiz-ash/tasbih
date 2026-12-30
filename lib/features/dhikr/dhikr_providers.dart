@@ -6,7 +6,6 @@ import '../../core/time/clock.dart';
 import 'data/drift_dhikr_counter_repository.dart';
 import 'data/drift_dhikr_daily_record_repository.dart';
 import 'data/drift_dhikr_preset_repository.dart';
-import 'data/drift_dhikr_session_repository.dart';
 import 'data/stored_counting_style_repository.dart';
 import 'domain/counting_style.dart';
 import 'domain/dhikr_repositories.dart';
@@ -25,13 +24,6 @@ DhikrCounterRepository dhikrCounterRepository(Ref ref) =>
 @Riverpod(keepAlive: true)
 DhikrDailyRecordRepository dhikrDailyRecordRepository(Ref ref) =>
     DriftDhikrDailyRecordRepository(ref.watch(appDatabaseProvider));
-
-@Riverpod(keepAlive: true)
-DhikrSessionRepository dhikrSessionRepository(Ref ref) =>
-    DriftDhikrSessionRepository(
-      ref.watch(appDatabaseProvider),
-      ref.watch(clockProvider),
-    );
 
 @Riverpod(keepAlive: true)
 DhikrPresetRepository dhikrPresetRepository(Ref ref) =>

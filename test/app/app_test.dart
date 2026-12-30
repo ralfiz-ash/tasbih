@@ -7,6 +7,7 @@ import 'package:tasbih/core/settings/app_settings_provider.dart';
 import 'package:tasbih/core/theme/app_colors.dart';
 import 'package:tasbih/core/widgets/hijri_date_text.dart';
 import 'package:tasbih/features/analytics/presentation/analytics_screen.dart';
+import 'package:tasbih/features/dhikr/dhikr_providers.dart';
 import 'package:tasbih/features/dhikr/presentation/home/dhikr_screen.dart';
 import 'package:tasbih/features/quran/presentation/quran_screen.dart';
 import 'package:tasbih/features/settings/presentation/welcome_screen.dart';
@@ -76,12 +77,14 @@ void main() {
     'flips the date on the home screen and adjusts it in the settings',
     (tester) async {
       await pumpApp(tester);
-      // The home screen starts with the Gregorian date.
-      expect(find.text('28 12 2026'), findsOneWidget);
-      expect(find.byType(HijriDateText), findsNothing);
-      await tester.tap(find.text('28 12 2026'));
+      // The home screen starts with the Hijri date.
+      expect(find.text('19 Rajab 1448 AH'), findsOneWidget);
+      await tester.tap(find.text('19 Rajab 1448 AH'));
       await tester.pumpAndSettle();
-      expect(find.text('28 12 2026'), findsNothing);
+      expect(find.text('28 Dec 2026'), findsOneWidget);
+      expect(find.byType(HijriDateText), findsNothing);
+      await tester.tap(find.text('28 Dec 2026'));
+      await tester.pumpAndSettle();
       expect(find.text('19 Rajab 1448 AH'), findsOneWidget);
       String date() => tester
           .widget<Text>(
@@ -103,18 +106,74 @@ void main() {
     },
   );
 
-  testWidgets('analytics shows what remains of the daily goals', (
+  testWidgets('analytics redraws for each range and flips to the count', (
     tester,
   ) async {
     await pumpApp(
       tester,
-      prepare: (c) => addCounter(c, dailyLimit: 100, total: 30),
+      prepare: (c) async {
+        final id = await addCounter(c, dailyLimit: 100, total: 30);
+        await c
+            .read(dhikrCounterRepositoryProvider)
+            .recordCount(
+              counterId: id,
+              date: testToday.addDays(-2),
+              amount: 180,
+            );
+      },
     );
     await tester.tap(tab('Analytics'));
     await tester.pumpAndSettle();
-    expect(find.text('70'), findsOneWidget);
-    expect(find.text('Remaining'), findsOneWidget);
-    expect(find.text('30'), findsNWidgets(3));
+    expect(find.text('30%'), findsOneWidget);
+
+    await tester.tap(find.text('30%'));
+    await tester.pumpAndSettle();
+    expect(find.text('30%'), findsNothing);
+    expect(find.text('30 / 100'), findsOneWidget);
+
+    // The gauge shows the count of the other range too.
+    await tester.tap(find.text('7 days'));
+    await tester.pump();
+    expect(tester.hasRunningAnimations, isTrue);
+    await tester.pumpAndSettle();
+    expect(find.text('210 / 700'), findsOneWidget);
+
+    await tester.tap(find.text('210 / 700'));
+    await tester.tap(find.text('30 days'));
+    await tester.pumpAndSettle();
+    expect(find.text('7%'), findsOneWidget);
+  });
+
+  testWidgets('analytics uses the default daily goal from the settings', (
+    tester,
+  ) async {
+    await pumpApp(tester, prepare: (c) => addCounter(c, total: 50));
+    await tester.tap(tab('Analytics'));
+    await tester.pumpAndSettle();
+    expect(find.text('10%'), findsOneWidget);
+    expect(find.textContaining('your default of 500 a day'), findsOneWidget);
+
+    await tester.tap(tab('Dhikr'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Default daily goal'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, '0');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Enter a whole number'), findsOneWidget);
+    // Arabic digits work as well.
+    await tester.enterText(find.byType(TextField).last, '٢٠٠');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('200'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    await tester.tap(tab('Analytics'));
+    await tester.pumpAndSettle();
+    expect(find.text('25%'), findsOneWidget);
   });
 
   testWidgets('switches to Arabic with a right-to-left layout', (tester) async {
