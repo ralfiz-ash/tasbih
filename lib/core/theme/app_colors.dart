@@ -34,13 +34,13 @@ class AppColors extends ThemeExtension<AppColors> {
   );
 
   static const dark = AppColors(
-    hero: Color(0xFF241A38),
+    hero: Color(0xFF20163A),
     onHero: Color(0xFFFFFFFF),
     progressStart: Color(0xFFF9CF3A),
     progressEnd: Color(0xFFEB8F1E),
     gauge: Color(0xFF7CC0E6),
-    track: Color(0xFF332A47),
-    heroEdge: Color(0xFF6B4EE0),
+    track: Color(0xFF34323D),
+    heroEdge: Color(0xFF7B5CF0),
     navSelected: Color(0xFF5A3626),
     highlight: Color(0x14FFFFFF),
     shadow: Color(0x99000000),

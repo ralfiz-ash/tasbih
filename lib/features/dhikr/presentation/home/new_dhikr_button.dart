@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
-/// A glowing violet pill with a golden plus.
+/// A dark pill with a golden plus.
 class NewDhikrButton extends StatefulWidget {
   const NewDhikrButton({required this.onPressed, super.key});
 
@@ -14,9 +14,8 @@ class NewDhikrButton extends StatefulWidget {
 }
 
 class _NewDhikrButtonState extends State<NewDhikrButton> {
-  // The same in both themes, dark enough for white text.
-  static const _top = Color(0xFF7A5AF0);
-  static const _bottom = Color(0xFF4B2FB8);
+  // The same in both themes.
+  static const _color = Color(0xFF1A1128);
 
   bool _pressed = false;
 
@@ -29,15 +28,16 @@ class _NewDhikrButtonState extends State<NewDhikrButton> {
       duration: const Duration(milliseconds: 120),
       child: DecoratedBox(
         decoration: ShapeDecoration(
-          shape: const StadiumBorder(),
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [_top, _bottom],
+          color: _color,
+          // The dark page would hide the edge of the button.
+          shape: StadiumBorder(
+            side: Theme.of(context).brightness == Brightness.dark
+                ? BorderSide(color: colors.heroEdge, width: 1.5)
+                : BorderSide.none,
           ),
           shadows: [
             BoxShadow(
-              color: _bottom.withValues(alpha: _pressed ? 0.2 : 0.35),
+              color: _color.withValues(alpha: _pressed ? 0.2 : 0.35),
               blurRadius: _pressed ? 6 : 14,
               offset: Offset(0, _pressed ? 2 : 6),
             ),
@@ -67,7 +67,7 @@ class _NewDhikrButtonState extends State<NewDhikrButton> {
                           colors: [colors.progressStart, colors.progressEnd],
                         ),
                       ),
-                      child: Icon(Icons.add_rounded, color: colors.hero),
+                      child: Icon(Icons.add_rounded, color: _color),
                     ),
                     const SizedBox(width: 10),
                     Flexible(

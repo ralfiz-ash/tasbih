@@ -376,6 +376,10 @@ Both themes come from one builder in `app_theme.dart`. Standard roles use
 `ColorScheme`; brand colours without a role are in `AppColors`, a theme
 extension. Values are estimated from the design reference images.
 
+The dark theme uses neutral greys in clear steps (page, card, raised part). Violet and
+gold are accents, and only the header, hero cards and navigation bar have a violet
+background.
+
 ### Right-to-left
 
 Use directional APIs (`EdgeInsetsDirectional`, `AlignmentDirectional`,

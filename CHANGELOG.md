@@ -51,6 +51,8 @@
 - Counting sessions are no longer stored. Upgrading removes them and keeps all counts
   (database version 2).
 - The database is at version 3, with a table for Quran bookmarks.
+- New dark theme: neutral dark greys with violet and gold accents.
+- The New Dhikr button is dark aubergine (`#1A1128`).
 - Settings moved from a tab to a button in the home header.
 - Theme and language choices are now saved.
 - Failed reads are no longer retried automatically; screens show an error with a

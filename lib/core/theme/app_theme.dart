@@ -24,11 +24,26 @@ abstract final class AppTheme {
       seedColor: _seed,
       brightness: Brightness.dark,
     ).copyWith(
-      surface: const Color(0xFF1D162B),
-      onSurface: const Color(0xFFF3F0F8),
-      onSurfaceVariant: const Color(0xFFB5AEC3),
+      // Neutral greys in clear steps, so cards stand out and violet and gold
+      // remain accents.
+      primary: const Color(0xFFA08BFF),
+      onPrimary: const Color(0xFF150C28),
+      primaryContainer: const Color(0xFF33295C),
+      onPrimaryContainer: const Color(0xFFE3DCFF),
+      secondaryContainer: const Color(0xFF33295C),
+      onSecondaryContainer: const Color(0xFFE3DCFF),
+      surface: const Color(0xFF1D1C23),
+      onSurface: const Color(0xFFF2F1F5),
+      onSurfaceVariant: const Color(0xFFABA8B5),
+      surfaceContainerLowest: const Color(0xFF0E0D12),
+      surfaceContainerLow: const Color(0xFF1D1C23),
+      surfaceContainer: const Color(0xFF222129),
+      surfaceContainerHigh: const Color(0xFF292831),
+      surfaceContainerHighest: const Color(0xFF32303B),
+      outline: const Color(0xFF6B6876),
+      outlineVariant: const Color(0xFF35333E),
     ),
-    background: const Color(0xFF110C1B),
+    background: const Color(0xFF0E0D12),
     colors: AppColors.dark,
   );
 
