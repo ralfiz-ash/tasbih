@@ -123,7 +123,8 @@ The Quran text is not in the database; see "Quran content" in
 
 Keys in use: `calendar.type`, `calendar.adjustment_days`,
 `calendar.arabic_month_names`, `user.name`, `app.appearance`, `app.language`,
-`dhikr.counting_style`, `dhikr.default_daily_goal` and `quran.last_read` (surah and ayah).
+`dhikr.counting_style`, `dhikr.default_daily_goal`, `quran.last_read` (surah and ayah) and
+`home_widget.applied_counts` (ids of the widget counts recorded last).
 
 ## Relationships and deletion
 
@@ -144,7 +145,7 @@ Keys in use: `calendar.type`, `calendar.adjustment_days`,
 | Index | Used for |
 | --- | --- |
 | Unique (counterId, localDate) on DhikrDailyRecords | One record per day; a counter's history |
-| (localDate) on DhikrDailyRecords | Statistics across all counters |
+| (localDate) on DhikrDailyRecords | Totals of a range, first and last counted day |
 | (journeyId, readingDate) on KhatmReadingRecords | A journey's readings by date |
 | Unique (surah, ayah) on QuranBookmarks | One bookmark per ayah |
 | (reminderType, relatedEntityId) on ReminderSettings | An entity's reminders |

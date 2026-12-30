@@ -1,5 +1,6 @@
 import '../../../core/time/local_date.dart';
 import 'dhikr_counter.dart';
+import 'dhikr_counter_overview.dart';
 import 'dhikr_daily_record.dart';
 import 'dhikr_preset.dart';
 
@@ -11,6 +12,10 @@ abstract interface class DhikrCounterRepository {
   Stream<DhikrCounter?> watchById(int id);
 
   Future<DhikrCounter?> getById(int id);
+
+  /// Every counter with its count on [date], read once and in one query, so the
+  /// two always belong together.
+  Future<List<DhikrCounterOverview>> getOverviews(LocalDate date);
 
   /// An empty [name] creates an unnamed counter.
   Future<DhikrCounter> create({
@@ -63,6 +68,14 @@ abstract interface class DhikrDailyRecordRepository {
     LocalDate to, {
     int? counterId,
   });
+
+  /// The repetitions of each counter from [from] to [to], both included, by
+  /// counter id. Added up by the database; counters without a record are left
+  /// out.
+  Stream<Map<int, int>> watchTotals(LocalDate from, LocalDate to);
+
+  /// The first and last day with a count; null while nothing is counted.
+  Stream<({LocalDate first, LocalDate last})?> watchCountedRange();
 }
 
 abstract interface class DhikrPresetRepository {

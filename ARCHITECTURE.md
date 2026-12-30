@@ -87,9 +87,25 @@ Drift with one database for the whole app; see
 instance and closes it when the provider container is disposed. SQLite runs on a
 background isolate, so queries do not block the interface.
 
-Code outside the app's main isolate, such as a future notification action or
-home screen widget, must not open a second instance without first enabling
-`shareAcrossIsolates`.
+Code outside the app's main isolate, such as a future notification action, must not
+open a second instance without first enabling `shareAcrossIsolates`. Home screen widgets
+never open the database; see [Home screen widgets](#home-screen-widgets).
+
+**Totals are added up by SQLite**, not in widgets or providers. Nobody loads the whole
+history:
+
+| Read | Query | Index used |
+| --- | --- | --- |
+| Analytics: total per dhikr in a range | `SUM … GROUP BY counter_id` | `idx_dhikr_daily_records_local_date` |
+| History: first and last counted day | One row from each end | `idx_dhikr_daily_records_local_date` |
+| History: one day | That day and the three before it | `idx_dhikr_daily_records_local_date` |
+| Widgets: every dhikr with today's count | One left join | Unique key (counter, date) |
+
+A test checks these plans with `EXPLAIN QUERY PLAN`, so no index was added. Drift streams
+rerun a query only when its tables change, and Riverpod keeps the result while a screen
+shows it, so there is no separate cache that could become outdated. Saving a preference
+that has not changed writes nothing. Khatm readings are still read completely: there is
+one short row for each confirmed reading, and the plan needs all of them.
 
 ### Repositories
 
@@ -369,6 +385,66 @@ no users. Only the conversions of `hijri` are used, behind
 
 **Adding a method:** implement `HijriCalendarEngine`, add a value to
 `HijriCalendarType` and extend `HijriCalendarEngine.of`.
+
+### Home screen widgets
+
+```text
+Drift ──> snapshot (JSON) ──> native store ──> widget
+  ^                               │
+  └── recordCount <── waiting counts <── tap on +
+```
+
+**Drift is the only source of truth.** The widgets cannot open the database: they run
+without Flutter, on iOS even in another process. They read a copy, the *snapshot*, which
+`HomeWidgetHost` writes after changes. The snapshot also holds the translated texts, so
+the widgets use the language of the app. It does not contain the user's name.
+
+**A tap on + is not a second counting system.** It is stored as a *waiting count* (id,
+dhikr, day, number). The widget shows snapshot plus waiting counts. The app records them
+with `recordCount`, the same call as a tap in the app, when it starts, resumes, or is
+still running in the background (Android).
+
+**Nothing is counted twice or lost:**
+
+1. `takeCounts` seals the waiting counts. Later taps start a new entry, so an id always
+   means the same repetitions.
+2. `WidgetCountRepository.apply` records them and saves their ids in one transaction.
+   Known ids are skipped.
+3. `publish` writes the new snapshot and removes the recorded counts in one step, so the
+   number shown never jumps.
+
+If the app stops between two steps, the next run repeats them without effect. Counts of a
+deleted dhikr are dropped. A count belongs to the day of the tap, not the day of recording.
+
+| | Android | iOS |
+| --- | --- | --- |
+| Interface | `RemoteViews`, no extra library | WidgetKit, target `TasbihWidgets` |
+| Store | SharedPreferences, written before the tap returns | File in the App Group `group.com.ashiq.tasbih`, with a file lock between the two processes |
+| Count | Broadcast to a receiver that is not exported | `CountDhikrIntent` (App Intents), iOS 17 and later |
+| Choose a dhikr | `DhikrWidgetConfigActivity` | "Edit Widget", iOS 17 and later |
+| New day | One alarm at midnight that does not wake the phone | Second timeline entry at midnight |
+| Code | `android/.../widget/` | `ios/TasbihWidgets/`, `ios/Runner/HomeWidgetChannel.swift` |
+
+DataStore and Jetpack Glance were not used: the first is asynchronous and brings nothing
+for two values, and the second adds Compose to the app.
+
+**Refreshing.** While the app is open the widgets are hidden, so changes are collected
+for 2 seconds and written at once when the app is left. An unchanged snapshot does not
+refresh the widgets. Nothing polls.
+
+**Opening.** A widget passes `dhikr/<id>`, `quran` or `app`. Dart accepts only these, and
+opens the page above its tab. The Quran widget never changes the reading progress.
+
+**Limitations:**
+
+- Counts made on a widget appear in the history and analytics once the app has run again.
+  Until then the widget shows them.
+- iOS 15 and 16 have no buttons in widgets and no App Intents configuration. The widget
+  shows the dhikr used last, with an arrow instead of +, and a tap opens it.
+- The systems decide when widgets are redrawn. The new day can appear up to about ten
+  minutes late on Android, or when the phone next wakes.
+- There is no undo and no goal message on a widget. The bar shows a reached goal.
+- After "Force stop" Android runs no widget code until the app is opened.
 
 ### Theme
 

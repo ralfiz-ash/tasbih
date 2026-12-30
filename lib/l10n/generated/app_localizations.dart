@@ -1507,6 +1507,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{percent} read'**
   String khatmPercentRead(String percent);
+
+  /// Button on the home screen widget, read by screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Count once'**
+  String get homeWidgetCount;
+
+  /// Home screen widget without any dhikr
+  ///
+  /// In en, this message translates to:
+  /// **'Add a dhikr in Tasbih first.'**
+  String get homeWidgetEmpty;
+
+  /// Home screen widget whose dhikr no longer exists
+  ///
+  /// In en, this message translates to:
+  /// **'This dhikr was deleted. Choose another one.'**
+  String get homeWidgetMissing;
 }
 
 class _AppLocalizationsDelegate

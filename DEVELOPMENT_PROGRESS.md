@@ -9,9 +9,11 @@ Each phase starts only after the previous one is approved.
 | 2 | Dhikr module and app design | Approved 2026-12-29 |
 | 3 | Dhikr history, daily summary and analytics | Approved 2026-12-30 |
 | 4 | Quran reader and Khatm al-Quran journeys | Approved 2026-12-30 |
+| 5 to 7 | Reminders, detailed analytics, announcements | Skipped for now |
+| 8 | Android and iOS home screen widgets | Built 2026-12-30, waiting for review |
 
 Later phases are agreed one at a time. Modules still to build:
-reminders, announcements, home screen widgets and detailed analytics.
+reminders, announcements and detailed analytics.
 
 ## Phase 0: foundation (2026-12-24)
 
@@ -206,6 +208,39 @@ Limitations:
   later.
 - One active journey at a time.
 - No reminders yet.
+
+## Phase 8: home screen widgets (2026-12-30)
+
+Done:
+
+- Dhikr widget: name, Arabic text, overall count, today's count, daily goal, count button,
+  opening the dhikr. Several widgets with different dhikr; two layouts by size
+- Quran widget: last position and active khatm, opening the reader
+- Android with `RemoteViews`; iOS with WidgetKit, App Intents and an App Group
+- Counts from widgets recorded exactly once with the existing counting rules
+- History and analytics totals calculated by the database instead of in memory
+- No change to the database schema and no new package in the app
+
+Checks:
+
+| Check | Result |
+| --- | --- |
+| `dart format .` | Clean |
+| `flutter analyze` | No issues |
+| `flutter test` | 242 passed |
+| Android unit tests (`./gradlew :app:testDebugUnitTest`) | 9 passed |
+| iOS unit tests (`RunnerTests`) | 6 passed, with 100 taps at the same time |
+| Android debug and release build | Succeeded |
+| iOS simulator debug build | Succeeded |
+| Android emulator (API 37) | Preview, adding, choosing, resizing, counting with the app closed, recording, opening the dhikr |
+| iOS widgets on a simulator or device | Not done; left to the project owner |
+| iOS 15 and 16 | Compiled only; no such simulator is installed |
+
+Open:
+
+- On the emulator, 10 injected taps 26 ms apart counted 9, and 4 counted 3. The cause is not
+  known. Check normal and fast tapping on a phone.
+- The App Group needs a development team in Xcode before the app runs on an iPhone.
 
 ## Open items
 

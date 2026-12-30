@@ -8,6 +8,7 @@ import '../../../core/reminders/reminder_type.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/time/local_date.dart';
 import '../domain/dhikr_counter.dart';
+import '../domain/dhikr_counter_overview.dart';
 import '../domain/dhikr_repositories.dart';
 import 'dhikr_mappers.dart';
 
@@ -35,6 +36,26 @@ class DriftDhikrCounterRepository implements DhikrCounterRepository {
   Future<DhikrCounter?> getById(int id) => guardDatabase(
     () async => (await _byId(id).getSingleOrNull())?.toEntity(),
   );
+
+  @override
+  Future<List<DhikrCounterOverview>> getOverviews(LocalDate date) =>
+      guardDatabase(() async {
+        final records = _db.dhikrDailyRecords;
+        final query = _db.select(_db.dhikrCounters).join([
+          leftOuterJoin(
+            records,
+            records.counterId.equalsExp(_db.dhikrCounters.id) &
+                records.localDate.equalsValue(date),
+          ),
+        ])..orderBy([OrderingTerm.asc(_db.dhikrCounters.id)]);
+        return [
+          for (final row in await query.get())
+            DhikrCounterOverview(
+              counter: row.readTable(_db.dhikrCounters).toEntity(),
+              todayCount: row.readTableOrNull(records)?.count ?? 0,
+            ),
+        ];
+      });
 
   @override
   Future<DhikrCounter> create({

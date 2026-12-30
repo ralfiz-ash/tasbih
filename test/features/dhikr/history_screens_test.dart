@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tasbih/app/router/app_router.dart';
 import 'package:tasbih/core/error/storage_exception.dart';
 import 'package:tasbih/core/router/app_routes.dart';
-import 'package:tasbih/core/time/local_date.dart';
 import 'package:tasbih/core/widgets/load_error.dart';
 import 'package:tasbih/features/dhikr/dhikr_providers.dart';
 import 'package:tasbih/features/dhikr/presentation/history/dhikr_history_tile.dart';
@@ -75,12 +74,12 @@ void main() {
       tester,
       prepare: prepare,
       overrides: [
-        allRecordsProvider.overrideWith(
+        countedRangeProvider.overrideWith(
           (ref) => fail
               ? Stream.error(const StorageFailureException('Test'))
               : ref
                     .watch(dhikrDailyRecordRepositoryProvider)
-                    .watchRange(LocalDate.min, LocalDate.max),
+                    .watchCountedRange(),
         ),
       ],
     );

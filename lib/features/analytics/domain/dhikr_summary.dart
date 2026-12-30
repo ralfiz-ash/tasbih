@@ -1,8 +1,6 @@
 import 'dart:math';
 
-import '../../../core/time/local_date.dart';
 import '../../dhikr/domain/dhikr_counter.dart';
-import '../../dhikr/domain/dhikr_daily_record.dart';
 import '../../dhikr/domain/goal_progress.dart';
 
 /// The days up to and including today that a figure covers.
@@ -40,20 +38,14 @@ class RangeSummary {
   final bool leavesOutCounts;
 }
 
-/// Summarizes [range]. [records] must cover it, and may contain other days.
+/// Summarizes [range]. [counts] holds the repetitions of each counter in it, by
+/// counter id.
 RangeSummary summarizeRange(
   SummaryRange range, {
-  required LocalDate today,
   required List<DhikrCounter> counters,
-  required List<DhikrDailyRecord> records,
+  required Map<int, int> counts,
   required int defaultDailyGoal,
 }) {
-  final first = today.addDays(1 - range.days);
-  final counts = <int, int>{};
-  for (final record in records) {
-    if (record.localDate < first || record.localDate > today) continue;
-    counts[record.counterId] = (counts[record.counterId] ?? 0) + record.count;
-  }
   final total = counts.values.fold(0, (sum, count) => sum + count);
 
   var done = 0;

@@ -8,47 +8,89 @@ part of 'analytics_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// The repetitions of each counter during [range], by counter id.
 
-@ProviderFor(recentRecords)
-final recentRecordsProvider = RecentRecordsProvider._();
+@ProviderFor(rangeCounts)
+final rangeCountsProvider = RangeCountsFamily._();
 
-final class RecentRecordsProvider
+/// The repetitions of each counter during [range], by counter id.
+
+final class RangeCountsProvider
     extends
         $FunctionalProvider<
-          AsyncValue<List<DhikrDailyRecord>>,
-          List<DhikrDailyRecord>,
-          Stream<List<DhikrDailyRecord>>
+          AsyncValue<Map<int, int>>,
+          Map<int, int>,
+          Stream<Map<int, int>>
         >
-    with
-        $FutureModifier<List<DhikrDailyRecord>>,
-        $StreamProvider<List<DhikrDailyRecord>> {
-  RecentRecordsProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'recentRecordsProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+    with $FutureModifier<Map<int, int>>, $StreamProvider<Map<int, int>> {
+  /// The repetitions of each counter during [range], by counter id.
+  RangeCountsProvider._({
+    required RangeCountsFamily super.from,
+    required SummaryRange super.argument,
+  }) : super(
+         retry: null,
+         name: r'rangeCountsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
-  String debugGetCreateSourceHash() => _$recentRecordsHash();
+  String debugGetCreateSourceHash() => _$rangeCountsHash();
+
+  @override
+  String toString() {
+    return r'rangeCountsProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
-  $StreamProviderElement<List<DhikrDailyRecord>> $createElement(
+  $StreamProviderElement<Map<int, int>> $createElement(
     $ProviderPointer pointer,
   ) => $StreamProviderElement(pointer);
 
   @override
-  Stream<List<DhikrDailyRecord>> create(Ref ref) {
-    return recentRecords(ref);
+  Stream<Map<int, int>> create(Ref ref) {
+    final argument = this.argument as SummaryRange;
+    return rangeCounts(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is RangeCountsProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
   }
 }
 
-String _$recentRecordsHash() => r'aef0b9550dbce1acd4c3b5886b098aced0dac469';
+String _$rangeCountsHash() => r'479a03b41f19c7ef20ddbf54488b51b37889cb71';
+
+/// The repetitions of each counter during [range], by counter id.
+
+final class RangeCountsFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<Map<int, int>>, SummaryRange> {
+  RangeCountsFamily._()
+    : super(
+        retry: null,
+        name: r'rangeCountsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The repetitions of each counter during [range], by counter id.
+
+  RangeCountsProvider call(SummaryRange range) =>
+      RangeCountsProvider._(argument: range, from: this);
+
+  @override
+  String toString() => r'rangeCountsProvider';
+}
 
 @ProviderFor(activeCounters)
 final activeCountersProvider = ActiveCountersProvider._();
@@ -130,4 +172,4 @@ final class DhikrSummaryProvider
   }
 }
 
-String _$dhikrSummaryHash() => r'afe6d827f24b6a254bf487565b1d55ba1dd9b73a';
+String _$dhikrSummaryHash() => r'166341d50d66a181f028eceadafd8dfacc2777ee';

@@ -1172,5 +1172,17 @@
         "type": "String"
       }
     }
+  },
+  "homeWidgetCount": "Count once",
+  "@homeWidgetCount": {
+    "description": "Button on the home screen widget, read by screen readers"
+  },
+  "homeWidgetEmpty": "Add a dhikr in Tasbih first.",
+  "@homeWidgetEmpty": {
+    "description": "Home screen widget without any dhikr"
+  },
+  "homeWidgetMissing": "This dhikr was deleted. Choose another one.",
+  "@homeWidgetMissing": {
+    "description": "Home screen widget whose dhikr no longer exists"
   }
 }

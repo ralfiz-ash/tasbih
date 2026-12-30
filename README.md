@@ -3,8 +3,9 @@
 A Misbaha to keep track of your Dhikr. Flutter app for Android and iOS, in
 English and Arabic.
 
-**Status:** Phases 0 to 4 are built: foundation, database, Hijri calendar, dhikr
-module, history and analytics, Quran reader and Khatm al-Quran journeys. See
+**Status:** Phases 0 to 4 and 8 are built: foundation, database, Hijri calendar, dhikr
+module, history and analytics, Quran reader, Khatm al-Quran journeys
+and home screen widgets. See
 [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
 
 ## Requirements
@@ -19,6 +20,9 @@ module, history and analytics, Quran reader and Khatm al-Quran journeys. See
 flutter pub get
 flutter run
 ```
+
+To run on an iPhone, select your team in Xcode for both targets, `Runner` and
+`TasbihWidgets`. They share data through the App Group `group.com.ashiq.tasbih`.
 
 ## Quran text
 
@@ -48,6 +52,14 @@ dart format .
 flutter analyze
 flutter test
 ```
+
+The native part of the widgets has its own tests:
+
+```bash
+cd android && ./gradlew :app:testDebugUnitTest
+```
+
+On iOS, run the `RunnerTests` target in Xcode.
 
 ## Branches
 

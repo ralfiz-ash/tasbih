@@ -40,4 +40,46 @@ class DriftDhikrDailyRecordRepository implements DhikrDailyRecordRepository {
         .map((rows) => [for (final row in rows) row.toEntity()])
         .guarded();
   }
+
+  @override
+  Stream<Map<int, int>> watchTotals(LocalDate from, LocalDate to) {
+    final records = _db.dhikrDailyRecords;
+    final total = records.count.sum();
+    final query = _db.selectOnly(records)
+      ..addColumns([records.counterId, total])
+      ..where(records.localDate.isBetweenValues('$from', '$to'))
+      ..groupBy([records.counterId]);
+    return query
+        .watch()
+        .map(
+          (rows) => {
+            for (final row in rows)
+              row.read(records.counterId)!: row.read(total) ?? 0,
+          },
+        )
+        .guarded();
+  }
+
+  @override
+  Stream<({LocalDate first, LocalDate last})?> watchCountedRange() {
+    // Two reads from the ends of the date index. MIN and MAX in one query would
+    // read every record.
+    return _db
+        .customSelect(
+          'SELECT '
+          '(SELECT local_date FROM dhikr_daily_records WHERE count > 0 '
+          'ORDER BY local_date LIMIT 1) AS first, '
+          '(SELECT local_date FROM dhikr_daily_records WHERE count > 0 '
+          'ORDER BY local_date DESC LIMIT 1) AS last',
+          readsFrom: {_db.dhikrDailyRecords},
+        )
+        .watchSingle()
+        .map((row) {
+          final first = row.read<String?>('first');
+          final last = row.read<String?>('last');
+          if (first == null || last == null) return null;
+          return (first: LocalDate.parse(first), last: LocalDate.parse(last));
+        })
+        .guarded();
+  }
 }

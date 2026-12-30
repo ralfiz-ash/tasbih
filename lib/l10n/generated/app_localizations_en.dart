@@ -825,4 +825,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String khatmPercentRead(String percent) {
     return '$percent read';
   }
+
+  @override
+  String get homeWidgetCount => 'Count once';
+
+  @override
+  String get homeWidgetEmpty => 'Add a dhikr in Tasbih first.';
+
+  @override
+  String get homeWidgetMissing => 'This dhikr was deleted. Choose another one.';
 }

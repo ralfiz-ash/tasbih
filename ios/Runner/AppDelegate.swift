@@ -13,6 +13,10 @@ import UIKit
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
 
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "HomeWidgetChannel") {
+      HomeWidgetChannel.register(with: registrar)
+    }
+
     // Used by lib/core/device/screen_awake.dart.
     let channel = FlutterMethodChannel(
       name: "com.ashiq.tasbih/screen",

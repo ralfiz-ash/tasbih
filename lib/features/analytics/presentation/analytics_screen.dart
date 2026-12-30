@@ -53,7 +53,7 @@ class AnalyticsScreen extends ConsumerWidget {
         AsyncValue(hasError: true) => LoadError(
           onRetry: () => ref
             ..invalidate(activeCountersProvider)
-            ..invalidate(recentRecordsProvider),
+            ..invalidate(rangeCountsProvider),
         ),
         _ => const Center(child: CircularProgressIndicator()),
       },

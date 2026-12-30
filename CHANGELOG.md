@@ -43,6 +43,8 @@
   finish. Readings are recorded only when confirmed. Journeys can be paused, resumed,
   completed and edited, and the last reading can be undone.
 - Reading history of all journeys.
+- Home screen widgets for Android and iOS: a dhikr with its counts, daily goal and a count
+  button (iOS 17 and later), and the last Quran position with the khatm progress.
 - Reserved Firebase integration folder, without Firebase packages.
 - Widget and database tests, and project documentation.
 
@@ -51,6 +53,7 @@
 - Counting sessions are no longer stored. Upgrading removes them and keeps all counts
   (database version 2).
 - The database is at version 3, with a table for Quran bookmarks.
+- History and analytics totals are calculated by the database instead of loading all records.
 - New dark theme: neutral dark greys with violet and gold accents.
 - The New Dhikr button is dark aubergine (`#1A1128`).
 - Settings moved from a tab to a button in the home header.

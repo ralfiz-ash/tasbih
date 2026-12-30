@@ -234,5 +234,8 @@
   "khatmJourneys": "رحلات الختمة",
   "khatmCurrent": "الحالية",
   "khatmCompletedList": "المكتملة",
-  "khatmPercentRead": "قُرئ {percent}"
+  "khatmPercentRead": "قُرئ {percent}",
+  "homeWidgetCount": "عدّ مرة",
+  "homeWidgetEmpty": "أضف ذكرًا في تسبيح أولًا.",
+  "homeWidgetMissing": "حُذف هذا الذكر. اختر ذكرًا آخر."
 }

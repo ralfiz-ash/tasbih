@@ -47,3 +47,9 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+    // Android provides these classes on a phone, but only as stubs in unit tests.
+    testImplementation("org.json:json:20250517")
+}

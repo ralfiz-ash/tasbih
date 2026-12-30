@@ -97,7 +97,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         (_, AsyncValue(hasError: true)) => LoadError(
           onRetry: () => ref
             ..invalidate(dhikrCountersProvider)
-            ..invalidate(allRecordsProvider),
+            ..invalidate(countedRangeProvider)
+            ..invalidate(dayRecordsProvider),
         ),
         _ => const Center(child: CircularProgressIndicator()),
       },

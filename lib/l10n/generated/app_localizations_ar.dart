@@ -828,4 +828,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String khatmPercentRead(String percent) {
     return 'قُرئ $percent';
   }
+
+  @override
+  String get homeWidgetCount => 'عدّ مرة';
+
+  @override
+  String get homeWidgetEmpty => 'أضف ذكرًا في تسبيح أولًا.';
+
+  @override
+  String get homeWidgetMissing => 'حُذف هذا الذكر. اختر ذكرًا آخر.';
 }

@@ -1,3 +1,5 @@
+import 'package:drift/drift.dart';
+
 import '../database/app_database.dart';
 import '../database/database_guard.dart';
 import '../time/clock.dart';
@@ -30,14 +32,27 @@ class DriftAppPreferencesRepository implements AppPreferencesRepository {
     final now = databaseTimestamp(_clock);
     // A batch runs in a transaction.
     return _db.batch(
-      (b) => b.insertAllOnConflictUpdate(_db.appPreferences, [
-        for (final MapEntry(:key, :value) in values.entries)
-          AppPreferencesCompanion.insert(
-            key: key,
-            value: value,
-            updatedAt: now,
-          ),
-      ]),
+      (b) => b.insertAll(
+        _db.appPreferences,
+        [
+          for (final MapEntry(:key, :value) in values.entries)
+            AppPreferencesCompanion.insert(
+              key: key,
+              value: value,
+              updatedAt: now,
+            ),
+        ],
+        // Writes nothing when the value is already stored.
+        onConflict:
+            DoUpdate<$AppPreferencesTable, AppPreferenceRow>.withExcluded(
+              (old, excluded) => AppPreferencesCompanion.custom(
+                value: excluded.value,
+                updatedAt: excluded.updatedAt,
+              ),
+              where: (old, excluded) =>
+                  old.value.equalsExp(excluded.value).not(),
+            ),
+      ),
     );
   });
 

@@ -8,16 +8,14 @@ part of 'history_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Every daily record, oldest first. Includes days after today, which exist
-/// when the user has travelled west across midnight.
+/// The records needed to show [date]: its own and those it is compared with.
 
-@ProviderFor(allRecords)
-final allRecordsProvider = AllRecordsProvider._();
+@ProviderFor(dayRecords)
+final dayRecordsProvider = DayRecordsFamily._();
 
-/// Every daily record, oldest first. Includes days after today, which exist
-/// when the user has travelled west across midnight.
+/// The records needed to show [date]: its own and those it is compared with.
 
-final class AllRecordsProvider
+final class DayRecordsProvider
     extends
         $FunctionalProvider<
           AsyncValue<List<DhikrDailyRecord>>,
@@ -27,21 +25,27 @@ final class AllRecordsProvider
     with
         $FutureModifier<List<DhikrDailyRecord>>,
         $StreamProvider<List<DhikrDailyRecord>> {
-  /// Every daily record, oldest first. Includes days after today, which exist
-  /// when the user has travelled west across midnight.
-  AllRecordsProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'allRecordsProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  /// The records needed to show [date]: its own and those it is compared with.
+  DayRecordsProvider._({
+    required DayRecordsFamily super.from,
+    required LocalDate super.argument,
+  }) : super(
+         retry: null,
+         name: r'dayRecordsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
-  String debugGetCreateSourceHash() => _$allRecordsHash();
+  String debugGetCreateSourceHash() => _$dayRecordsHash();
+
+  @override
+  String toString() {
+    return r'dayRecordsProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -51,20 +55,96 @@ final class AllRecordsProvider
 
   @override
   Stream<List<DhikrDailyRecord>> create(Ref ref) {
-    return allRecords(ref);
+    final argument = this.argument as LocalDate;
+    return dayRecords(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is DayRecordsProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
   }
 }
 
-String _$allRecordsHash() => r'8c711e5ac2fcf692f5911f5a2ed260708be55371';
+String _$dayRecordsHash() => r'948cc3f15972c936cf7ea9c2d6bba86fea1a3dca';
+
+/// The records needed to show [date]: its own and those it is compared with.
+
+final class DayRecordsFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<DhikrDailyRecord>>, LocalDate> {
+  DayRecordsFamily._()
+    : super(
+        retry: null,
+        name: r'dayRecordsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The records needed to show [date]: its own and those it is compared with.
+
+  DayRecordsProvider call(LocalDate date) =>
+      DayRecordsProvider._(argument: date, from: this);
+
+  @override
+  String toString() => r'dayRecordsProvider';
+}
+
+@ProviderFor(countedRange)
+final countedRangeProvider = CountedRangeProvider._();
+
+final class CountedRangeProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<({LocalDate first, LocalDate last})?>,
+          ({LocalDate first, LocalDate last})?,
+          Stream<({LocalDate first, LocalDate last})?>
+        >
+    with
+        $FutureModifier<({LocalDate first, LocalDate last})?>,
+        $StreamProvider<({LocalDate first, LocalDate last})?> {
+  CountedRangeProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'countedRangeProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$countedRangeHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<({LocalDate first, LocalDate last})?> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<({LocalDate first, LocalDate last})?> create(Ref ref) {
+    return countedRange(ref);
+  }
+}
+
+String _$countedRangeHash() => r'ffd338e62ad538a31c2c0825b9ae6bb40b8626ac';
 
 /// The days that can be selected: from the first count until today. Null while
-/// nothing has been counted.
+/// nothing has been counted. Includes days after today, which exist when the
+/// user has travelled west across midnight.
 
 @ProviderFor(historyRange)
 final historyRangeProvider = HistoryRangeProvider._();
 
 /// The days that can be selected: from the first count until today. Null while
-/// nothing has been counted.
+/// nothing has been counted. Includes days after today, which exist when the
+/// user has travelled west across midnight.
 
 final class HistoryRangeProvider
     extends
@@ -77,7 +157,8 @@ final class HistoryRangeProvider
         $FutureModifier<({LocalDate first, LocalDate last})?>,
         $FutureProvider<({LocalDate first, LocalDate last})?> {
   /// The days that can be selected: from the first count until today. Null while
-  /// nothing has been counted.
+  /// nothing has been counted. Includes days after today, which exist when the
+  /// user has travelled west across midnight.
   HistoryRangeProvider._()
     : super(
         from: null,
@@ -104,7 +185,7 @@ final class HistoryRangeProvider
   }
 }
 
-String _$historyRangeHash() => r'f10b2608d00f507ad4e9b0bf56935b45ffeec095';
+String _$historyRangeHash() => r'd9db73a47cf2ba9e9fa50edad2f30606c995a2c3';
 
 @ProviderFor(daySummary)
 final daySummaryProvider = DaySummaryFamily._();
@@ -161,7 +242,7 @@ final class DaySummaryProvider
   }
 }
 
-String _$daySummaryHash() => r'857117b08ab0c329faae26f41303fa3642a4e6be';
+String _$daySummaryHash() => r'8c68db822fe44e4b5bfdec961ca9af7a5c40a06c';
 
 final class DaySummaryFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<DhikrDaySummary>, LocalDate> {
