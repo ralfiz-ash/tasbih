@@ -279,9 +279,16 @@ Checks: `flutter analyze` without issues, 265 tests passed, Android release buil
 Rendered in light, dark, Arabic, landscape and on a small screen with double text size. Not
 tried on a device.
 
+## App icon (2026-12-31)
+
+- Made from `store/logo_original.png`: all iOS sizes, Android launcher icons with adaptive and
+  themed layers, and the store images `store/play_store_icon_512.png` and
+  `store/app_store_icon_1024.png`
+- Android and iOS simulator builds succeeded. Not seen on a device yet
+
 ## Open items
 
-- The app icon and launch screen are still Flutter's defaults.
+- The launch screen is still Flutter's default.
 - Android release builds use the debug signing key. Set up release signing before
   publishing.
 - CocoaPods is not installed on the development Mac. Phase 0 does not need it,

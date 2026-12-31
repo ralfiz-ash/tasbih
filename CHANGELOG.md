@@ -14,6 +14,7 @@
 - Six predefined dhikr.
 - Offline Hijri calendar with Umm al-Qura and civil methods, day adjustment, and
   English and Arabic formatting.
+- App icon for Android and iOS, and the images for the stores.
 - Four introduction pages on the first start, also in the settings.
 - Welcome screen that asks for the user's name once, and a greeting on the home
   screen.
