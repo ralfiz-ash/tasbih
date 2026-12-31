@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AppColors.light.hero, which the app shows until its settings have loaded. -->
+    <color name="launch_background">#1A1128</color>
+</resources>

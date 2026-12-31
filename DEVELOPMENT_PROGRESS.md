@@ -307,10 +307,17 @@ Checks: `flutter analyze` without issues, 280 tests passed, Android release and 
 builds succeeded. Rendered in light, dark, Arabic, landscape and on a small screen with double
 text size. Not tried on a device.
 
+## Launch screen (2026-12-31)
+
+- The Tasbih icon on the app's dark purple, the same in light and dark mode
+- Android 12 and later draw it from `values-v31/styles.xml`, older versions from
+  `drawable/launch_background.xml`; iOS uses `LaunchScreen.storyboard`
+
+Checks: 281 tests passed, Android release and iOS simulator builds succeeded.
+
 ## Open items
 
-- Set GitHub Pages to the `/docs` folder, then check the two links in the README.
-- The launch screen is still Flutter's default.
+- The launch screen has not been seen on a device yet.
 - Android release builds use the debug signing key. Set up release signing before
   publishing.
 - CocoaPods is not installed on the development Mac. Phase 0 does not need it,

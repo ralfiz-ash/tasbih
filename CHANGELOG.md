@@ -7,6 +7,7 @@
 - Delete my data in the settings: erases everything on the device after a confirmation.
 - Privacy policy in the app, and the same text as a page for the stores.
 - Send feedback in the settings, by email.
+- Launch screen with the Tasbih icon on Android and iOS.
 
 ### Fixed
 
