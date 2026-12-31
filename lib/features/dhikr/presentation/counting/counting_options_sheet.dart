@@ -11,8 +11,8 @@ import '../dhikr_view_providers.dart';
 
 enum CountingOption { edit, reset, delete }
 
-/// Shows the counting style and the actions for [counter]. A style is saved at
-/// once; an action is returned.
+/// Shows the counting style and the actions for [counter]. Every choice
+/// closes the sheet: a style is saved, an action is returned.
 Future<CountingOption?> showCountingOptions(
   BuildContext context,
   DhikrCounter counter,
@@ -36,8 +36,10 @@ class _OptionsSheet extends ConsumerWidget {
   ) async {
     final messenger = ScaffoldMessenger.of(context);
     final message = AppLocalizations.of(context).saveFailed;
+    final repository = ref.read(countingStyleRepositoryProvider);
+    Navigator.of(context).pop();
     try {
-      await ref.read(countingStyleRepositoryProvider).save(style);
+      await repository.save(style);
     } on StorageException {
       messenger.showSnackBar(SnackBar(content: Text(message)));
     }

@@ -511,9 +511,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Slide'));
       await tester.pumpAndSettle();
-      await tester.tapAt(const Offset(10, 10));
-      await tester.pumpAndSettle();
 
+      // The choice closes the sheet.
+      expect(find.byType(BottomSheet), findsNothing);
       expect(find.byType(SlideInput), findsOneWidget);
       expect(
         await firstOf(
