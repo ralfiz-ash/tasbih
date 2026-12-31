@@ -55,3 +55,6 @@ app.*.map.json
 *.jks
 *.keystore
 key.properties
+
+# Store screenshots, kept only on the development Mac (11 MB)
+/store/screenshots/
