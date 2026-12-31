@@ -47,7 +47,7 @@ final dhikrPresetSeed = [
     sortOrder: 5,
   ),
   DhikrPresetsCompanion.insert(
-    name: 'Swallallahu Ala muhammed Swallallahu Alayhivasallam',
+    name: 'Sallallahu Ala Muhammad, Sallallahu Alayhi Wasallam',
     arabicText:
         'صَلَّى اللَّهُ عَلَى مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ',
     transliteration: 'Sāllāllāhu ālā Muhammad, sāllāllāhu ālāyhi wā sāllām',
@@ -58,4 +58,7 @@ final dhikrPresetSeed = [
 ];
 
 /// Names of presets that earlier versions added and this one no longer has.
-const retiredDhikrPresets = ['Allahumma Salli Ala Muhammad'];
+const retiredDhikrPresets = [
+  'Allahumma Salli Ala Muhammad',
+  'Swallallahu Ala muhammed Swallallahu Alayhivasallam',
+];

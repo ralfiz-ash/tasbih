@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tasbih/core/database/app_database.dart';
 import 'package:tasbih/core/database/database_guard.dart';
+import 'package:tasbih/core/database/seed/dhikr_preset_seed.dart';
 import 'package:tasbih/core/error/storage_exception.dart';
 import 'package:tasbih/core/time/local_date.dart';
 
@@ -185,7 +186,7 @@ void main() {
         'Allahu Akbar',
         'Astaghfirullah',
         'La ilaha illallah',
-        'Swallallahu Ala muhammed Swallallahu Alayhivasallam',
+        'Sallallahu Ala Muhammad, Sallallahu Alayhi Wasallam',
       ]);
       for (final p in presets) {
         expect(p.arabicText, matches(RegExp(r'[\u0600-\u06FF]')));
@@ -203,22 +204,24 @@ void main() {
       const oldMeaning = 'O Allah, send blessings upon Muhammad';
 
       final first = AppDatabase(NativeDatabase(file));
-      // As left by earlier versions: both presets, the new one with wrong texts.
-      await first
-          .into(first.dhikrPresets)
-          .insert(
-            DhikrPresetsCompanion.insert(
-              name: oldName,
-              arabicText: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ',
-              transliteration: 'Allāhumma ṣalli ʿalā Muḥammad',
-              meaning: oldMeaning,
-              category: 'salawat',
-              sortOrder: 6,
-            ),
-          );
+      // As left by earlier versions: all presets, the new one with wrong texts.
+      for (final name in retiredDhikrPresets) {
+        await first
+            .into(first.dhikrPresets)
+            .insert(
+              DhikrPresetsCompanion.insert(
+                name: name,
+                arabicText: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ',
+                transliteration: 'Allāhumma ṣalli ʿalā Muḥammad',
+                meaning: oldMeaning,
+                category: 'salawat',
+                sortOrder: 6,
+              ),
+            );
+      }
       await (first.update(
         first.dhikrPresets,
-      )..where((p) => p.name.like('Swallallahu%'))).write(
+      )..where((p) => p.name.like('Sallallahu%'))).write(
         const DhikrPresetsCompanion(
           transliteration: Value(''),
           meaning: Value(oldMeaning),
@@ -244,7 +247,7 @@ void main() {
       final salawat = await (second.select(
         second.dhikrPresets,
       )..where((p) => p.category.equals('salawat'))).getSingle();
-      expect(salawat.name, startsWith('Swallallahu'));
+      expect(salawat.name, startsWith('Sallallahu'));
       expect(salawat.transliteration, isNotEmpty);
       expect(salawat.meaning, startsWith('May Allah send blessings'));
       expect(await second.select(second.dhikrCounters).getSingle(), counter);

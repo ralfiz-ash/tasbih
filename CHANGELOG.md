@@ -16,7 +16,7 @@
   existing users. Dhikr they already added stay as they are.
 - The expected finish of a khatm no longer counts today as a day without reading, which
   showed a late date to users who were on track.
-- "Unnamed dhikr" is spelled correctly.
+- "Unnamed dhikr" and the name of the Salawat suggestion are spelled correctly.
 
 ### Removed
 
