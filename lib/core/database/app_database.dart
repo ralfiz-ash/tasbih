@@ -61,17 +61,21 @@ class AppDatabase extends _$AppDatabase {
     from2To3: (m, schema) => m.createTable(schema.quranBookmarks),
   );
 
-  /// Adds missing presets and leaves existing ones unchanged.
+  /// Brings the presets in line with [dhikrPresetSeed]: adds missing ones,
+  /// updates their texts and removes retired ones. Whether one is hidden stays.
   ///
-  /// Runs on every start, so presets added in an app update reach existing
-  /// users.
-  Future<void> seedDhikrPresets() => batch(
-    (b) => b.insertAll(
-      dhikrPresets,
-      dhikrPresetSeed,
-      mode: InsertMode.insertOrIgnore,
-    ),
-  );
+  /// Runs on every start, so changes in an app update reach existing users. The
+  /// users' own dhikr are copies and never change.
+  Future<void> seedDhikrPresets() => batch((b) {
+    b.deleteWhere(dhikrPresets, (p) => p.name.isIn(retiredDhikrPresets));
+    for (final preset in dhikrPresetSeed) {
+      b.insert(
+        dhikrPresets,
+        preset,
+        onConflict: DoUpdate((_) => preset, target: [dhikrPresets.name]),
+      );
+    }
+  });
 }
 
 /// The app's only database instance. Only repositories may read this provider.

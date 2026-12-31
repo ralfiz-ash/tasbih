@@ -163,11 +163,11 @@ needed, for example to keep a Ramadan total fixed, add a snapshot column then.
 
 ## Seed data
 
-`lib/core/database/seed/dhikr_preset_seed.dart` holds six presets. They are
-inserted on every start, and presets whose name already exists are skipped. This
-never duplicates or overwrites a preset, and it delivers new presets in app
-updates. To rename a preset, use a migration; changing the name in the seed file
-would add a second one.
+`lib/core/database/seed/dhikr_preset_seed.dart` holds six presets. On every start,
+missing ones are added, the texts of existing ones are updated, and the names in
+`retiredDhikrPresets` are removed. App updates therefore change presets without a
+migration. `is_active` is kept. A user's dhikr is a copy of its preset and never changes.
+To rename a preset, change its name and add the old one to `retiredDhikrPresets`.
 
 ## Migrations
 

@@ -8,6 +8,11 @@
 - Privacy policy in the app, and the same text as a page for the stores.
 - Send feedback in the settings, by email.
 
+### Fixed
+
+- The Salawat suggestion has the meaning of its new text, and replaces the old one for
+  existing users. Dhikr they already added stay as they are.
+
 ## 1.0.0 (build 1), not published yet
 
 ### Added

@@ -185,7 +185,7 @@ void main() {
         'Allahu Akbar',
         'Astaghfirullah',
         'La ilaha illallah',
-        'Swallallahu Ala muhammed Swallallahu Alayhivasallam'
+        'Swallallahu Ala muhammed Swallallahu Alayhivasallam',
       ]);
       for (final p in presets) {
         expect(p.arabicText, matches(RegExp(r'[\u0600-\u06FF]')));
@@ -195,7 +195,62 @@ void main() {
       }
     });
 
-    test('is not duplicated or overwritten after a restart', () async {
+    test('replaces the old Salawat and keeps the dhikr of the user', () async {
+      final directory = Directory.systemTemp.createTempSync('tasbih_test');
+      addTearDown(() => directory.deleteSync(recursive: true));
+      final file = File('${directory.path}/test.sqlite');
+      const oldName = 'Allahumma Salli Ala Muhammad';
+      const oldMeaning = 'O Allah, send blessings upon Muhammad';
+
+      final first = AppDatabase(NativeDatabase(file));
+      // As left by earlier versions: both presets, the new one with wrong texts.
+      await first
+          .into(first.dhikrPresets)
+          .insert(
+            DhikrPresetsCompanion.insert(
+              name: oldName,
+              arabicText: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ',
+              transliteration: 'Allāhumma ṣalli ʿalā Muḥammad',
+              meaning: oldMeaning,
+              category: 'salawat',
+              sortOrder: 6,
+            ),
+          );
+      await (first.update(
+        first.dhikrPresets,
+      )..where((p) => p.name.like('Swallallahu%'))).write(
+        const DhikrPresetsCompanion(
+          transliteration: Value(''),
+          meaning: Value(oldMeaning),
+        ),
+      );
+      final now = DateTime.utc(2026);
+      await first
+          .into(first.dhikrCounters)
+          .insert(
+            DhikrCountersCompanion.insert(
+              name: oldName,
+              meaning: const Value(oldMeaning),
+              totalCount: const Value(99),
+              createdAt: now,
+              updatedAt: now,
+            ),
+          );
+      final counter = await first.select(first.dhikrCounters).getSingle();
+      await first.close();
+
+      final second = AppDatabase(NativeDatabase(file));
+      addTearDown(second.close);
+      final salawat = await (second.select(
+        second.dhikrPresets,
+      )..where((p) => p.category.equals('salawat'))).getSingle();
+      expect(salawat.name, startsWith('Swallallahu'));
+      expect(salawat.transliteration, isNotEmpty);
+      expect(salawat.meaning, startsWith('May Allah send blessings'));
+      expect(await second.select(second.dhikrCounters).getSingle(), counter);
+    });
+
+    test('is not duplicated or shown again after a restart', () async {
       final directory = Directory.systemTemp.createTempSync('tasbih_test');
       addTearDown(() => directory.deleteSync(recursive: true));
       final file = File('${directory.path}/test.sqlite');

@@ -2,8 +2,9 @@ import '../app_database.dart';
 
 /// The predefined dhikr shipped with the app.
 ///
-/// A preset's name identifies it, so renaming one here adds a second preset
-/// instead of changing the first. Rename through a migration.
+/// A preset's name identifies it. Other texts can be changed here and reach
+/// existing users. To rename or remove one, also add its old name to
+/// [retiredDhikrPresets].
 final dhikrPresetSeed = [
   DhikrPresetsCompanion.insert(
     name: 'SubhanAllah',
@@ -47,10 +48,14 @@ final dhikrPresetSeed = [
   ),
   DhikrPresetsCompanion.insert(
     name: 'Swallallahu Ala muhammed Swallallahu Alayhivasallam',
-    arabicText: 'صَلَّى اللَّهُ عَلَى مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ',
+    arabicText:
+        'صَلَّى اللَّهُ عَلَى مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ',
     transliteration: 'Sāllāllāhu ālā Muhammad, sāllāllāhu ālāyhi wā sāllām',
-    meaning: 'O Allah, send blessings upon Muhammad',
+    meaning: 'May Allah send blessings upon Muhammad, may Allah send blessings and peace upon him',
     category: 'salawat',
     sortOrder: 6,
   ),
 ];
+
+/// Names of presets that earlier versions added and this one no longer has.
+const retiredDhikrPresets = ['Allahumma Salli Ala Muhammad'];
