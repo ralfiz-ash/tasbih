@@ -466,6 +466,17 @@ always shows the state and can start the update.
 - Without a connection nothing is shown, and everything else works as usual.
 - Updates are never forced.
 
+### Privacy and deleting data
+
+There are no accounts, so "Delete my data" takes the place of deleting one. It empties every
+table except the presets, in one transaction, and then cleans the database file. A table
+added later is included automatically. Without a name the router shows the first start again,
+and the home screen widgets are emptied by their next update.
+
+The privacy policy is in the ARB files (`privacy…`). `docs/privacy-policy.html` has the same
+text for the store listings, and a test compares them. **Change both, and the date, whenever
+the app starts to store, send or share something new**, for example with Firebase.
+
 ### Shared page elements
 
 Use these from `core/widgets/` instead of building new ones: `StatusMessage` (empty or

@@ -49,6 +49,7 @@ void main() {
           AppRoutes.reader(const AyahRef(2, 255)),
           AppRoutes.history,
           AppRoutes.newKhatm,
+          AppRoutes.privacyPolicy,
         ]) {
           router.go(page);
           await tester.pumpAndSettle();

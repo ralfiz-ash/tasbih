@@ -75,6 +75,9 @@ The first release is 1.0.0. The version is set in one place, `version` in
 4. Upload both to the stores. Once a version is live there, the app offers it to its users.
 5. Tag the commit, for example `v1.0.1`.
 
+The stores ask for a public link to the privacy policy: put `docs/privacy-policy.html` online,
+for example with GitHub Pages.
+
 Database changes need a migration, see [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md).
 
 ## Branches

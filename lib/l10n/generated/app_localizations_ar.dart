@@ -942,4 +942,115 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get updateFailed => 'تعذّر فتح متجر التطبيقات';
+
+  @override
+  String get sendFeedback => 'إرسال ملاحظات';
+
+  @override
+  String get sendFeedbackHint => 'أخبرنا بما يمكن تحسينه';
+
+  @override
+  String feedbackSubject(String version) {
+    return 'ملاحظات حول تسبيح $version';
+  }
+
+  @override
+  String feedbackFailed(String email) {
+    return 'لم يُعثر على تطبيق بريد. راسلنا على $email';
+  }
+
+  @override
+  String get settingsPrivacy => 'الخصوصية';
+
+  @override
+  String get deleteMyData => 'حذف بياناتي';
+
+  @override
+  String get deleteMyDataHint => 'يمحو كل شيء ويبدأ من جديد';
+
+  @override
+  String get deleteMyDataTitle => 'هل تريد حذف كل بياناتك؟';
+
+  @override
+  String get deleteMyDataMessage =>
+      'سيُحذف من هذا الجهاز اسمك وأذكارك وأعدادك وسجلّك وإشاراتك المرجعية في القرآن وختماتك وإعداداتك. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get deleteMyDataAction => 'حذف كل شيء';
+
+  @override
+  String get deleteMyDataDone => 'حُذفت كل بياناتك';
+
+  @override
+  String get deleteMyDataFailed =>
+      'تعذّر حذف بياناتك. يُرجى المحاولة مرة أخرى.';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get privacyIntro =>
+      'يعمل تسبيح دون حساب. يبقى ما تعدّه وتقرؤه على جهازك، ولا يصل إلينا.';
+
+  @override
+  String get privacyDate => 'سارية من ٣١ ديسمبر ٢٠٢٦';
+
+  @override
+  String get privacyDeviceTitle => 'ما يُخزَّن على جهازك';
+
+  @override
+  String get privacyDevice =>
+      'اسمك، وأذكارك مع أعدادها وأهدافها وسجلّها، وآخر موضع قراءة في القرآن والإشارات المرجعية والختمات، وإعداداتك. يستخدمها التطبيق ليعمل من أجلك فقط. وإذا أضفت أداة إلى شاشتك الرئيسية فستعرض بعضها عليها.';
+
+  @override
+  String get privacyNoTrackingTitle => 'لا إعلانات ولا تتبّع';
+
+  @override
+  String get privacyNoTracking =>
+      'لا يحتوي التطبيق على إعلانات ولا على خدمات تحليل أو تتبّع. ولا يطلب موقعك أو جهات اتصالك أو صورك أو الميكروفون. لا نبيع البيانات الشخصية ولا نشاركها. قد يعرض لنا Google Play وApp Store إحصاءات عامة، مثل عمليات التثبيت والأعطال، دون ذكر هويتك.';
+
+  @override
+  String get privacyInternetTitle => 'متى يُستخدم الإنترنت';
+
+  @override
+  String get privacyInternet =>
+      'يسأل التطبيق المتجر عمّا إذا كان هناك إصدار جديد. على أندرويد يتولى Google Play ذلك. وعلى آيفون يرسل التطبيق معرّفه ومنطقة جهازك إلى Apple، التي ترى أيضًا عنوان IP الخاص بك كما في أي اتصال. تُفتح الروابط التي تضغطها في تطبيقات أو مواقع أخرى لها سياسات خصوصية خاصة بها.';
+
+  @override
+  String get privacyBackupTitle => 'النسخ الاحتياطية';
+
+  @override
+  String get privacyBackup =>
+      'إذا كان النسخ الاحتياطي مفعّلًا في إعدادات جهازك، فقد تحتفظ Google أو Apple بنسخة من بيانات التطبيق في حسابك الخاص. لا يمكننا الاطلاع عليها. ويمكنك إيقاف ذلك من إعدادات جهازك.';
+
+  @override
+  String get privacyFeedbackTitle => 'الملاحظات';
+
+  @override
+  String get privacyFeedback =>
+      'إذا راسلتنا بالبريد الإلكتروني، يصلنا عنوان بريدك وما تكتبه. نستخدمهما للرد عليك ولتحسين التطبيق فقط. ويمكنك أن تطلب منا حذف رسائلك في أي وقت.';
+
+  @override
+  String get privacyDeleteTitle => 'حذف بياناتك';
+
+  @override
+  String get privacyDelete =>
+      'يؤدي الخيار «حذف بياناتي» في الإعدادات ضمن قسم الخصوصية إلى حذف كل ما خزّنه التطبيق على جهازك فورًا. وكذلك إزالة التطبيق. وقد تبقى نسخة احتياطية أنشأتها Google أو Apple سابقًا حتى تُستبدل أو تحذفها أنت.';
+
+  @override
+  String get privacyChildrenTitle => 'الأطفال';
+
+  @override
+  String get privacyChildren =>
+      'التطبيق مناسب لجميع الأعمار، ولا يرسل إلينا بيانات شخصية لأي أحد، بمن في ذلك الأطفال.';
+
+  @override
+  String get privacyChangesTitle => 'التغييرات';
+
+  @override
+  String get privacyChanges =>
+      'إذا تغيّرت هذه السياسة، تظهر النسخة الجديدة هنا بتاريخ جديد.';
+
+  @override
+  String get privacyContact => 'أسئلة حول خصوصيتك';
 }

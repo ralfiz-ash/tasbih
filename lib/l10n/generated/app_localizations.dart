@@ -1717,6 +1717,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open the app store'**
   String get updateFailed;
+
+  /// Opens an email to the developer
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get sendFeedback;
+
+  /// Below the feedback entry
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what to improve'**
+  String get sendFeedbackHint;
+
+  /// Subject of the feedback email
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih {version} feedback'**
+  String feedbackSubject(String version);
+
+  /// The email could not be opened
+  ///
+  /// In en, this message translates to:
+  /// **'No email app found. Write to {email}'**
+  String feedbackFailed(String email);
+
+  /// Settings section
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get settingsPrivacy;
+
+  /// Settings entry that erases everything
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my data'**
+  String get deleteMyData;
+
+  /// Below the entry
+  ///
+  /// In en, this message translates to:
+  /// **'Erases everything and starts again'**
+  String get deleteMyDataHint;
+
+  /// Question before erasing
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all your data?'**
+  String get deleteMyDataTitle;
+
+  /// Text of the question
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, dhikr, counts, history, Quran bookmarks, khatm journeys and settings will be deleted from this device. This cannot be undone.'**
+  String get deleteMyDataMessage;
+
+  /// Confirms erasing
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get deleteMyDataAction;
+
+  /// After erasing
+  ///
+  /// In en, this message translates to:
+  /// **'All your data was deleted'**
+  String get deleteMyDataDone;
+
+  /// Erasing failed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete your data. Please try again.'**
+  String get deleteMyDataFailed;
+
+  /// Page title and settings entry
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// Start of the privacy policy
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih works without an account. What you count and read stays on your device, and we do not receive it.'**
+  String get privacyIntro;
+
+  /// Date of the policy
+  ///
+  /// In en, this message translates to:
+  /// **'Effective from 31 December 2026'**
+  String get privacyDate;
+
+  /// Policy heading
+  ///
+  /// In en, this message translates to:
+  /// **'What is stored on your device'**
+  String get privacyDeviceTitle;
+
+  /// Policy text
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, your dhikr with their counts, goals and history, your last Quran position, bookmarks and khatm journeys, and your settings. The app uses them only to work for you. If you add a home screen widget, it shows some of them on your home screen.'**
+  String get privacyDevice;
+
+  /// Policy heading
+  ///
+  /// In en, this message translates to:
+  /// **'No ads and no tracking'**
+  String get privacyNoTrackingTitle;
+
+  /// Policy text
+  ///
+  /// In en, this message translates to:
+  /// **'The app has no ads and no analytics or tracking services. It does not ask for your location, contacts, photos or microphone. We do not sell or share personal data. Google Play and the App Store may show us general statistics, such as installs and crashes, that do not name you.'**
+  String get privacyNoTracking;
+
+  /// Policy heading
+  ///
+  /// In en, this message translates to:
+  /// **'When the internet is used'**
+  String get privacyInternetTitle;
+
+  /// Policy text
+  ///
+  /// In en, this message translates to:
+  /// **'The app asks the store whether a new version is available. On Android, Google Play does this. On iPhone, the app sends its own identifier and the region of your device to Apple, which also sees your IP address, as with any connection. Links you tap open in other apps or websites, which have their own privacy policies.'**
+  String get privacyInternet;
+
+  /// Policy heading
+  ///
+  /// In en, this message translates to:
+  /// **'Backups'**
+  String get privacyBackupTitle;
+
+  /// Policy text
+  ///
+  /// In en, this message translates to:
+  /// **'If backups are turned on in your device settings, Google or Apple may keep a copy of the app data in your own account. We cannot see it. You can turn this off in your device settings.'**
+  String get privacyBackup;
+
+  /// Policy heading
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get privacyFeedbackTitle;
+
+  /// Policy text
+  ///
+  /// In en, this message translates to:
+  /// **'If you email us, we receive your email address and what you write. We use them only to answer you and to improve the app. Ask us at any time to delete your messages.'**
+  String get privacyFeedback;
+
+  /// Policy heading
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your data'**
+  String get privacyDeleteTitle;
+
+  /// Policy text
+  ///
+  /// In en, this message translates to:
+  /// **'Settings > Privacy > Delete my data deletes everything the app stored on your device, at once. Removing the app does this too. A backup made earlier by Google or Apple can remain until it is replaced or you delete it.'**
+  String get privacyDelete;
+
+  /// Policy heading
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get privacyChildrenTitle;
+
+  /// Policy text
+  ///
+  /// In en, this message translates to:
+  /// **'The app is suitable for all ages and does not send us personal data of anyone, including children.'**
+  String get privacyChildren;
+
+  /// Policy heading
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get privacyChangesTitle;
+
+  /// Policy text
+  ///
+  /// In en, this message translates to:
+  /// **'If this policy changes, the new version appears here with a new date.'**
+  String get privacyChanges;
+
+  /// Email entry below the policy
+  ///
+  /// In en, this message translates to:
+  /// **'Questions about your privacy'**
+  String get privacyContact;
 }
 
 class _AppLocalizationsDelegate

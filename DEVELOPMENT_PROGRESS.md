@@ -296,8 +296,20 @@ Checks: `flutter analyze` without issues, 274 tests passed, Android release and 
 builds succeeded. The update itself can only be tried with an app installed from a store, for
 example with Google Play's internal testing.
 
+## Privacy, deleting data and feedback (2026-12-31)
+
+- Settings > Privacy > Delete my data erases everything and shows the first start again. The
+  app has no accounts, so there is none to delete
+- Privacy policy in English and Arabic, in the app and as `docs/privacy-policy.html`
+- Settings > Help > Send feedback opens an email
+
+Checks: `flutter analyze` without issues, 280 tests passed, Android release and iOS simulator
+builds succeeded. Rendered in light, dark, Arabic, landscape and on a small screen with double
+text size. Not tried on a device.
+
 ## Open items
 
+- `docs/privacy-policy.html` is not online yet. Both stores need its public link.
 - The launch screen is still Flutter's default.
 - Android release builds use the debug signing key. Set up release signing before
   publishing.

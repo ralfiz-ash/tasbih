@@ -15,6 +15,7 @@ import '../../features/khatm/presentation/khatm_form_screen.dart';
 import '../../features/khatm/presentation/khatm_journeys_screen.dart';
 import '../../features/khatm/presentation/reading_history_screen.dart';
 import '../../features/khatm/presentation/record_reading_screen.dart';
+import '../../features/privacy/presentation/privacy_policy_screen.dart';
 import '../../features/quran/domain/ayah_ref.dart';
 import '../../features/quran/presentation/home/quran_screen.dart';
 import '../../features/quran/presentation/quran_source_screen.dart';
@@ -68,6 +69,10 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoutes.settings,
         builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.privacyPolicy,
+        builder: (context, state) => const PrivacyPolicyScreen(),
       ),
       GoRoute(
         path: '${AppRoutes.dhikr}/:id',

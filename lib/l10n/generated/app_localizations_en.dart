@@ -940,4 +940,115 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateFailed => 'Could not open the app store';
+
+  @override
+  String get sendFeedback => 'Send feedback';
+
+  @override
+  String get sendFeedbackHint => 'Tell us what to improve';
+
+  @override
+  String feedbackSubject(String version) {
+    return 'Tasbih $version feedback';
+  }
+
+  @override
+  String feedbackFailed(String email) {
+    return 'No email app found. Write to $email';
+  }
+
+  @override
+  String get settingsPrivacy => 'Privacy';
+
+  @override
+  String get deleteMyData => 'Delete my data';
+
+  @override
+  String get deleteMyDataHint => 'Erases everything and starts again';
+
+  @override
+  String get deleteMyDataTitle => 'Delete all your data?';
+
+  @override
+  String get deleteMyDataMessage =>
+      'Your name, dhikr, counts, history, Quran bookmarks, khatm journeys and settings will be deleted from this device. This cannot be undone.';
+
+  @override
+  String get deleteMyDataAction => 'Delete everything';
+
+  @override
+  String get deleteMyDataDone => 'All your data was deleted';
+
+  @override
+  String get deleteMyDataFailed =>
+      'Could not delete your data. Please try again.';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get privacyIntro =>
+      'Tasbih works without an account. What you count and read stays on your device, and we do not receive it.';
+
+  @override
+  String get privacyDate => 'Effective from 31 December 2026';
+
+  @override
+  String get privacyDeviceTitle => 'What is stored on your device';
+
+  @override
+  String get privacyDevice =>
+      'Your name, your dhikr with their counts, goals and history, your last Quran position, bookmarks and khatm journeys, and your settings. The app uses them only to work for you. If you add a home screen widget, it shows some of them on your home screen.';
+
+  @override
+  String get privacyNoTrackingTitle => 'No ads and no tracking';
+
+  @override
+  String get privacyNoTracking =>
+      'The app has no ads and no analytics or tracking services. It does not ask for your location, contacts, photos or microphone. We do not sell or share personal data. Google Play and the App Store may show us general statistics, such as installs and crashes, that do not name you.';
+
+  @override
+  String get privacyInternetTitle => 'When the internet is used';
+
+  @override
+  String get privacyInternet =>
+      'The app asks the store whether a new version is available. On Android, Google Play does this. On iPhone, the app sends its own identifier and the region of your device to Apple, which also sees your IP address, as with any connection. Links you tap open in other apps or websites, which have their own privacy policies.';
+
+  @override
+  String get privacyBackupTitle => 'Backups';
+
+  @override
+  String get privacyBackup =>
+      'If backups are turned on in your device settings, Google or Apple may keep a copy of the app data in your own account. We cannot see it. You can turn this off in your device settings.';
+
+  @override
+  String get privacyFeedbackTitle => 'Feedback';
+
+  @override
+  String get privacyFeedback =>
+      'If you email us, we receive your email address and what you write. We use them only to answer you and to improve the app. Ask us at any time to delete your messages.';
+
+  @override
+  String get privacyDeleteTitle => 'Deleting your data';
+
+  @override
+  String get privacyDelete =>
+      'Settings > Privacy > Delete my data deletes everything the app stored on your device, at once. Removing the app does this too. A backup made earlier by Google or Apple can remain until it is replaced or you delete it.';
+
+  @override
+  String get privacyChildrenTitle => 'Children';
+
+  @override
+  String get privacyChildren =>
+      'The app is suitable for all ages and does not send us personal data of anyone, including children.';
+
+  @override
+  String get privacyChangesTitle => 'Changes';
+
+  @override
+  String get privacyChanges =>
+      'If this policy changes, the new version appears here with a new date.';
+
+  @override
+  String get privacyContact => 'Questions about your privacy';
 }

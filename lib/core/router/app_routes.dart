@@ -6,6 +6,7 @@ abstract final class AppRoutes {
   static const quran = '/quran';
   static const analytics = '/analytics';
   static const settings = '/settings';
+  static const privacyPolicy = '/settings/privacy';
 
   static const history = '/history';
 

@@ -18,6 +18,8 @@ import '../../../core/widgets/sub_page.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../app_update/app_update_providers.dart';
 import '../../app_update/app_update_tile.dart';
+import '../../privacy/delete_my_data_tile.dart';
+import '../../privacy/feedback.dart';
 import '../../quran/domain/quran_text_size.dart';
 import '../../quran/quran_providers.dart';
 import '../../quran/quran_text_size_sheet.dart';
@@ -134,6 +136,25 @@ class SettingsScreen extends ConsumerWidget {
                     onTap: () =>
                         unawaited(context.push(AppRoutes.introduction)),
                   ),
+                  ListTile(
+                    leading: const Icon(Icons.mail_outline),
+                    title: Text(l10n.sendFeedback),
+                    subtitle: Text(l10n.sendFeedbackHint),
+                    onTap: () => unawaited(writeFeedback(context, ref)),
+                  ),
+                ],
+              ),
+              _Section(
+                title: l10n.settingsPrivacy,
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.privacy_tip_outlined),
+                    title: Text(l10n.privacyPolicy),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () =>
+                        unawaited(context.push(AppRoutes.privacyPolicy)),
+                  ),
+                  const DeleteMyDataTile(),
                 ],
               ),
               const _AboutSection(),

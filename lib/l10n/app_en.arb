@@ -1325,5 +1325,143 @@
   "updateFailed": "Could not open the app store",
   "@updateFailed": {
     "description": "The update could not be started"
+  },
+  "sendFeedback": "Send feedback",
+  "@sendFeedback": {
+    "description": "Opens an email to the developer"
+  },
+  "sendFeedbackHint": "Tell us what to improve",
+  "@sendFeedbackHint": {
+    "description": "Below the feedback entry"
+  },
+  "feedbackSubject": "Tasbih {version} feedback",
+  "@feedbackSubject": {
+    "description": "Subject of the feedback email",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackFailed": "No email app found. Write to {email}",
+  "@feedbackFailed": {
+    "description": "The email could not be opened",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPrivacy": "Privacy",
+  "@settingsPrivacy": {
+    "description": "Settings section"
+  },
+  "deleteMyData": "Delete my data",
+  "@deleteMyData": {
+    "description": "Settings entry that erases everything"
+  },
+  "deleteMyDataHint": "Erases everything and starts again",
+  "@deleteMyDataHint": {
+    "description": "Below the entry"
+  },
+  "deleteMyDataTitle": "Delete all your data?",
+  "@deleteMyDataTitle": {
+    "description": "Question before erasing"
+  },
+  "deleteMyDataMessage": "Your name, dhikr, counts, history, Quran bookmarks, khatm journeys and settings will be deleted from this device. This cannot be undone.",
+  "@deleteMyDataMessage": {
+    "description": "Text of the question"
+  },
+  "deleteMyDataAction": "Delete everything",
+  "@deleteMyDataAction": {
+    "description": "Confirms erasing"
+  },
+  "deleteMyDataDone": "All your data was deleted",
+  "@deleteMyDataDone": {
+    "description": "After erasing"
+  },
+  "deleteMyDataFailed": "Could not delete your data. Please try again.",
+  "@deleteMyDataFailed": {
+    "description": "Erasing failed"
+  },
+  "privacyPolicy": "Privacy policy",
+  "@privacyPolicy": {
+    "description": "Page title and settings entry"
+  },
+  "privacyIntro": "Tasbih works without an account. What you count and read stays on your device, and we do not receive it.",
+  "@privacyIntro": {
+    "description": "Start of the privacy policy"
+  },
+  "privacyDate": "Effective from 31 December 2026",
+  "@privacyDate": {
+    "description": "Date of the policy"
+  },
+  "privacyDeviceTitle": "What is stored on your device",
+  "@privacyDeviceTitle": {
+    "description": "Policy heading"
+  },
+  "privacyDevice": "Your name, your dhikr with their counts, goals and history, your last Quran position, bookmarks and khatm journeys, and your settings. The app uses them only to work for you. If you add a home screen widget, it shows some of them on your home screen.",
+  "@privacyDevice": {
+    "description": "Policy text"
+  },
+  "privacyNoTrackingTitle": "No ads and no tracking",
+  "@privacyNoTrackingTitle": {
+    "description": "Policy heading"
+  },
+  "privacyNoTracking": "The app has no ads and no analytics or tracking services. It does not ask for your location, contacts, photos or microphone. We do not sell or share personal data. Google Play and the App Store may show us general statistics, such as installs and crashes, that do not name you.",
+  "@privacyNoTracking": {
+    "description": "Policy text"
+  },
+  "privacyInternetTitle": "When the internet is used",
+  "@privacyInternetTitle": {
+    "description": "Policy heading"
+  },
+  "privacyInternet": "The app asks the store whether a new version is available. On Android, Google Play does this. On iPhone, the app sends its own identifier and the region of your device to Apple, which also sees your IP address, as with any connection. Links you tap open in other apps or websites, which have their own privacy policies.",
+  "@privacyInternet": {
+    "description": "Policy text"
+  },
+  "privacyBackupTitle": "Backups",
+  "@privacyBackupTitle": {
+    "description": "Policy heading"
+  },
+  "privacyBackup": "If backups are turned on in your device settings, Google or Apple may keep a copy of the app data in your own account. We cannot see it. You can turn this off in your device settings.",
+  "@privacyBackup": {
+    "description": "Policy text"
+  },
+  "privacyFeedbackTitle": "Feedback",
+  "@privacyFeedbackTitle": {
+    "description": "Policy heading"
+  },
+  "privacyFeedback": "If you email us, we receive your email address and what you write. We use them only to answer you and to improve the app. Ask us at any time to delete your messages.",
+  "@privacyFeedback": {
+    "description": "Policy text"
+  },
+  "privacyDeleteTitle": "Deleting your data",
+  "@privacyDeleteTitle": {
+    "description": "Policy heading"
+  },
+  "privacyDelete": "Settings > Privacy > Delete my data deletes everything the app stored on your device, at once. Removing the app does this too. A backup made earlier by Google or Apple can remain until it is replaced or you delete it.",
+  "@privacyDelete": {
+    "description": "Policy text"
+  },
+  "privacyChildrenTitle": "Children",
+  "@privacyChildrenTitle": {
+    "description": "Policy heading"
+  },
+  "privacyChildren": "The app is suitable for all ages and does not send us personal data of anyone, including children.",
+  "@privacyChildren": {
+    "description": "Policy text"
+  },
+  "privacyChangesTitle": "Changes",
+  "@privacyChangesTitle": {
+    "description": "Policy heading"
+  },
+  "privacyChanges": "If this policy changes, the new version appears here with a new date.",
+  "@privacyChanges": {
+    "description": "Policy text"
+  },
+  "privacyContact": "Questions about your privacy",
+  "@privacyContact": {
+    "description": "Email entry below the policy"
   }
 }

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+- Delete my data in the settings: erases everything on the device after a confirmation.
+- Privacy policy in the app, and the same text as a page for the stores.
+- Send feedback in the settings, by email.
+
 ## 1.0.0 (build 1), not published yet
 
 ### Added
