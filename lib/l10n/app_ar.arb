@@ -257,5 +257,17 @@
   "introStart": "ابدأ",
   "introPage": "الصفحة {page} من {total}",
   "settingsHelp": "المساعدة",
-  "showIntroduction": "ما يقدّمه تسبيح"
+  "showIntroduction": "ما يقدّمه تسبيح",
+  "settingsAbout": "حول التطبيق",
+  "aboutTitle": "تسبيح : مسبحة لأذكارك وللقرآن",
+  "appVersion": "الإصدار {version}",
+  "checkForUpdates": "البحث عن تحديثات",
+  "updateChecking": "جارٍ البحث…",
+  "updateLatest": "لديك أحدث إصدار",
+  "updateCheckFailed": "تعذّر البحث. اضغط للمحاولة مرة أخرى.",
+  "updateAvailable": "يتوفر إصدار جديد",
+  "updateMessage": "حدّث تسبيح للحصول على أحدث الميزات والإصلاحات. ستبقى أذكارك وأعدادك وتقدّمك في القرآن محفوظة.",
+  "updateNow": "التحديث الآن",
+  "updateLater": "لاحقًا",
+  "updateFailed": "تعذّر فتح متجر التطبيقات"
 }

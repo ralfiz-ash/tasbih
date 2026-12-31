@@ -1272,5 +1272,58 @@
   "showIntroduction": "What Tasbih offers",
   "@showIntroduction": {
     "description": "Opens the introduction again"
+  },
+  "settingsAbout": "About",
+  "@settingsAbout": {
+    "description": "Settings section"
+  },
+  "aboutTitle": "Tasbih : A misbaha to your Dhikr and Quran",
+  "@aboutTitle": {
+    "description": "Name of the app with what it is"
+  },
+  "appVersion": "Version {version}",
+  "@appVersion": {
+    "description": "The installed version, such as 1.0.0",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "checkForUpdates": "Check for updates",
+  "@checkForUpdates": {
+    "description": "Asks the app store for a newer version"
+  },
+  "updateChecking": "Checking…",
+  "@updateChecking": {
+    "description": "While the app store is asked"
+  },
+  "updateLatest": "You have the latest version",
+  "@updateLatest": {
+    "description": "No newer version in the app store"
+  },
+  "updateCheckFailed": "Could not check. Tap to try again.",
+  "@updateCheckFailed": {
+    "description": "The app store could not be asked"
+  },
+  "updateAvailable": "A new version is available",
+  "@updateAvailable": {
+    "description": "Title of the update message"
+  },
+  "updateMessage": "Update Tasbih to get the latest features and fixes. Your dhikr, counts and Quran progress are kept.",
+  "@updateMessage": {
+    "description": "Text of the update message"
+  },
+  "updateNow": "Update now",
+  "@updateNow": {
+    "description": "Starts the update"
+  },
+  "updateLater": "Later",
+  "@updateLater": {
+    "description": "Closes the update message"
+  },
+  "updateFailed": "Could not open the app store",
+  "@updateFailed": {
+    "description": "The update could not be started"
   }
 }

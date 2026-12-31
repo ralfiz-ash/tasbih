@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/app_update/app_update_prompt.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'floating_nav_bar.dart';
 
@@ -18,7 +19,7 @@ class AppShell extends StatelessWidget {
       // Content scrolls behind the bar; its height is part of the bottom
       // padding that MediaQuery reports to the pages.
       extendBody: true,
-      body: navigationShell,
+      body: AppUpdatePrompt(child: navigationShell),
       bottomNavigationBar: FloatingNavBar(
         selectedIndex: navigationShell.currentIndex,
         onSelected: (index) => navigationShell.goBranch(

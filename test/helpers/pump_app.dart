@@ -9,9 +9,11 @@ import 'package:tasbih/core/database/app_database.dart';
 import 'package:tasbih/core/settings/app_settings_provider.dart';
 import 'package:tasbih/core/time/clock.dart';
 import 'package:tasbih/core/time/local_date.dart';
+import 'package:tasbih/features/app_update/app_update_providers.dart';
 import 'package:tasbih/features/dhikr/dhikr_providers.dart';
 import 'package:tasbih/features/quran/quran_providers.dart';
 
+import 'test_app_update.dart';
 import 'test_database.dart';
 import 'test_quran.dart';
 
@@ -21,6 +23,7 @@ final testToday = LocalDate(2026, 12, 28);
 ProviderContainer createContainer({
   AppDatabase? database,
   TestClock? clock,
+  TestAppUpdateRepository? updates,
   List<Override> overrides = const [],
 }) {
   final container = ProviderContainer(
@@ -33,6 +36,10 @@ ProviderContainer createContainer({
       quranContentRepositoryProvider.overrideWithValue(
         const TestQuranRepository(),
       ),
+      appUpdateRepositoryProvider.overrideWithValue(
+        updates ?? TestAppUpdateRepository(),
+      ),
+      appVersionProvider.overrideWith((ref) => '1.0.0'),
       ...overrides,
     ],
   );
@@ -50,6 +57,7 @@ Future<ProviderContainer> pumpApp(
   bool introductionSeen = false,
   AppDatabase? database,
   TestClock? clock,
+  TestAppUpdateRepository? updates,
   bool settle = true,
   List<Override> overrides = const [],
   Future<void> Function(ProviderContainer container)? prepare,
@@ -64,6 +72,7 @@ Future<ProviderContainer> pumpApp(
   final container = createContainer(
     database: database,
     clock: clock,
+    updates: updates,
     overrides: overrides,
   );
   if (userName != null) {
