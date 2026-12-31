@@ -16,6 +16,11 @@
   existing users. Dhikr they already added stay as they are.
 - The expected finish of a khatm no longer counts today as a day without reading, which
   showed a late date to users who were on track.
+- "Unnamed dhikr" is spelled correctly.
+
+### Removed
+
+- The unused `cupertino_icons` package, an unused text and the web template.
 
 ## 1.0.0 (build 1), not published yet
 
@@ -48,7 +53,7 @@
 - History of any day, opened from Analytics, with a tile for each dhikr that compares it
   with the three days before.
 - Default daily goal in the settings, used by Analytics while no dhikr has a goal.
-- Edit icon beside the name of an un named dhikr.
+- Edit icon beside the name of an unnamed dhikr.
 - The date on the home screen is Hijri and flips to Gregorian (30 Dec 2025) when tapped.
 - Form to edit a dhikr, with an optional daily goal and overall target.
 - Counting screen with five counting styles (ring button, swipe, slide, misbaha

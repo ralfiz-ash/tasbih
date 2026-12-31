@@ -611,7 +611,7 @@ abstract class AppLocalizations {
   /// Shown in place of a missing name
   ///
   /// In en, this message translates to:
-  /// **'Un named dhikr'**
+  /// **'Unnamed dhikr'**
   String get unnamedDhikr;
 
   /// Tells unnamed counters apart
@@ -656,7 +656,7 @@ abstract class AppLocalizations {
   /// **'Swipe any way, or tap'**
   String get swipeToCount;
 
-  /// Edit button beside an un named dhikr
+  /// Edit button beside an unnamed dhikr
   ///
   /// In en, this message translates to:
   /// **'Add a name and details'**
@@ -931,12 +931,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your place is saved as you read.'**
   String get quranStartHint;
-
-  /// An ayah number
-  ///
-  /// In en, this message translates to:
-  /// **'Ayah {number}'**
-  String quranAyah(String number);
 
   /// A page number of the mushaf
   ///

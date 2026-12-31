@@ -315,13 +315,13 @@ void main() {
       expect(await todayCount(container, id), 0);
     });
 
-    testWidgets('starts an un named dhikr that can be named later', (
+    testWidgets('starts an unnamed dhikr that can be named later', (
       tester,
     ) async {
       await pumpApp(tester);
       await tapVisible(tester, find.text('New Dhikr'));
       expect(find.byType(RingInput), findsOneWidget);
-      expect(find.text('Un named dhikr'), findsOneWidget);
+      expect(find.text('Unnamed dhikr'), findsOneWidget);
 
       // Leaving without counting lists nothing.
       await tester.tap(find.byTooltip('Back'));
@@ -334,7 +334,7 @@ void main() {
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
       expect(find.byType(CounterCard), findsOneWidget);
-      expect(find.text('Un named dhikr'), findsOneWidget);
+      expect(find.text('Unnamed dhikr'), findsOneWidget);
 
       await tester.tap(find.byType(CounterCard));
       await tester.pumpAndSettle();
@@ -345,7 +345,7 @@ void main() {
       await tapVisible(tester, find.text('Alhamdulillah'));
       await tapVisible(tester, find.text('Save'));
       expect(find.text('Alhamdulillah'), findsOneWidget);
-      expect(find.text('Un named dhikr'), findsNothing);
+      expect(find.text('Unnamed dhikr'), findsNothing);
     });
   });
 
@@ -568,12 +568,12 @@ void main() {
       }
     });
 
-    testWidgets('offers to name only an un named dhikr', (tester) async {
+    testWidgets('offers to name only an unnamed dhikr', (tester) async {
       await pumpCounting(tester);
       expect(find.byTooltip('Add a name and details'), findsNothing);
     });
 
-    testWidgets('names an un named dhikr from the icon', (tester) async {
+    testWidgets('names an unnamed dhikr from the icon', (tester) async {
       final (container, id) = await pumpCounting(tester, name: '', total: 1);
       expect(find.textContaining('AH'), findsNothing);
       await tester.tap(find.byTooltip('Add a name and details'));

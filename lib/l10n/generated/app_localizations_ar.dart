@@ -494,11 +494,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quranStartHint => 'يُحفظ موضعك أثناء القراءة.';
 
   @override
-  String quranAyah(String number) {
-    return 'الآية $number';
-  }
-
-  @override
   String quranPage(String number) {
     return 'الصفحة $number';
   }

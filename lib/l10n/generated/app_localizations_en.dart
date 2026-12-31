@@ -283,7 +283,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get analyticsMonth => '30 days';
 
   @override
-  String get unnamedDhikr => 'Un named dhikr';
+  String get unnamedDhikr => 'Unnamed dhikr';
 
   @override
   String startedAt(String date) {
@@ -486,11 +486,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quranStartHint => 'Your place is saved as you read.';
-
-  @override
-  String quranAyah(String number) {
-    return 'Ayah $number';
-  }
 
   @override
   String quranPage(String number) {

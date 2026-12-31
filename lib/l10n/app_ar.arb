@@ -139,7 +139,6 @@
   "quranContinue": "متابعة القراءة",
   "quranStart": "ابدأ القراءة",
   "quranStartHint": "يُحفظ موضعك أثناء القراءة.",
-  "quranAyah": "الآية {number}",
   "quranPage": "الصفحة {number}",
   "quranJuz": "الجزء {number}",
   "quranPlace": "{surah} {ayah}",

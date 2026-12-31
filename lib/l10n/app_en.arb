@@ -383,7 +383,7 @@
   "@analyticsMonth": {
     "description": "Count of the last 30 days"
   },
-  "unnamedDhikr": "Un named dhikr",
+  "unnamedDhikr": "Unnamed dhikr",
   "@unnamedDhikr": {
     "description": "Shown in place of a missing name"
   },
@@ -432,7 +432,7 @@
   },
   "nameDhikr": "Add a name and details",
   "@nameDhikr": {
-    "description": "Edit button beside an un named dhikr"
+    "description": "Edit button beside an unnamed dhikr"
   },
   "showHijriDate": "show the Hijri date",
   "@showHijriDate": {
@@ -657,15 +657,6 @@
   "quranStartHint": "Your place is saved as you read.",
   "@quranStartHint": {
     "description": "Shown before the first reading"
-  },
-  "quranAyah": "Ayah {number}",
-  "@quranAyah": {
-    "description": "An ayah number",
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
   },
   "quranPage": "Page {number}",
   "@quranPage": {

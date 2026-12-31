@@ -85,13 +85,13 @@ Changed after the first review (2026-12-29):
 
 - Smaller home header, settings button, navigation bar, back and options buttons
 - Archiving replaced by deleting, with a confirmation
-- New Dhikr starts an un named dhikr at once; it is named from the edit form
+- New Dhikr starts an unnamed dhikr at once; it is named from the edit form
 - New design of the dhikr list
 - New swipe style; misbaha beads on a curved cord with a gap after the counted ones
 
 Changed after the second review (2026-12-29):
 
-- Edit icon beside the title of an un named dhikr on the counting screen
+- Edit icon beside the title of an unnamed dhikr on the counting screen
 - Home date starts as Gregorian (DD MM YYYY) and flips to Hijri; no date on the
   counting screen
 - Misbaha beads count when pulled up as well as down
@@ -320,6 +320,5 @@ Checks: 281 tests passed, Android release and iOS simulator builds succeeded.
 - The launch screen has not been seen on a device yet.
 - CocoaPods is not installed on the development Mac. Phase 0 does not need it,
   but a future plugin without Swift Package Manager support would.
-- The `web/` folder from the original template remains, but web is not a target.
 - Arabic text needs review by a fluent speaker, including the interface, the predefined dhikr,
   their transliterations and the Hijri month names.
