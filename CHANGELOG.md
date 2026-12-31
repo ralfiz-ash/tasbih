@@ -14,6 +14,7 @@
 - Six predefined dhikr.
 - Offline Hijri calendar with Umm al-Qura and civil methods, day adjustment, and
   English and Arabic formatting.
+- Four introduction pages on the first start, also in the settings.
 - Welcome screen that asks for the user's name once, and a greeting on the home
   screen.
 - Dhikr list with search, today's count (in a progress ring when it has a daily goal), and suggestions for new

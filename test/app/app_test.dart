@@ -38,7 +38,12 @@ void main() {
 
   testWidgets('asks for a name on the first start only', (tester) async {
     final database = openTestDatabase();
-    await pumpApp(tester, userName: null, database: database);
+    await pumpApp(
+      tester,
+      userName: null,
+      introductionSeen: true,
+      database: database,
+    );
     expect(find.byType(WelcomeScreen), findsOneWidget);
 
     await tester.tap(find.text('Continue'));

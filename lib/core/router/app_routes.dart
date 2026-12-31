@@ -1,5 +1,6 @@
 /// Every route path in the app.
 abstract final class AppRoutes {
+  static const introduction = '/introduction';
   static const welcome = '/welcome';
   static const dhikr = '/dhikr';
   static const quran = '/quran';

@@ -5,6 +5,7 @@ enum AppAppearance { system, light, dark }
 class AppSettings {
   const AppSettings({
     this.userName,
+    this.introductionSeen = false,
     this.appearance = AppAppearance.system,
     this.languageCode,
     this.defaultDailyGoal = initialDailyGoal,
@@ -16,6 +17,9 @@ class AppSettings {
 
   /// Null until the user has entered a name.
   final String? userName;
+
+  /// Whether the introduction of the first start was read or skipped.
+  final bool introductionSeen;
 
   final AppAppearance appearance;
 
@@ -30,11 +34,17 @@ class AppSettings {
   bool operator ==(Object other) =>
       other is AppSettings &&
       other.userName == userName &&
+      other.introductionSeen == introductionSeen &&
       other.appearance == appearance &&
       other.languageCode == languageCode &&
       other.defaultDailyGoal == defaultDailyGoal;
 
   @override
-  int get hashCode =>
-      Object.hash(userName, appearance, languageCode, defaultDailyGoal);
+  int get hashCode => Object.hash(
+    userName,
+    introductionSeen,
+    appearance,
+    languageCode,
+    defaultDailyGoal,
+  );
 }

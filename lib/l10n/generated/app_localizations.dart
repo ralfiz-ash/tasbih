@@ -188,12 +188,6 @@ abstract class AppLocalizations {
   /// **'Welcome to Tasbih'**
   String get welcomeTitle;
 
-  /// Introduction on the first screen
-  ///
-  /// In en, this message translates to:
-  /// **'A misbaha to keep track of your dhikr.'**
-  String get welcomeMessage;
-
   /// Asks for the user name
   ///
   /// In en, this message translates to:
@@ -1573,6 +1567,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Plan'**
   String get khatmPlan;
+
+  /// Introduction page about counting
+  ///
+  /// In en, this message translates to:
+  /// **'Count your dhikr in the style you like: tap, swipe the beads, or let Auto mode count. Every count is saved, and your list is easy to manage.'**
+  String get introCountMessage;
+
+  /// Introduction page about goals
+  ///
+  /// In en, this message translates to:
+  /// **'Set goals, analyse your progress'**
+  String get introGoalsTitle;
+
+  /// Introduction page about goals
+  ///
+  /// In en, this message translates to:
+  /// **'Set a daily goal for any dhikr, then see today, 7 days and 30 days at a glance in Analytics.'**
+  String get introGoalsMessage;
+
+  /// Introduction page about the Quran
+  ///
+  /// In en, this message translates to:
+  /// **'Read Quran every day and feel the blessings of Allah'**
+  String get introQuranTitle;
+
+  /// Introduction page about the Quran
+  ///
+  /// In en, this message translates to:
+  /// **'Read Quran anytime, offline, at a text size that suits you, and plan a Khatm al-Quran with a finish date.'**
+  String get introQuranMessage;
+
+  /// Introduction page about widgets and offline use
+  ///
+  /// In en, this message translates to:
+  /// **'Always within reach'**
+  String get introWidgetTitle;
+
+  /// Introduction page about widgets and offline use
+  ///
+  /// In en, this message translates to:
+  /// **'Count from a widget on your home screen. Tasbih needs no account and works without internet.'**
+  String get introWidgetMessage;
+
+  /// Next introduction page
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get introNext;
+
+  /// Leaves the introduction
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get introSkip;
+
+  /// Closes the last introduction page
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get introStart;
+
+  /// Read aloud for the page dots
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String introPage(String page, String total);
+
+  /// Settings section
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get settingsHelp;
+
+  /// Opens the introduction again
+  ///
+  /// In en, this message translates to:
+  /// **'What Tasbih offers'**
+  String get showIntroduction;
 }
 
 class _AppLocalizationsDelegate

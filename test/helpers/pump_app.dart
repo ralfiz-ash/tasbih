@@ -42,10 +42,12 @@ ProviderContainer createContainer({
 
 /// Starts the whole app on an in-memory database.
 ///
-/// Pass null as [userName] for a first start.
+/// Pass null as [userName] for a first start, which begins with the introduction
+/// unless [introductionSeen].
 Future<ProviderContainer> pumpApp(
   WidgetTester tester, {
   String? userName = 'Ashiq',
+  bool introductionSeen = false,
   AppDatabase? database,
   TestClock? clock,
   bool settle = true,
@@ -66,6 +68,9 @@ Future<ProviderContainer> pumpApp(
   );
   if (userName != null) {
     await container.read(appSettingsRepositoryProvider).setUserName(userName);
+  }
+  if (introductionSeen) {
+    await container.read(appSettingsRepositoryProvider).setIntroductionSeen();
   }
   await prepare?.call(container);
   await tester.pumpWidget(

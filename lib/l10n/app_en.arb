@@ -60,10 +60,6 @@
   "@welcomeTitle": {
     "description": "Title of the first screen"
   },
-  "welcomeMessage": "A misbaha to keep track of your dhikr.",
-  "@welcomeMessage": {
-    "description": "Introduction on the first screen"
-  },
   "nameQuestion": "What should we call you?",
   "@nameQuestion": {
     "description": "Asks for the user name"
@@ -1216,5 +1212,65 @@
   "khatmPlan": "Plan",
   "@khatmPlan": {
     "description": "Heading above the dates of a journey"
+  },
+  "introCountMessage": "Count your dhikr in the style you like: tap, swipe the beads, or let Auto mode count. Every count is saved, and your list is easy to manage.",
+  "@introCountMessage": {
+    "description": "Introduction page about counting"
+  },
+  "introGoalsTitle": "Set goals, analyse your progress",
+  "@introGoalsTitle": {
+    "description": "Introduction page about goals"
+  },
+  "introGoalsMessage": "Set a daily goal for any dhikr, then see today, 7 days and 30 days at a glance in Analytics.",
+  "@introGoalsMessage": {
+    "description": "Introduction page about goals"
+  },
+  "introQuranTitle": "Read Quran every day and feel the blessings of Allah",
+  "@introQuranTitle": {
+    "description": "Introduction page about the Quran"
+  },
+  "introQuranMessage": "Read Quran anytime, offline, at a text size that suits you, and plan a Khatm al-Quran with a finish date.",
+  "@introQuranMessage": {
+    "description": "Introduction page about the Quran"
+  },
+  "introWidgetTitle": "Always within reach",
+  "@introWidgetTitle": {
+    "description": "Introduction page about widgets and offline use"
+  },
+  "introWidgetMessage": "Count from a widget on your home screen. Tasbih needs no account and works without internet.",
+  "@introWidgetMessage": {
+    "description": "Introduction page about widgets and offline use"
+  },
+  "introNext": "Next",
+  "@introNext": {
+    "description": "Next introduction page"
+  },
+  "introSkip": "Skip",
+  "@introSkip": {
+    "description": "Leaves the introduction"
+  },
+  "introStart": "Get started",
+  "@introStart": {
+    "description": "Closes the last introduction page"
+  },
+  "introPage": "Page {page} of {total}",
+  "@introPage": {
+    "description": "Read aloud for the page dots",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsHelp": "Help",
+  "@settingsHelp": {
+    "description": "Settings section"
+  },
+  "showIntroduction": "What Tasbih offers",
+  "@showIntroduction": {
+    "description": "Opens the introduction again"
   }
 }
