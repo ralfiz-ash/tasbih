@@ -309,7 +309,7 @@ text size. Not tried on a device.
 
 ## Open items
 
-- `docs/privacy-policy.html` is not online yet. Both stores need its public link.
+- Set GitHub Pages to the `/docs` folder, then check the two links in the README.
 - The launch screen is still Flutter's default.
 - Android release builds use the debug signing key. Set up release signing before
   publishing.
