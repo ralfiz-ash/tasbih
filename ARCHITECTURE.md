@@ -450,6 +450,22 @@ opens the page above its tab. The Quran widget never changes the reading progres
 - There is no undo and no goal message on a widget. The bar shows a reached goal.
 - After "Force stop" Android runs no widget code until the app is opened.
 
+### App updates
+
+`features/app_update` asks the store of the device for a newer version, so there is no server
+to run. The app asks when it starts, and when it is opened again after a day. Each version is
+offered once, only above the main pages, never while counting or reading. Settings > About
+always shows the state and can start the update.
+
+- **Android:** Google Play's in-app update (`in_app_update`) downloads and installs it. If
+  that is not possible, the store page opens. Play does the networking, so the release build
+  has no internet permission. It only works for an app installed from Google Play.
+- **iOS:** Apple has no in-app update. The app reads the version from Apple's public lookup
+  service, for the region of the device, and opens the App Store page. Only the bundle
+  identifier and the region are sent. Versions that need a newer iOS are not offered.
+- Without a connection nothing is shown, and everything else works as usual.
+- Updates are never forced.
+
 ### Shared page elements
 
 Use these from `core/widgets/` instead of building new ones: `StatusMessage` (empty or

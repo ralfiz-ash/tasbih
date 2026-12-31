@@ -903,4 +903,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get showIntroduction => 'ما يقدّمه تسبيح';
+
+  @override
+  String get settingsAbout => 'حول التطبيق';
+
+  @override
+  String get aboutTitle => 'تسبيح : مسبحة لأذكارك وللقرآن';
+
+  @override
+  String appVersion(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get checkForUpdates => 'البحث عن تحديثات';
+
+  @override
+  String get updateChecking => 'جارٍ البحث…';
+
+  @override
+  String get updateLatest => 'لديك أحدث إصدار';
+
+  @override
+  String get updateCheckFailed => 'تعذّر البحث. اضغط للمحاولة مرة أخرى.';
+
+  @override
+  String get updateAvailable => 'يتوفر إصدار جديد';
+
+  @override
+  String get updateMessage =>
+      'حدّث تسبيح للحصول على أحدث الميزات والإصلاحات. ستبقى أذكارك وأعدادك وتقدّمك في القرآن محفوظة.';
+
+  @override
+  String get updateNow => 'التحديث الآن';
+
+  @override
+  String get updateLater => 'لاحقًا';
+
+  @override
+  String get updateFailed => 'تعذّر فتح متجر التطبيقات';
 }

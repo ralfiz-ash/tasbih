@@ -1645,6 +1645,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What Tasbih offers'**
   String get showIntroduction;
+
+  /// Settings section
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// Name of the app with what it is
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih : A misbaha to your Dhikr and Quran'**
+  String get aboutTitle;
+
+  /// The installed version, such as 1.0.0
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String appVersion(String version);
+
+  /// Asks the app store for a newer version
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get checkForUpdates;
+
+  /// While the app store is asked
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get updateChecking;
+
+  /// No newer version in the app store
+  ///
+  /// In en, this message translates to:
+  /// **'You have the latest version'**
+  String get updateLatest;
+
+  /// The app store could not be asked
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check. Tap to try again.'**
+  String get updateCheckFailed;
+
+  /// Title of the update message
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is available'**
+  String get updateAvailable;
+
+  /// Text of the update message
+  ///
+  /// In en, this message translates to:
+  /// **'Update Tasbih to get the latest features and fixes. Your dhikr, counts and Quran progress are kept.'**
+  String get updateMessage;
+
+  /// Starts the update
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get updateNow;
+
+  /// Closes the update message
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// The update could not be started
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the app store'**
+  String get updateFailed;
 }
 
 class _AppLocalizationsDelegate

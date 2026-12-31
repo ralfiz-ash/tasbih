@@ -16,6 +16,8 @@ import '../../../core/theme/app_dimensions.dart';
 import '../../../core/widgets/hijri_date_text.dart';
 import '../../../core/widgets/sub_page.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../app_update/app_update_providers.dart';
+import '../../app_update/app_update_tile.dart';
 import '../../quran/domain/quran_text_size.dart';
 import '../../quran/quran_providers.dart';
 import '../../quran/quran_text_size_sheet.dart';
@@ -134,6 +136,7 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+              const _AboutSection(),
             ],
           ),
         ),
@@ -160,6 +163,31 @@ class _QuranSection extends ConsumerWidget {
           trailing: const Icon(Icons.edit_outlined),
           onTap: () => showQuranTextSizeSheet(context, preview: true),
         ),
+      ],
+    );
+  }
+}
+
+class _AboutSection extends ConsumerWidget {
+  const _AboutSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final version = ref.watch(appVersionProvider).value;
+
+    return _Section(
+      title: l10n.settingsAbout,
+      children: [
+        ListTile(
+          leading: const Icon(Icons.info_outline),
+          title: Text(
+            l10n.aboutTitle,
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          subtitle: version == null ? null : Text(l10n.appVersion(version)),
+        ),
+        const AppUpdateTile(),
       ],
     );
   }

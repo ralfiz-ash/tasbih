@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.0.0 (build 1), not published yet
+
 ### Added
 
 - Feature-first project structure with Riverpod 3 and code generation.
@@ -15,6 +17,9 @@
 - Offline Hijri calendar with Umm al-Qura and civil methods, day adjustment, and
   English and Arabic formatting.
 - App icon for Android and iOS, and the images for the stores.
+- Message when a newer version is in the store, with Google Play's in-app update on Android
+  and the App Store page on iOS.
+- About section in the settings with the app name, the version and the update check.
 - Four introduction pages on the first start, also in the settings.
 - Welcome screen that asks for the user's name once, and a greeting on the home
   screen.

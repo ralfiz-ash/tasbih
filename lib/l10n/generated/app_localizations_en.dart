@@ -901,4 +901,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showIntroduction => 'What Tasbih offers';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get aboutTitle => 'Tasbih : A misbaha to your Dhikr and Quran';
+
+  @override
+  String appVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get checkForUpdates => 'Check for updates';
+
+  @override
+  String get updateChecking => 'Checking…';
+
+  @override
+  String get updateLatest => 'You have the latest version';
+
+  @override
+  String get updateCheckFailed => 'Could not check. Tap to try again.';
+
+  @override
+  String get updateAvailable => 'A new version is available';
+
+  @override
+  String get updateMessage =>
+      'Update Tasbih to get the latest features and fixes. Your dhikr, counts and Quran progress are kept.';
+
+  @override
+  String get updateNow => 'Update now';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateFailed => 'Could not open the app store';
 }

@@ -286,6 +286,16 @@ tried on a device.
   `store/app_store_icon_1024.png`
 - Android and iOS simulator builds succeeded. Not seen on a device yet
 
+## Version 1.0.0 and updates (2026-12-31, branch `feature/version_control`)
+
+- Version 1.0.0, build 1, on Android and iOS. The README explains how to release a version
+- A message when the store has a newer version, once for each version
+- Settings > About with the app name, the version and the update check
+
+Checks: `flutter analyze` without issues, 274 tests passed, Android release and iOS simulator
+builds succeeded. The update itself can only be tried with an app installed from a store, for
+example with Google Play's internal testing.
+
 ## Open items
 
 - The launch screen is still Flutter's default.

@@ -61,6 +61,22 @@ cd android && ./gradlew :app:testDebugUnitTest
 
 On iOS, run the `RunnerTests` target in Xcode.
 
+## Release a version
+
+The first release is 1.0.0. The version is set in one place, `version` in
+`pubspec.yaml`, as `1.0.0+1`: the version users see, then the build number.
+
+1. Raise both for every release. The stores refuse a build number that was used before.
+   - `1.0.1+2`: fixes only
+   - `1.1.0+3`: new features
+   - `2.0.0+4`: big changes
+2. Move the entries under "Unreleased" in `CHANGELOG.md` to the new version.
+3. Run the checks above, then `flutter build appbundle` and `flutter build ipa`.
+4. Upload both to the stores. Once a version is live there, the app offers it to its users.
+5. Tag the commit, for example `v1.0.1`.
+
+Database changes need a migration, see [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md).
+
 ## Branches
 
 - `main`: stable, approved phases only
