@@ -238,6 +238,10 @@ class _PlanCard extends StatelessWidget {
                 label: l10n.khatmExpected,
                 value: switch (plan.expectedFinish) {
                   final date? => formatDate(context, date),
+                  null
+                      when plan.ayahsRead > 0 &&
+                          plan.pagesRead == plan.pagesReadToday =>
+                    l10n.khatmExpectedAfterToday,
                   // Either nothing was read, or the estimate is years away.
                   null when plan.ayahsRead > 0 => '—',
                   null => l10n.khatmExpectedUnknown,

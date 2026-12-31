@@ -1100,6 +1100,10 @@
   "@khatmExpectedUnknown": {
     "description": "No estimate yet"
   },
+  "khatmExpectedAfterToday": "After today's reading",
+  "@khatmExpectedAfterToday": {
+    "description": "No estimate yet on the first day, until its portion is read"
+  },
   "khatmCompletedOn": "Last reading",
   "@khatmCompletedOn": {
     "description": "Date of the last reading"

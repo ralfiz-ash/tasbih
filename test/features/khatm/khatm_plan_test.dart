@@ -82,10 +82,55 @@ void main() {
   });
 
   test('estimates the end from the pace so far', () {
-    // 60.4 pages in 10 days is a tenth, so 90 days remain.
-    expect(plan(day: 10, before: 60.4).expectedFinish, start.addDays(9 + 90));
+    // A tenth in 10 finished days, so 90 days remain, and today is the first.
+    expect(plan(day: 11, before: 60.4).expectedFinish, start.addDays(99));
     expect(plan(day: 10, before: 604).expectedFinish, start.addDays(9));
     expect(plan(day: 100, before: 0.2).expectedFinish, isNull);
+  });
+
+  test('a day without reading yet does not delay the end', () {
+    // As planned for three days, and nothing read on the fourth.
+    final morning = plan(day: 4, before: 60.4);
+    expect(morning.pace, KhatmPace.onTrack);
+    expect(morning.expectedFinish, start.addDays(29));
+    // A day that was missed does.
+    expect(
+      plan(day: 5, before: 60.4).expectedFinish! > start.addDays(29),
+      isTrue,
+    );
+  });
+
+  test('the first day has an estimate once its portion is read', () {
+    expect(plan(read: 10).expectedFinish, isNull);
+    expect(plan(read: 21).expectedFinish, start.addDays(28));
+    // Without a finished day of reading, today is all there is.
+    expect(plan(day: 3, read: 30.2).expectedFinish, start.addDays(59));
+  });
+
+  test('reading more never moves the end later', () {
+    for (final (day, before) in [
+      (2, 5.0),
+      (4, 60.4),
+      (4, 100.0),
+      (20, 200.0),
+    ]) {
+      var last = plan(day: day, before: before).expectedFinish!;
+      for (var read = before; read <= 604; read += 7) {
+        final next = plan(day: day, before: before, read: read).expectedFinish!;
+        expect(next > last, isFalse, reason: 'day $day, $read pages');
+        last = next;
+      }
+    }
+  });
+
+  test('on track in the morning never shows an end after the target', () {
+    for (var day = 2; day <= 30; day++) {
+      for (var before = 12.0; before < 604; before += 11) {
+        final p = plan(day: day, before: before);
+        final late = p.expectedFinish! > start.addDays(29);
+        expect(late, p.pace == KhatmPace.behind, reason: 'day $day, $before');
+      }
+    }
   });
 
   test('shows 100% only when everything was read', () {

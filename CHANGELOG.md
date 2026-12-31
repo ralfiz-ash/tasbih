@@ -14,6 +14,8 @@
 
 - The Salawat suggestion has the meaning of its new text, and replaces the old one for
   existing users. Dhikr they already added stay as they are.
+- The expected finish of a khatm no longer counts today as a day without reading, which
+  showed a late date to users who were on track.
 
 ## 1.0.0 (build 1), not published yet
 

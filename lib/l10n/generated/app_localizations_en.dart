@@ -782,6 +782,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get khatmExpectedUnknown => 'After your first reading';
 
   @override
+  String get khatmExpectedAfterToday => 'After today\'s reading';
+
+  @override
   String get khatmCompletedOn => 'Last reading';
 
   @override

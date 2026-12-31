@@ -293,7 +293,7 @@ Nothing calculated is stored.
 | Ahead | More was read than an even distribution requires by tonight |
 | Behind | Less was read than it required by last night |
 | On track | Anything between |
-| At your pace | Days needed for the rest at the average since the start date |
+| At your pace | Days needed for the rest at the average of the days before today. Today counts too when that gives an earlier date; on the first day only once its requirement is read |
 
 Pages are used, not ayahs, because ayahs differ too much in length for a fair daily
 portion. The share of a partly read page is an approximation: a long and a short ayah on

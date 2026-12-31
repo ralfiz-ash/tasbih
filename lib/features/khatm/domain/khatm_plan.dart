@@ -53,6 +53,7 @@ class KhatmPlan {
     final daysLeft = max(1, daysInclusive(from, targetDate));
     final daily = pagesPerDay(total - before, daysLeft);
 
+    final goal = content.ayahsForPages(before + daily);
     final elapsed = today.epochDay - startDate.epochDay;
 
     return KhatmPlan._(
@@ -63,13 +64,20 @@ class KhatmPlan {
       pagesReadToday: read - before,
       daysLeft: daysLeft,
       dailyPages: daily,
-      goalAyahs: content.ayahsForPages(before + daily),
+      goalAyahs: goal,
       pace: _pace(
         read / total,
         elapsed: elapsed,
         days: daysInclusive(startDate, targetDate),
       ),
-      expectedFinish: _expectedFinish(today, elapsed + 1, read, total),
+      expectedFinish: _expectedFinish(
+        today,
+        elapsed: elapsed,
+        before: before,
+        read: read,
+        total: total,
+        isTodayDone: ayahsRead >= goal,
+      ),
     );
   }
 
@@ -94,7 +102,7 @@ class KhatmPlan {
   final KhatmPace pace;
 
   /// The day the journey ends at the average pace since its start. Null until
-  /// something was read.
+  /// something was read, and on the first day until its portion is done.
   final LocalDate? expectedFinish;
 
   int get ayahsLeft => totalAyahs - ayahsRead;
@@ -121,14 +129,28 @@ class KhatmPlan {
     return KhatmPace.onTrack;
   }
 
+  /// Uses the days before today. Today is not over, so it counts only when its
+  /// reading brings the end nearer, or on the first day once its portion is done.
   static LocalDate? _expectedFinish(
-    LocalDate today,
-    int daysSoFar,
-    double read,
-    double total,
-  ) {
-    if (daysSoFar < 1 || read <= 0) return null;
-    final days = ((total - read) * daysSoFar / read - 1e-6).ceil();
-    return days > _maxEstimateDays ? null : today.addDays(max(0, days));
+    LocalDate today, {
+    required int elapsed,
+    required double before,
+    required double read,
+    required double total,
+    required bool isTodayDone,
+  }) {
+    if (elapsed < 0 || read <= 0) return null;
+    // Days still needed after today.
+    final days = [
+      if (elapsed > 0 && before > 0)
+        _days(total - before, before / elapsed) - 1,
+      if (elapsed > 0 || isTodayDone) _days(total - read, read / (elapsed + 1)),
+    ];
+    if (days.isEmpty) return null;
+    final fewest = max(0, days.reduce(min));
+    return fewest > _maxEstimateDays ? null : today.addDays(fewest);
   }
+
+  static int _days(double pages, double pagesPerDay) =>
+      (pages / pagesPerDay - 1e-6).ceil();
 }

@@ -222,6 +222,7 @@
   "khatmDaysLeft": "الأيام المتبقية",
   "khatmExpected": "بوتيرتك الحالية",
   "khatmExpectedUnknown": "بعد أول قراءة",
+  "khatmExpectedAfterToday": "بعد قراءة اليوم",
   "khatmCompletedOn": "آخر قراءة",
   "khatmWeek": "آخر ٧ أيام",
   "khatmAmountOnDate": "{date}: {pages}",

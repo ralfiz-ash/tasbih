@@ -785,6 +785,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get khatmExpectedUnknown => 'بعد أول قراءة';
 
   @override
+  String get khatmExpectedAfterToday => 'بعد قراءة اليوم';
+
+  @override
   String get khatmCompletedOn => 'آخر قراءة';
 
   @override

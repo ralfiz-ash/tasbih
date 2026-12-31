@@ -1430,6 +1430,12 @@ abstract class AppLocalizations {
   /// **'After your first reading'**
   String get khatmExpectedUnknown;
 
+  /// No estimate yet on the first day, until its portion is read
+  ///
+  /// In en, this message translates to:
+  /// **'After today\'s reading'**
+  String get khatmExpectedAfterToday;
+
   /// Date of the last reading
   ///
   /// In en, this message translates to:
