@@ -8,6 +8,7 @@
 - Privacy policy in the app, and the same text as a page for the stores.
 - Send feedback in the settings, by email.
 - Launch screen with the Tasbih icon on Android and iOS.
+- Android release signing with a private upload key.
 
 ### Fixed
 

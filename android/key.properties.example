@@ -1,0 +1,6 @@
+# Copy this file to key.properties, in the same folder, and fill it in.
+# key.properties is private: Git ignores it. Never write real passwords here.
+storeFile=/Users/YOUR_NAME/keys/tasbih-upload.jks
+keyAlias=upload
+storePassword=
+keyPassword=

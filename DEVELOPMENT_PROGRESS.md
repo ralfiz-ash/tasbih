@@ -318,8 +318,6 @@ Checks: 281 tests passed, Android release and iOS simulator builds succeeded.
 ## Open items
 
 - The launch screen has not been seen on a device yet.
-- Android release builds use the debug signing key. Set up release signing before
-  publishing.
 - CocoaPods is not installed on the development Mac. Phase 0 does not need it,
   but a future plugin without Swift Package Manager support would.
 - The `web/` folder from the original template remains, but web is not a target.

@@ -61,6 +61,23 @@ cd android && ./gradlew :app:testDebugUnitTest
 
 On iOS, run the `RunnerTests` target in Xcode.
 
+## Android signing
+
+Google Play only accepts a bundle signed with your own upload key. Do this once:
+
+1. Create the key, outside the project. It asks for a password and your name:
+
+   ```bash
+   mkdir -p ~/keys && keytool -genkeypair -v -keystore ~/keys/tasbih-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+   ```
+
+2. Copy `android/key.properties.example` to `android/key.properties` and fill it in. Both
+   passwords are the one you chose.
+3. Keep a copy of the key file and the password in a safe place, such as a password manager.
+
+**Never commit the key or `key.properties`.** Git ignores both. Without `key.properties`,
+release APKs use the debug key and `flutter build appbundle` stops with a message.
+
 ## Release a version
 
 The first release is 1.0.0. The version is set in one place, `version` in
