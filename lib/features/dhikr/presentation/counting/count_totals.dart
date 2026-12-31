@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/localization/number_format.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
+import '../../../../core/widgets/progress_line.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/dhikr_counter_overview.dart';
 import '../../domain/goal_progress.dart';
@@ -71,7 +71,6 @@ class _Total extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final colors = AppColors.of(context);
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
@@ -146,42 +145,9 @@ class _Total extends StatelessWidget {
           ),
           if (progress != null) ...[
             const SizedBox(height: 4),
-            ExcludeSemantics(child: _Bar(progress.fraction, colors)),
+            ProgressLine(fraction: progress.fraction),
           ],
         ],
-      ),
-    );
-  }
-}
-
-class _Bar extends StatelessWidget {
-  const _Bar(this.fraction, this.colors);
-
-  final double fraction;
-  final AppColors colors;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 6,
-      width: double.infinity,
-      decoration: ShapeDecoration(
-        color: colors.track,
-        shape: const StadiumBorder(),
-      ),
-      child: FractionallySizedBox(
-        alignment: AlignmentDirectional.centerStart,
-        widthFactor: fraction,
-        child: DecoratedBox(
-          decoration: ShapeDecoration(
-            gradient: LinearGradient(
-              begin: AlignmentDirectional.centerStart,
-              end: AlignmentDirectional.centerEnd,
-              colors: [colors.progressStart, colors.progressEnd],
-            ),
-            shape: const StadiumBorder(),
-          ),
-        ),
       ),
     );
   }

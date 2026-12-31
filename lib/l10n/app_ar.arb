@@ -162,7 +162,7 @@
   "quranMarkRead": "سجّل القراءة إلى هنا",
   "fieldSurah": "السورة",
   "fieldAyah": "الآية",
-  "errorAyah": "أدخل رقم آية من 1 إلى {max}.",
+  "errorAyah": "أدخل رقم آية من ١ إلى {max}.",
   "quranSource": "عن نص القرآن",
   "quranSourceIntro": "هذا النص نسخة غير معدّلة من مشروع تنزيل، وهو محفوظ في التطبيق ويعمل دون إنترنت.",
   "quranSourceEdition": "الإصدار",
@@ -224,7 +224,7 @@
   "khatmExpected": "بوتيرتك الحالية",
   "khatmExpectedUnknown": "بعد أول قراءة",
   "khatmCompletedOn": "آخر قراءة",
-  "khatmWeek": "آخر 7 أيام",
+  "khatmWeek": "آخر ٧ أيام",
   "khatmAmountOnDate": "{date}: {pages}",
   "khatmRecent": "آخر القراءات",
   "khatmSeeAll": "عرض الكل",
@@ -237,5 +237,13 @@
   "khatmPercentRead": "قُرئ {percent}",
   "homeWidgetCount": "عدّ مرة",
   "homeWidgetEmpty": "أضف ذكرًا في تسبيح أولًا.",
-  "homeWidgetMissing": "حُذف هذا الذكر. اختر ذكرًا آخر."
+  "homeWidgetMissing": "حُذف هذا الذكر. اختر ذكرًا آخر.",
+  "discardTitle": "هل تريد تجاهل التغييرات؟",
+  "discardMessage": "لم يتم حفظ ما غيّرته هنا.",
+  "discard": "تجاهل",
+  "quranTextSize": "حجم النص",
+  "quranTextSmaller": "تصغير النص",
+  "quranTextLarger": "تكبير النص",
+  "quranBookmarkRemoved": "تمت إزالة الإشارة المرجعية.",
+  "khatmPlan": "الخطة"
 }

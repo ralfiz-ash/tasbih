@@ -9,6 +9,7 @@ import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/widgets/load_error.dart';
+import '../../../../core/widgets/status_message.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../dhikr_providers.dart';
 import '../../domain/dhikr_counter_overview.dart';
@@ -129,9 +130,9 @@ class _DhikrScreenState extends ConsumerState<DhikrScreen> {
         ),
         if (visible.isEmpty)
           _Centered(
-            child: Padding(
-              padding: const EdgeInsets.all(AppDimensions.spaceL),
-              child: Text(l10n.noSearchResults, textAlign: TextAlign.center),
+            child: StatusMessage(
+              icon: Icons.search_off,
+              title: l10n.noSearchResults,
             ),
           ),
         SliverList.builder(

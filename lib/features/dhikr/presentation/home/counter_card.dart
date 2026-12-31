@@ -10,6 +10,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/arabic_text_style.dart';
 import '../../../../core/widgets/progress_ring.dart';
+import '../../../../core/widgets/whole_words_text.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/dhikr_counter.dart';
 import '../../domain/dhikr_counter_overview.dart';
@@ -102,7 +103,7 @@ class CounterCard extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                            WholeWordsText(
                               counterTitle(l10n, counter),
                               style: theme.textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.w700,
@@ -290,7 +291,9 @@ class _TodayCount extends StatelessWidget {
               )
             : DecoratedBox(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(
+                    AppDimensions.radiusField,
+                  ),
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,

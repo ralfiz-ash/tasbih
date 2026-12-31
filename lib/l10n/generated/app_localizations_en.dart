@@ -286,7 +286,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get analyticsMonth => '30 days';
 
   @override
-  String get unnamedDhikr => 'Unnamed dhikr';
+  String get unnamedDhikr => 'Un named dhikr';
 
   @override
   String startedAt(String date) {
@@ -834,4 +834,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeWidgetMissing => 'This dhikr was deleted. Choose another one.';
+
+  @override
+  String get discardTitle => 'Discard your changes?';
+
+  @override
+  String get discardMessage => 'What you changed here has not been saved.';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get quranTextSize => 'Text size';
+
+  @override
+  String get quranTextSmaller => 'Smaller text';
+
+  @override
+  String get quranTextLarger => 'Larger text';
+
+  @override
+  String get quranBookmarkRemoved => 'Bookmark removed.';
+
+  @override
+  String get khatmPlan => 'Plan';
 }

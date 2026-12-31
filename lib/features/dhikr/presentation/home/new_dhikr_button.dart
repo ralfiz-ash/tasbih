@@ -52,7 +52,7 @@ class _NewDhikrButtonState extends State<NewDhikrButton> {
             child: Semantics(
               button: true,
               child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 18, 6),
+                padding: const EdgeInsetsDirectional.fromSTEB(7, 7, 18, 7),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [

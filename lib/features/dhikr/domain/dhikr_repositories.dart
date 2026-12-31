@@ -6,6 +6,8 @@ import 'dhikr_preset.dart';
 
 /// All repositories report failures as StorageException.
 abstract interface class DhikrCounterRepository {
+  /// Last counted first. A counter without counts is placed by its creation;
+  /// editing or resetting a counter does not move it.
   Stream<List<DhikrCounter>> watchAll();
 
   /// Emits null when the counter does not exist.

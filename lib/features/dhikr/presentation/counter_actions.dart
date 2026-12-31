@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/error/storage_exception.dart';
+import '../../../core/widgets/confirm_dialog.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../dhikr_providers.dart';
 import '../domain/dhikr_counter.dart';
@@ -27,32 +28,14 @@ Future<void> confirmDelete(
     listen: false,
   ).read(dhikrCounterRepositoryProvider);
 
-  final confirmed = await showDialog<bool>(
-    context: context,
-    builder: (context) {
-      final scheme = Theme.of(context).colorScheme;
-      return AlertDialog(
-        title: Text(l10n.deleteTitle(title)),
-        content: Text(l10n.deleteMessage),
-        scrollable: true,
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            style: FilledButton.styleFrom(
-              backgroundColor: scheme.error,
-              foregroundColor: scheme.onError,
-            ),
-            child: Text(l10n.delete),
-          ),
-        ],
-      );
-    },
+  final confirmed = await confirmAction(
+    context,
+    title: l10n.deleteTitle(title),
+    message: l10n.deleteMessage,
+    action: l10n.delete,
+    destructive: true,
   );
-  if (!(confirmed ?? false)) return;
+  if (!confirmed) return;
 
   if (context.mounted) beforeDelete?.call(context);
   String message;

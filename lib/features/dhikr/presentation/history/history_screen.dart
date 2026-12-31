@@ -10,6 +10,7 @@ import '../../../../core/time/local_date.dart';
 import '../../../../core/widgets/load_error.dart';
 import '../../../../core/widgets/round_icon_button.dart';
 import '../../../../core/widgets/stat_tile.dart';
+import '../../../../core/widgets/status_message.dart';
 import '../../../../core/widgets/sub_page.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/dhikr_history.dart';
@@ -60,7 +61,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       body: switch ((range, ref.watch(daySummaryProvider(date)))) {
         (AsyncValue(hasValue: true, value: null), _) => Center(
           child: SingleChildScrollView(
-            child: _Message(
+            child: StatusMessage(
               icon: Icons.history,
               title: l10n.historyEmptyTitle,
               message: l10n.historyEmptyMessage,
@@ -210,7 +211,7 @@ class _DayView extends StatelessWidget {
           child: _SummaryCard(summary: summary, isToday: isToday),
         ),
         if (summary.entries.isEmpty)
-          _Message(
+          StatusMessage(
             icon: Icons.blur_circular,
             title: isToday
                 ? l10n.historyNothingToday
@@ -373,43 +374,4 @@ class _Content extends StatelessWidget {
       ),
     ),
   );
-}
-
-class _Message extends StatelessWidget {
-  const _Message({required this.icon, required this.title, this.message});
-
-  final IconData icon;
-  final String title;
-  final String? message;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final muted = theme.colorScheme.onSurfaceVariant;
-    final message = this.message;
-
-    return Padding(
-      padding: const EdgeInsets.all(AppDimensions.spaceL),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 44, color: muted),
-          const SizedBox(height: AppDimensions.spaceM),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium,
-          ),
-          if (message != null) ...[
-            const SizedBox(height: AppDimensions.spaceS),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(color: muted),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
 }

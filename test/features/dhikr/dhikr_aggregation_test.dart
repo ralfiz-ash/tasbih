@@ -79,6 +79,37 @@ void main() {
     );
   });
 
+  test('lists the last counted first, whatever else changes', () async {
+    final clock = TestClock(DateTime(2026, 12, 28, 9));
+    container = createContainer(database: openTestDatabase(), clock: clock);
+    final repository = container.read(dhikrCounterRepositoryProvider);
+    Future<String> order() async =>
+        [for (final c in await repository.watchAll().first) c.name].join();
+    Future<void> later(Future<void> Function() action) {
+      clock.advance(const Duration(minutes: 1));
+      return action();
+    }
+
+    final ids = <int>[];
+    for (final name in ['A', 'B', 'C']) {
+      await later(() async => ids.add(await addCounter(container, name: name)));
+    }
+    final [a, b, _] = ids;
+    expect(await order(), 'CBA');
+    await later(() => count(a, testToday, 1));
+    expect(await order(), 'ACB');
+    await later(() => count(b, testToday.addDays(1), 1));
+    expect(await order(), 'BAC');
+
+    // Neither editing nor resetting is counting.
+    await later(() async {
+      final counter = await repository.getById(a);
+      await repository.update(counter!.copyWith(meaning: () => 'x'));
+    });
+    await later(() => repository.resetTotal(a));
+    expect(await order(), 'BAC');
+  });
+
   test('uses the existing indexes', () async {
     Future<String> plan(String sql) async => [
       for (final row
@@ -103,6 +134,12 @@ void main() {
         'SELECT * FROM dhikr_counters c LEFT JOIN dhikr_daily_records r '
             "ON r.counter_id = c.id AND r.local_date = '2026-12-30' "
             'ORDER BY c.id',
+        'sqlite_autoindex_dhikr_daily_records_1',
+      ),
+      (
+        'SELECT * FROM dhikr_counters c ORDER BY COALESCE((SELECT updated_at '
+            'FROM dhikr_daily_records r WHERE r.counter_id = c.id '
+            'ORDER BY local_date DESC LIMIT 1), c.created_at) DESC',
         'sqlite_autoindex_dhikr_daily_records_1',
       ),
     ]) {

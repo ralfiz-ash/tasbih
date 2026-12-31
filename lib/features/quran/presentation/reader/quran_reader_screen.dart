@@ -19,9 +19,11 @@ import '../../../khatm/khatm_providers.dart';
 import '../../ayah_label.dart';
 import '../../domain/ayah_ref.dart';
 import '../../domain/quran_content.dart';
+import '../../domain/quran_text_size.dart';
 import '../../quran_providers.dart';
 import 'quran_page.dart';
 import 'reader_bar.dart';
+import 'text_size_sheet.dart';
 
 /// Reads the Quran page by page, starting at [initial] or the first ayah.
 class QuranReaderScreen extends ConsumerWidget {
@@ -31,14 +33,18 @@ class QuranReaderScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final textSize = ref.watch(quranTextSizeProvider);
     return switch (ref.watch(quranContentProvider)) {
-      AsyncValue(:final value?) => _Reader(
-        content: value,
-        initial: switch (initial) {
-          final place? when value.contains(place) => value.indexOf(place),
-          _ => 0,
-        },
-      ),
+      // Waits for the saved text size, to avoid showing another first.
+      AsyncValue(:final value?) when textSize.hasValue || textSize.hasError =>
+        _Reader(
+          content: value,
+          textSize: textSize.value ?? QuranTextSize.medium,
+          initial: switch (initial) {
+            final place? when value.contains(place) => value.indexOf(place),
+            _ => 0,
+          },
+        ),
       AsyncValue(hasError: true) => SubPage(
         body: LoadError(onRetry: () => ref.invalidate(quranContentProvider)),
       ),
@@ -48,9 +54,14 @@ class QuranReaderScreen extends ConsumerWidget {
 }
 
 class _Reader extends ConsumerStatefulWidget {
-  const _Reader({required this.content, required this.initial});
+  const _Reader({
+    required this.content,
+    required this.textSize,
+    required this.initial,
+  });
 
   final QuranContent content;
+  final QuranTextSize textSize;
   final int initial;
 
   @override
@@ -158,10 +169,19 @@ class _ReaderState extends ConsumerState<_Reader> {
         l10n.quranPage(formatCount(context, _content.pageOf(_current))),
         l10n.quranJuz(formatCount(context, _content.juzOf(_current))),
       ),
-      action: RoundIconButton(
-        icon: Icons.format_list_numbered,
-        tooltip: l10n.quranGoTo,
-        onPressed: _choose,
+      action: Row(
+        children: [
+          RoundIconButton(
+            icon: Icons.format_size,
+            tooltip: l10n.quranTextSize,
+            onPressed: () => showTextSizeSheet(context),
+          ),
+          RoundIconButton(
+            icon: Icons.format_list_numbered,
+            tooltip: l10n.quranGoTo,
+            onPressed: _choose,
+          ),
+        ],
       ),
       body: Column(
         children: [
@@ -177,6 +197,7 @@ class _ReaderState extends ConsumerState<_Reader> {
                   key: ValueKey(index),
                   content: _content,
                   page: index + 1,
+                  fontSize: widget.textSize.fontSize,
                   focus: _highlighted ? _current : null,
                   bookmarks: bookmarks,
                   onAyahTap: _goTo,

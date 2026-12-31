@@ -45,7 +45,7 @@ class _FlipDateState extends ConsumerState<FlipDate> {
         onTap: () => setState(() => _showHijri = !_showHijri),
         // Makes the small label easier to hit.
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.symmetric(vertical: 12),
           child: FlipSwitcher(
             alignment: AlignmentDirectional.centerStart,
             child: DecoratedBox(

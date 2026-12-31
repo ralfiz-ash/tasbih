@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../theme/app_dimensions.dart';
+import 'status_message.dart';
 
 /// Shown in place of content that could not be loaded.
 class LoadError extends StatelessWidget {
@@ -14,17 +14,31 @@ class LoadError extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
 
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppDimensions.spaceL),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(l10n.loadFailed, textAlign: TextAlign.center),
-            const SizedBox(height: AppDimensions.spaceM),
-            FilledButton(onPressed: onRetry, child: Text(l10n.retry)),
-          ],
+      child: SingleChildScrollView(
+        child: StatusMessage(
+          icon: Icons.error_outline,
+          title: l10n.loadFailed,
+          action: FilledButton(onPressed: onRetry, child: Text(l10n.retry)),
         ),
       ),
     );
   }
+}
+
+/// Shown when the item that a page was opened for does not exist.
+class NotFound extends StatelessWidget {
+  const NotFound({this.action, super.key});
+
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: SingleChildScrollView(
+      child: StatusMessage(
+        icon: Icons.search_off,
+        title: AppLocalizations.of(context).pageNotFound,
+        action: action,
+      ),
+    ),
+  );
 }

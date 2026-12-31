@@ -34,7 +34,10 @@ class SubPage extends StatelessWidget {
           child: RoundIconButton(
             icon: Icons.arrow_back,
             tooltip: AppLocalizations.of(context).back,
-            onPressed: () => leavePage(context),
+            // Unlike leavePage, this lets a form ask about unsaved changes.
+            onPressed: () => context.canPop()
+                ? Navigator.of(context).maybePop()
+                : leavePage(context),
           ),
         ),
         centerTitle: true,

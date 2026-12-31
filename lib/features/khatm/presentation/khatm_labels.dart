@@ -116,6 +116,11 @@ String readTodayText(BuildContext context, KhatmPlan plan) =>
       formatPages(context, plan.dailyPages.toDouble()),
     );
 
+/// How much of today's portion is read, from 0 to 1.
+double todayFraction(KhatmPlan plan) => plan.isTodayDone || plan.dailyPages <= 0
+    ? 1
+    : (plan.pagesReadToday / plan.dailyPages).clamp(0, 1).toDouble();
+
 /// A heading above a card.
 class SectionTitle extends StatelessWidget {
   const SectionTitle(this.text, {this.action, super.key});

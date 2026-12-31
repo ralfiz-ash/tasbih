@@ -99,6 +99,7 @@ history:
 | Analytics: total per dhikr in a range | `SUM … GROUP BY counter_id` | `idx_dhikr_daily_records_local_date` |
 | History: first and last counted day | One row from each end | `idx_dhikr_daily_records_local_date` |
 | History: one day | That day and the three before it | `idx_dhikr_daily_records_local_date` |
+| Home: last counted dhikr first | One lookup for each dhikr | Unique key (counter, date) |
 | Widgets: every dhikr with today's count | One left join | Unique key (counter, date) |
 
 A test checks these plans with `EXPLAIN QUERY PLAN`, so no index was added. Drift streams
@@ -445,6 +446,13 @@ opens the page above its tab. The Quran widget never changes the reading progres
   minutes late on Android, or when the phone next wakes.
 - There is no undo and no goal message on a widget. The bar shows a reached goal.
 - After "Force stop" Android runs no widget code until the app is opened.
+
+### Shared page elements
+
+Use these from `core/widgets/` instead of building new ones: `StatusMessage` (empty or
+nothing found), `LoadError`, `NotFound`, `confirmAction` (questions; `destructive` for
+deleting), `SearchField`, `ProgressLine`, `ProgressRing`, and `WholeWordsText` for names that
+users enter. Shapes of dialogs, sheets, menus and buttons belong in `AppTheme`.
 
 ### Theme
 

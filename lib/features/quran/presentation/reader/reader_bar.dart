@@ -68,7 +68,7 @@ class ReaderBar extends StatelessWidget {
                   child: InkWell(
                     onTap: onChoose,
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
                       child: MediaQuery.withClampedTextScaling(
                         maxScaleFactor: 1.4,
                         child: Text(

@@ -5,11 +5,13 @@ import '../../core/database/app_database.dart';
 import '../../core/preferences/app_preferences_provider.dart';
 import '../../core/time/clock.dart';
 import 'data/drift_quran_bookmark_repository.dart';
+import 'data/stored_quran_text_size_repository.dart';
 import 'data/stored_reading_position_repository.dart';
 import 'data/tanzil_quran_content_repository.dart';
 import 'domain/ayah_ref.dart';
 import 'domain/quran_content.dart';
 import 'domain/quran_repositories.dart';
+import 'domain/quran_text_size.dart';
 
 part 'quran_providers.g.dart';
 
@@ -34,6 +36,14 @@ ReadingPositionRepository readingPositionRepository(Ref ref) =>
     StoredReadingPositionRepository(
       ref.watch(appPreferencesRepositoryProvider),
     );
+
+@Riverpod(keepAlive: true)
+QuranTextSizeRepository quranTextSizeRepository(Ref ref) =>
+    StoredQuranTextSizeRepository(ref.watch(appPreferencesRepositoryProvider));
+
+@riverpod
+Stream<QuranTextSize> quranTextSize(Ref ref) =>
+    ref.watch(quranTextSizeRepositoryProvider).watch();
 
 @riverpod
 Stream<List<AyahRef>> quranBookmarks(Ref ref) =>

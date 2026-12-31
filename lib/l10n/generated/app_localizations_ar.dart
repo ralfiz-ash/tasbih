@@ -575,7 +575,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String errorAyah(String max) {
-    return 'أدخل رقم آية من 1 إلى $max.';
+    return 'أدخل رقم آية من ١ إلى $max.';
   }
 
   @override
@@ -791,7 +791,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get khatmCompletedOn => 'آخر قراءة';
 
   @override
-  String get khatmWeek => 'آخر 7 أيام';
+  String get khatmWeek => 'آخر ٧ أيام';
 
   @override
   String khatmAmountOnDate(String date, String pages) {
@@ -837,4 +837,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeWidgetMissing => 'حُذف هذا الذكر. اختر ذكرًا آخر.';
+
+  @override
+  String get discardTitle => 'هل تريد تجاهل التغييرات؟';
+
+  @override
+  String get discardMessage => 'لم يتم حفظ ما غيّرته هنا.';
+
+  @override
+  String get discard => 'تجاهل';
+
+  @override
+  String get quranTextSize => 'حجم النص';
+
+  @override
+  String get quranTextSmaller => 'تصغير النص';
+
+  @override
+  String get quranTextLarger => 'تكبير النص';
+
+  @override
+  String get quranBookmarkRemoved => 'تمت إزالة الإشارة المرجعية.';
+
+  @override
+  String get khatmPlan => 'الخطة';
 }

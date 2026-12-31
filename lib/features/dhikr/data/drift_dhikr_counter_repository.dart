@@ -20,8 +20,21 @@ class DriftDhikrCounterRepository implements DhikrCounterRepository {
 
   @override
   Stream<List<DhikrCounter>> watchAll() {
+    final records = _db.dhikrDailyRecords;
+    // One index lookup for each counter. The stream follows only the counters,
+    // which is enough, because every count changes its counter too.
+    final lastCounted = subqueryExpression<DateTime>(
+      _db.selectOnly(records)
+        ..addColumns([records.updatedAt])
+        ..where(records.counterId.equalsExp(_db.dhikrCounters.id))
+        ..orderBy([OrderingTerm.desc(records.localDate)])
+        ..limit(1),
+    );
     final query = _db.select(_db.dhikrCounters)
-      ..orderBy([(c) => OrderingTerm.asc(c.id)]);
+      ..orderBy([
+        (c) => OrderingTerm.desc(coalesce([lastCounted, c.createdAt])),
+        (c) => OrderingTerm.desc(c.id),
+      ]);
     return query
         .watch()
         .map((rows) => [for (final row in rows) row.toEntity()])

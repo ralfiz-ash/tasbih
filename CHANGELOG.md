@@ -26,7 +26,7 @@
 - History of any day, opened from Analytics, with a tile for each dhikr that compares it
   with the three days before.
 - Default daily goal in the settings, used by Analytics while no dhikr has a goal.
-- Edit icon beside the name of an unnamed dhikr.
+- Edit icon beside the name of an un named dhikr.
 - The date on the home screen is Hijri and flips to Gregorian (30 Dec 2025) when tapped.
 - Form to edit a dhikr, with an optional daily goal and overall target.
 - Counting screen with five counting styles (ring button, swipe, slide, misbaha
@@ -43,6 +43,8 @@
   finish. Readings are recorded only when confirmed. Journeys can be paused, resumed,
   completed and edited, and the last reading can be undone.
 - Reading history of all journeys.
+- Text size of the Quran in the reader.
+- Question before unsaved changes to a dhikr are lost, and undo for a removed bookmark.
 - Home screen widgets for Android and iOS: a dhikr with its counts, daily goal and a count
   button (iOS 17 and later), and the last Quran position with the khatm progress.
 - Reserved Firebase integration folder, without Firebase packages.
@@ -53,6 +55,10 @@
 - Counting sessions are no longer stored. Upgrading removes them and keeps all counts
   (database version 2).
 - The database is at version 3, with a table for Quran bookmarks.
+- The home screen lists the last counted dhikr first.
+- Refined pages: Save stays in reach when editing a dhikr, khatm journeys start with
+  today's reading, and empty and error states, dialogs and search look the same everywhere.
+- Long names shrink instead of breaking inside a word.
 - History and analytics totals are calculated by the database instead of loading all records.
 - New dark theme: neutral dark greys with violet and gold accents.
 - The New Dhikr button is dark aubergine (`#1A1128`).

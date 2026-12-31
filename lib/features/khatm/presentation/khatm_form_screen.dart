@@ -39,7 +39,7 @@ class KhatmFormScreen extends ConsumerWidget {
       body: switch ((content, existing)) {
         (AsyncValue(value: final content?), AsyncValue(hasValue: true)) =>
           id != null && existing.value == null
-              ? Center(child: Text(l10n.pageNotFound))
+              ? const NotFound()
               : _Form(existing: existing.value, totalPages: content.pageCount),
         (AsyncValue(hasError: true), _) ||
         (_, AsyncValue(hasError: true)) => LoadError(

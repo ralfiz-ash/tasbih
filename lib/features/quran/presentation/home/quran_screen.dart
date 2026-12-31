@@ -4,11 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/error/storage_exception.dart';
 import '../../../../core/localization/number_format.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/widgets/load_error.dart';
 import '../../../../core/widgets/round_icon_button.dart';
+import '../../../../core/widgets/search_field.dart';
+import '../../../../core/widgets/status_message.dart';
 import '../../../../core/widgets/storage_action.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../khatm/khatm_card.dart';
@@ -82,13 +85,39 @@ class _Home extends ConsumerStatefulWidget {
 }
 
 class _HomeState extends ConsumerState<_Home> {
-  final _search = TextEditingController();
+  String _query = '';
   _List _list = _List.surahs;
 
-  @override
-  void dispose() {
-    _search.dispose();
-    super.dispose();
+  /// Removes a bookmark and offers to bring it back, because one tap is enough.
+  Future<void> _removeBookmark(AyahRef place) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final repository = ref.read(quranBookmarkRepositoryProvider);
+    final removed = await tryToSave(
+      context,
+      () => repository.setBookmarked(place, bookmarked: false),
+    );
+    if (!removed) return;
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l10n.quranBookmarkRemoved),
+          persist: false,
+          action: SnackBarAction(
+            label: l10n.undo,
+            onPressed: () async {
+              try {
+                await repository.setBookmarked(place, bookmarked: true);
+              } on StorageException {
+                messenger.showSnackBar(
+                  SnackBar(content: Text(l10n.saveFailed)),
+                );
+              }
+            },
+          ),
+        ),
+      );
   }
 
   void _open(AyahRef place) => context.push(AppRoutes.reader(place));
@@ -134,33 +163,20 @@ class _HomeState extends ConsumerState<_Home> {
               ),
               if (_list == _List.surahs) ...[
                 const SizedBox(height: AppDimensions.spaceM),
-                TextField(
-                  controller: _search,
-                  onChanged: (_) => setState(() {}),
-                  textInputAction: TextInputAction.search,
-                  decoration: InputDecoration(
-                    hintText: l10n.quranSearch,
-                    prefixIcon: const Icon(Icons.search),
-                    suffixIcon: _search.text.isEmpty
-                        ? null
-                        : IconButton(
-                            onPressed: () => setState(_search.clear),
-                            tooltip: l10n.clearSearch,
-                            icon: const Icon(Icons.close),
-                          ),
-                  ),
+                SearchField(
+                  hint: l10n.quranSearch,
+                  onChanged: (query) => setState(() => _query = query),
                 ),
               ],
               const SizedBox(height: AppDimensions.spaceS),
-              if (rows.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(AppDimensions.spaceL),
-                  child: Text(
-                    _list == _List.bookmarks
-                        ? l10n.quranNoBookmarks
-                        : l10n.quranNoResults,
-                    textAlign: TextAlign.center,
-                  ),
+              if (rows.count == 0)
+                StatusMessage(
+                  icon: _list == _List.bookmarks
+                      ? Icons.bookmark_border
+                      : Icons.search_off,
+                  title: _list == _List.bookmarks
+                      ? l10n.quranNoBookmarks
+                      : l10n.quranNoResults,
                 ),
             ],
           ),
@@ -172,8 +188,8 @@ class _HomeState extends ConsumerState<_Home> {
               borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
             ),
             sliver: SliverList.builder(
-              itemCount: rows.length,
-              itemBuilder: (context, index) => rows[index],
+              itemCount: rows.count,
+              itemBuilder: (context, index) => rows.build(index),
             ),
           ),
         ),
@@ -187,63 +203,75 @@ class _HomeState extends ConsumerState<_Home> {
     );
   }
 
-  List<Widget> _rows(BuildContext context) {
+  /// The rows of the selected list, built only when they are scrolled into view.
+  ({int count, Widget Function(int index) build}) _rows(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final content = widget.content;
 
-    return switch (_list) {
-      _List.surahs => [
-        for (final surah in searchSurahs(content.surahs, _search.text))
-          QuranListTile(
-            number: surah.number,
-            title: surahName(context, surah),
-            subtitle: l10n.quranPlaceLine(
-              surah.revelation == RevelationPlace.meccan
-                  ? l10n.quranMeccan
-                  : l10n.quranMedinan,
-              l10n.ayahUnit(
-                surah.ayahCount,
-                formatCount(context, surah.ayahCount),
+    switch (_list) {
+      case _List.surahs:
+        final surahs = searchSurahs(content.surahs, _query).toList();
+        return (
+          count: surahs.length,
+          build: (index) {
+            final surah = surahs[index];
+            return QuranListTile(
+              number: surah.number,
+              title: surahName(context, surah),
+              subtitle: l10n.quranPlaceLine(
+                surah.revelation == RevelationPlace.meccan
+                    ? l10n.quranMeccan
+                    : l10n.quranMedinan,
+                l10n.ayahUnit(
+                  surah.ayahCount,
+                  formatCount(context, surah.ayahCount),
+                ),
               ),
-            ),
-            meaning: surah.englishName,
-            arabicName: surah.arabicName,
-            onTap: () => _open(AyahRef(surah.number, 1)),
-          ),
-      ],
-      _List.juzs => [
-        for (var juz = 1; juz <= content.juzCount; juz++)
-          if (content.refAt(content.firstOfJuz(juz)) case final start)
-            QuranListTile(
+              meaning: surah.englishName,
+              arabicName: surah.arabicName,
+              onTap: () => _open(AyahRef(surah.number, 1)),
+            );
+          },
+        );
+      case _List.juzs:
+        return (
+          count: content.juzCount,
+          build: (index) {
+            final juz = index + 1;
+            final start = content.refAt(content.firstOfJuz(juz));
+            return QuranListTile(
               number: juz,
               title: l10n.quranJuz(formatCount(context, juz)),
               subtitle: ayahLabel(context, content, start),
               arabicName: content.surah(start.surah).arabicName,
               onTap: () => _open(start),
-            ),
-      ],
-      _List.bookmarks => [
-        for (final place in widget.bookmarks)
-          if (content.contains(place))
-            QuranListTile(
+            );
+          },
+        );
+      case _List.bookmarks:
+        final places = widget.bookmarks.where(content.contains).toList();
+        return (
+          count: places.length,
+          build: (index) {
+            final place = places[index];
+            final position = content.indexOf(place);
+            return QuranListTile(
               title: ayahLabel(context, content, place),
-              subtitle: l10n.quranPage(
-                formatCount(context, content.pageOf(content.indexOf(place))),
+              subtitle: l10n.quranPlaceLine(
+                l10n.quranPage(formatCount(context, content.pageOf(position))),
+                l10n.quranJuz(formatCount(context, content.juzOf(position))),
               ),
+              arabicName: content.surah(place.surah).arabicName,
               onTap: () => _open(place),
               trailing: IconButton(
-                onPressed: () => tryToSave(
-                  context,
-                  () => ref
-                      .read(quranBookmarkRepositoryProvider)
-                      .setBookmarked(place, bookmarked: false),
-                ),
+                onPressed: () => _removeBookmark(place),
                 tooltip: l10n.quranRemoveBookmark,
                 icon: const Icon(Icons.bookmark_remove_outlined),
               ),
-            ),
-      ],
-    };
+            );
+          },
+        );
+    }
   }
 }
 

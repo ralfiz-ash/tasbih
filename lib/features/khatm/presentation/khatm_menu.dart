@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/localization/quantity_format.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/time/current_date_provider.dart';
+import '../../../core/widgets/confirm_dialog.dart';
 import '../../../core/widgets/storage_action.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../quran/ayah_label.dart';
@@ -27,7 +28,7 @@ class KhatmMenu extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     final confirmed =
         khatm.plan.isFinished ||
-        await _confirm(
+        await confirmAction(
           context,
           title: l10n.khatmCompleteTitle,
           message: l10n.khatmCompleteMessage(
@@ -59,7 +60,7 @@ class KhatmMenu extends ConsumerWidget {
   Future<void> _undo(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context);
     final latest = khatm.readings.last;
-    final confirmed = await _confirm(
+    final confirmed = await confirmAction(
       context,
       title: l10n.khatmUndoTitle,
       message: l10n.khatmUndoMessage(
@@ -75,33 +76,6 @@ class KhatmMenu extends ConsumerWidget {
           .read(khatmReadingRecordRepositoryProvider)
           .removeLatest(khatm.journey.id),
     );
-  }
-
-  static Future<bool> _confirm(
-    BuildContext context, {
-    required String title,
-    required String message,
-    required String action,
-  }) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(title),
-        content: Text(message),
-        scrollable: true,
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(AppLocalizations.of(context).cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(action),
-          ),
-        ],
-      ),
-    );
-    return confirmed ?? false;
   }
 
   @override

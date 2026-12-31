@@ -3,7 +3,7 @@
 A Misbaha to keep track of your Dhikr. Flutter app for Android and iOS, in
 English and Arabic.
 
-**Status:** Phases 0 to 4 and 8 are built: foundation, database, Hijri calendar, dhikr
+**Status:** Phases 0 to 4, 8 and 9 are built: foundation, database, Hijri calendar, dhikr
 module, history and analytics, Quran reader, Khatm al-Quran journeys
 and home screen widgets. See
 [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).

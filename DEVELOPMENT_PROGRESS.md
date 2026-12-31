@@ -11,6 +11,7 @@ Each phase starts only after the previous one is approved.
 | 4 | Quran reader and Khatm al-Quran journeys | Approved 2026-12-30 |
 | 5 to 7 | Reminders, detailed analytics, announcements | Skipped for now |
 | 8 | Android and iOS home screen widgets | Approved 2026-12-30 |
+| 9 | UI/UX refinement | Built 2026-12-30, waiting for review |
 
 Later phases are agreed one at a time. Modules still to build:
 reminders, announcements and detailed analytics.
@@ -84,13 +85,13 @@ Changed after the first review (2026-12-29):
 
 - Smaller home header, settings button, navigation bar, back and options buttons
 - Archiving replaced by deleting, with a confirmation
-- New Dhikr starts an unnamed dhikr at once; it is named from the edit form
+- New Dhikr starts an un named dhikr at once; it is named from the edit form
 - New design of the dhikr list
 - New swipe style; misbaha beads on a curved cord with a gap after the counted ones
 
 Changed after the second review (2026-12-29):
 
-- Edit icon beside the title of an unnamed dhikr on the counting screen
+- Edit icon beside the title of an un named dhikr on the counting screen
 - Home date starts as Gregorian (DD MM YYYY) and flips to Hijri; no date on the
   counting screen
 - Misbaha beads count when pulled up as well as down
@@ -241,6 +242,29 @@ Open:
 - On the emulator, 10 injected taps 26 ms apart counted 9, and 4 counted 3. The cause is not
   known. Check normal and fast tapping on a phone.
 - The App Group needs a development team in Xcode before the app runs on an iPhone.
+
+## Phase 9: UI/UX refinement (2026-12-30)
+
+Every main page was rendered in light, dark, Arabic, and on a 320 x 568 screen with double
+text size, before and after the changes.
+
+Done:
+
+- Shared widgets for empty, error and not-found states, confirmations, search and thin
+  progress bars; one theme definition for dialogs, sheets, menus, chips and buttons
+- Edit Dhikr: Save always in reach, fields start at the top, scrolls to a wrong value, asks
+  before unsaved changes are lost
+- Home lists the last counted dhikr first; editing or resetting does not move a dhikr
+- Names are no longer broken in the middle of a word with large text
+- Quran reader: five text sizes, remembered. The Quran text itself is unchanged
+- Bookmarks: juz and Arabic name, and undo after removing one
+- Khatm: today's reading with a bar comes before the dates
+- Touch areas of New Dhikr, the date and the ayah label are at least 48 pixels high
+- Quran lists build only the rows on screen
+
+Checks: `flutter analyze` without issues, 252 tests passed, Android release and iOS
+simulator builds succeeded. `test/app/polish_test.dart` checks touch areas, labels and
+contrast of eight pages in both themes. Not tried on a device.
 
 ## Open items
 

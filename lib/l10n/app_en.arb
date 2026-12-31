@@ -387,7 +387,7 @@
   "@analyticsMonth": {
     "description": "Count of the last 30 days"
   },
-  "unnamedDhikr": "Unnamed dhikr",
+  "unnamedDhikr": "Un named dhikr",
   "@unnamedDhikr": {
     "description": "Shown in place of a missing name"
   },
@@ -436,7 +436,7 @@
   },
   "nameDhikr": "Add a name and details",
   "@nameDhikr": {
-    "description": "Edit button beside an unnamed dhikr"
+    "description": "Edit button beside an un named dhikr"
   },
   "showHijriDate": "show the Hijri date",
   "@showHijriDate": {
@@ -1184,5 +1184,37 @@
   "homeWidgetMissing": "This dhikr was deleted. Choose another one.",
   "@homeWidgetMissing": {
     "description": "Home screen widget whose dhikr no longer exists"
+  },
+  "discardTitle": "Discard your changes?",
+  "@discardTitle": {
+    "description": "Leaving a form with unsaved changes"
+  },
+  "discardMessage": "What you changed here has not been saved.",
+  "@discardMessage": {
+    "description": "Leaving a form with unsaved changes"
+  },
+  "discard": "Discard",
+  "@discard": {
+    "description": "Confirms leaving without saving"
+  },
+  "quranTextSize": "Text size",
+  "@quranTextSize": {
+    "description": "Reader button and sheet title"
+  },
+  "quranTextSmaller": "Smaller text",
+  "@quranTextSmaller": {
+    "description": "Reader text size"
+  },
+  "quranTextLarger": "Larger text",
+  "@quranTextLarger": {
+    "description": "Reader text size"
+  },
+  "quranBookmarkRemoved": "Bookmark removed.",
+  "@quranBookmarkRemoved": {
+    "description": "Message with an undo button"
+  },
+  "khatmPlan": "Plan",
+  "@khatmPlan": {
+    "description": "Heading above the dates of a journey"
   }
 }

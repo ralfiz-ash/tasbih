@@ -197,6 +197,93 @@ final class ReadingPositionRepositoryProvider
 String _$readingPositionRepositoryHash() =>
     r'5218b6f65465039c6752bc3301b6ab5a5dbd468f';
 
+@ProviderFor(quranTextSizeRepository)
+final quranTextSizeRepositoryProvider = QuranTextSizeRepositoryProvider._();
+
+final class QuranTextSizeRepositoryProvider
+    extends
+        $FunctionalProvider<
+          QuranTextSizeRepository,
+          QuranTextSizeRepository,
+          QuranTextSizeRepository
+        >
+    with $Provider<QuranTextSizeRepository> {
+  QuranTextSizeRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'quranTextSizeRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$quranTextSizeRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<QuranTextSizeRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  QuranTextSizeRepository create(Ref ref) {
+    return quranTextSizeRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(QuranTextSizeRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<QuranTextSizeRepository>(value),
+    );
+  }
+}
+
+String _$quranTextSizeRepositoryHash() =>
+    r'a4bb4eef2d2a994a71a4072bd7282c16b78fd930';
+
+@ProviderFor(quranTextSize)
+final quranTextSizeProvider = QuranTextSizeProvider._();
+
+final class QuranTextSizeProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<QuranTextSize>,
+          QuranTextSize,
+          Stream<QuranTextSize>
+        >
+    with $FutureModifier<QuranTextSize>, $StreamProvider<QuranTextSize> {
+  QuranTextSizeProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'quranTextSizeProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$quranTextSizeHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<QuranTextSize> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<QuranTextSize> create(Ref ref) {
+    return quranTextSize(ref);
+  }
+}
+
+String _$quranTextSizeHash() => r'146079af8a6d47f176a8e411512d200aa95238b8';
+
 @ProviderFor(quranBookmarks)
 final quranBookmarksProvider = QuranBookmarksProvider._();
 

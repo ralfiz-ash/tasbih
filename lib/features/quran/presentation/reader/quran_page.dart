@@ -15,6 +15,7 @@ class QuranPage extends StatefulWidget {
   const QuranPage({
     required this.content,
     required this.page,
+    required this.fontSize,
     required this.focus,
     required this.bookmarks,
     required this.onAyahTap,
@@ -23,6 +24,7 @@ class QuranPage extends StatefulWidget {
 
   final QuranContent content;
   final int page;
+  final double fontSize;
 
   /// Index of the ayah to highlight and show, if it is on this page.
   final int? focus;
@@ -73,7 +75,12 @@ class _QuranPageState extends State<QuranPage> {
   @override
   void didUpdateWidget(QuranPage old) {
     super.didUpdateWidget(old);
-    if (widget.focus != old.focus) _showFocus(animate: true);
+    if (widget.focus != old.focus) {
+      _showFocus(animate: true);
+    } else if (widget.fontSize != old.fontSize) {
+      // The lines moved, so the ayah may have left the screen.
+      _showFocus(animate: false);
+    }
   }
 
   @override
@@ -148,7 +155,10 @@ class _QuranPageState extends State<QuranPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = AppColors.of(context);
-    final style = quranTextStyle.copyWith(color: theme.colorScheme.onSurface);
+    final style = quranTextStyle.copyWith(
+      fontSize: widget.fontSize,
+      color: theme.colorScheme.onSurface,
+    );
 
     return Directionality(
       textDirection: TextDirection.rtl,
@@ -172,7 +182,10 @@ class _QuranPageState extends State<QuranPage> {
                 children: [
                   for (final (number, section) in _sections.indexed) ...[
                     if (section.first == section.surah.firstIndex)
-                      _SurahOpening(surah: section.surah),
+                      _SurahOpening(
+                        surah: section.surah,
+                        fontSize: widget.fontSize,
+                      ),
                     Text.rich(
                       key: _texts[number],
                       textAlign: TextAlign.justify,
@@ -216,9 +229,10 @@ class _QuranPageState extends State<QuranPage> {
 
 /// The name of a surah and its opening line.
 class _SurahOpening extends StatelessWidget {
-  const _SurahOpening({required this.surah});
+  const _SurahOpening({required this.surah, required this.fontSize});
 
   final Surah surah;
+  final double fontSize;
 
   @override
   Widget build(BuildContext context) {
@@ -242,7 +256,7 @@ class _SurahOpening extends StatelessWidget {
               surah.arabicName,
               textAlign: TextAlign.center,
               style: quranTextStyle.copyWith(
-                fontSize: 24,
+                fontSize: fontSize - 2,
                 height: 2,
                 color: scheme.primary,
               ),
@@ -254,7 +268,7 @@ class _SurahOpening extends StatelessWidget {
             bismillah,
             textAlign: TextAlign.center,
             style: quranTextStyle.copyWith(
-              fontSize: 24,
+              fontSize: fontSize - 2,
               color: scheme.onSurface,
             ),
           ),

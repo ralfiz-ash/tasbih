@@ -7,6 +7,7 @@ import '../../../../core/settings/app_settings_provider.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/widgets/hero_header.dart';
+import '../../../../core/widgets/search_field.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import 'flip_date.dart';
 
@@ -25,7 +26,12 @@ class HomeHeader extends ConsumerWidget {
     );
 
     return HeroHeader(
-      overlapping: _SearchField(onChanged: onSearch),
+      overlapping: SearchField(
+        hint: l10n.searchDhikr,
+        onChanged: onSearch,
+        elevation: 6,
+        shadowColor: colors.shadow,
+      ),
       // One line of text and the field's vertical padding.
       overlappingHeight: MediaQuery.textScalerOf(context).scale(24) + 26,
       child: Padding(
@@ -99,72 +105,6 @@ class _SettingsButton extends StatelessWidget {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _SearchField extends StatefulWidget {
-  const _SearchField({required this.onChanged});
-
-  final ValueChanged<String> onChanged;
-
-  @override
-  State<_SearchField> createState() => _SearchFieldState();
-}
-
-class _SearchFieldState extends State<_SearchField> {
-  final _controller = TextEditingController();
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  void _clear() {
-    _controller.clear();
-    widget.onChanged('');
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(32),
-      borderSide: BorderSide.none,
-    );
-
-    return Material(
-      elevation: 6,
-      shadowColor: AppColors.of(context).shadow,
-      shape: const StadiumBorder(),
-      child: TextField(
-        controller: _controller,
-        onChanged: widget.onChanged,
-        textInputAction: TextInputAction.search,
-        decoration: InputDecoration(
-          isDense: true,
-          hintText: l10n.searchDhikr,
-          contentPadding: const EdgeInsets.symmetric(vertical: 13),
-          prefixIcon: const Padding(
-            padding: EdgeInsetsDirectional.only(start: 16, end: 8),
-            child: Icon(Icons.search),
-          ),
-          suffixIcon: ListenableBuilder(
-            listenable: _controller,
-            builder: (context, _) => _controller.text.isEmpty
-                ? const SizedBox.shrink()
-                : IconButton(
-                    onPressed: _clear,
-                    tooltip: l10n.clearSearch,
-                    icon: const Icon(Icons.close),
-                  ),
-          ),
-          border: border,
-          enabledBorder: border,
-          focusedBorder: border,
         ),
       ),
     );

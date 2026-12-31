@@ -6,6 +6,7 @@ import '../../../core/theme/app_dimensions.dart';
 import '../../../core/time/current_date_provider.dart';
 import '../../../core/time/local_date.dart';
 import '../../../core/widgets/load_error.dart';
+import '../../../core/widgets/status_message.dart';
 import '../../../core/widgets/sub_page.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../quran/domain/quran_content.dart';
@@ -68,9 +69,11 @@ class _History extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     if (readings.isEmpty) {
       return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(AppDimensions.spaceL),
-          child: Text(l10n.khatmHistoryEmpty, textAlign: TextAlign.center),
+        child: SingleChildScrollView(
+          child: StatusMessage(
+            icon: Icons.history,
+            title: l10n.khatmHistoryEmpty,
+          ),
         ),
       );
     }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +8,7 @@ import '../../../../core/text/text_normalizer.dart';
 import '../../../../core/text/whole_number_input.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/arabic_text_style.dart';
+import '../../../../core/widgets/confirm_dialog.dart';
 import '../../../../core/widgets/load_error.dart';
 import '../../../../core/widgets/sub_page.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -33,7 +35,7 @@ class DhikrFormScreen extends ConsumerWidget {
         AsyncValue(hasError: true) => LoadError(
           onRetry: () => ref.invalidate(dhikrCountersProvider),
         ),
-        AsyncValue(hasValue: true) => Center(child: Text(l10n.pageNotFound)),
+        AsyncValue(hasValue: true) => const NotFound(),
         _ => const Center(child: CircularProgressIndicator()),
       },
     );
@@ -60,20 +62,87 @@ class _DhikrFormState extends ConsumerState<_DhikrForm> {
   late bool _targetEnabled = widget.existing.targetLimitEnabled;
 
   final _controllers = <TextEditingController>[];
+  late final _saved = _values;
+  final _scroll = ScrollController();
+  final _dailyKey = GlobalKey();
+  final _targetKey = GlobalKey();
+  bool _changed = false;
   Set<DhikrCounterIssue> _issues = const {};
   bool _saving = false;
 
   TextEditingController _controller(String? text) {
     final controller = TextEditingController(text: text);
+    controller.addListener(_checkChanged);
     _controllers.add(controller);
     return controller;
   }
+
+  /// Everything that saving would store.
+  List<Object> get _values => [
+    _name.text.trim(),
+    _arabic.text.trim(),
+    _transliteration.text.trim(),
+    _meaning.text.trim(),
+    _dailyEnabled,
+    if (_dailyEnabled) _daily.text,
+    _targetEnabled,
+    if (_targetEnabled) _target.text,
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    // Reads the stored values before anything can change them.
+    _saved;
+  }
+
+  void _checkChanged() {
+    final changed = !listEquals(_saved, _values);
+    if (changed != _changed) setState(() => _changed = changed);
+  }
+
+  Future<void> _askToDiscard() async {
+    final l10n = AppLocalizations.of(context);
+    final discard = await confirmAction(
+      context,
+      title: l10n.discardTitle,
+      message: l10n.discardMessage,
+      action: l10n.discard,
+      destructive: true,
+    );
+    if (discard && mounted) leavePage(context);
+  }
+
+  /// Scrolls to the first field that needs a correction.
+  void _showIssue() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+    final daily = _issues.contains(DhikrCounterIssue.dailyLimitInvalid);
+    final target = _issues.contains(DhikrCounterIssue.targetLimitInvalid);
+    if (_issues.length > (daily ? 1 : 0) + (target ? 1 : 0)) {
+      // The name is at the top.
+      _scroll.animateTo(
+        0,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      );
+      return;
+    }
+    final field = (daily ? _dailyKey : _targetKey).currentContext;
+    if (field == null) return;
+    Scrollable.ensureVisible(
+      field,
+      alignment: 0.5,
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeOut,
+    );
+  });
 
   @override
   void dispose() {
     for (final controller in _controllers) {
       controller.dispose();
     }
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -110,6 +179,7 @@ class _DhikrFormState extends ConsumerState<_DhikrForm> {
         return;
       }
       setState(() => _issues = issues);
+      _showIssue();
     } on StorageException {
       messenger.showSnackBar(SnackBar(content: Text(failure)));
     }
@@ -124,12 +194,14 @@ class _DhikrFormState extends ConsumerState<_DhikrForm> {
       formatCount(context, SaveDhikrCounter.maxLimit),
     );
 
-    return Center(
+    final fields = Align(
+      alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(
           maxWidth: AppDimensions.maxContentWidth,
         ),
         child: SingleChildScrollView(
+          controller: _scroll,
           padding: const EdgeInsets.all(AppDimensions.spaceM),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -178,7 +250,11 @@ class _DhikrFormState extends ConsumerState<_DhikrForm> {
                 title: l10n.dailyLimit,
                 controller: _daily,
                 enabled: _dailyEnabled,
-                onEnabled: (value) => setState(() => _dailyEnabled = value),
+                key: _dailyKey,
+                onEnabled: (value) {
+                  setState(() => _dailyEnabled = value);
+                  _checkChanged();
+                },
                 error: _issues.contains(DhikrCounterIssue.dailyLimitInvalid)
                     ? limitError
                     : null,
@@ -188,19 +264,50 @@ class _DhikrFormState extends ConsumerState<_DhikrForm> {
                 title: l10n.overallTarget,
                 controller: _target,
                 enabled: _targetEnabled,
-                onEnabled: (value) => setState(() => _targetEnabled = value),
+                key: _targetKey,
+                onEnabled: (value) {
+                  setState(() => _targetEnabled = value);
+                  _checkChanged();
+                },
                 error: _issues.contains(DhikrCounterIssue.targetLimitInvalid)
                     ? limitError
                     : null,
               ),
-              const SizedBox(height: AppDimensions.spaceL),
-              FilledButton(
-                onPressed: _saving ? null : _save,
-                child: Text(l10n.save),
-              ),
             ],
           ),
         ),
+      ),
+    );
+
+    return PopScope(
+      canPop: !_changed,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _askToDiscard();
+      },
+      child: Column(
+        children: [
+          Expanded(child: fields),
+          // Always in reach, also above the keyboard.
+          Center(
+            heightFactor: 1,
+            child: Container(
+              constraints: const BoxConstraints(
+                maxWidth: AppDimensions.maxContentWidth,
+              ),
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(
+                AppDimensions.spaceM,
+                AppDimensions.spaceS,
+                AppDimensions.spaceM,
+                AppDimensions.spaceM,
+              ),
+              child: FilledButton(
+                onPressed: _saving ? null : _save,
+                child: Text(l10n.save),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -257,6 +364,7 @@ class _LimitField extends StatelessWidget {
     required this.enabled,
     required this.onEnabled,
     required this.error,
+    super.key,
   });
 
   final String title;

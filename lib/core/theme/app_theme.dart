@@ -95,14 +95,51 @@ abstract final class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(minimumSize: const Size(64, 52)),
       ),
-      dialogTheme: DialogThemeData(backgroundColor: scheme.surface),
-      bottomSheetTheme: BottomSheetThemeData(backgroundColor: scheme.surface),
-      popupMenuTheme: PopupMenuThemeData(color: scheme.surface),
-      snackBarTheme: const SnackBarThemeData(
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(64, 52),
+          side: BorderSide(color: scheme.outlineVariant, width: 1.5),
+        ),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          backgroundColor: scheme.surface,
+          foregroundColor: scheme.onSurface,
+          selectedBackgroundColor: scheme.secondaryContainer,
+          selectedForegroundColor: scheme.onSecondaryContainer,
+          minimumSize: const Size(0, 48),
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        shape: const StadiumBorder(),
+        side: BorderSide(color: scheme.outlineVariant),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: scheme.surface,
+        shape: _rounded(AppDimensions.radiusCard),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: scheme.surface,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppDimensions.radiusHero),
+          ),
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: scheme.surface,
+        shape: _rounded(AppDimensions.radiusField),
+      ),
+      snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
+        shape: _rounded(AppDimensions.radiusField),
       ),
     );
   }
+
+  static ShapeBorder _rounded(double radius) =>
+      RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));
 
   /// An underline keeps the floating label inside the filled area.
   static InputBorder _inputBorder(Color color) => UnderlineInputBorder(

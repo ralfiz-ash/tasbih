@@ -8,8 +8,11 @@ import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_dimensions.dart';
 import '../../../core/time/current_date_provider.dart';
 import '../../../core/widgets/load_error.dart';
+import '../../../core/widgets/progress_line.dart';
+import '../../../core/widgets/status_message.dart';
 import '../../../core/widgets/storage_action.dart';
 import '../../../core/widgets/sub_page.dart';
+import '../../../core/widgets/whole_words_text.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../quran/ayah_label.dart';
 import '../../quran/domain/quran_content.dart';
@@ -54,9 +57,8 @@ class KhatmDashboardScreen extends ConsumerWidget {
             ..invalidate(khatmJourneysProvider)
             ..invalidate(khatmReadingsProvider),
         ),
-        (AsyncValue(hasValue: true), AsyncValue(hasValue: true)) => Center(
-          child: Text(l10n.pageNotFound),
-        ),
+        (AsyncValue(hasValue: true), AsyncValue(hasValue: true)) =>
+          const NotFound(),
         _ => const Center(child: CircularProgressIndicator()),
       },
     );
@@ -104,6 +106,8 @@ class _Dashboard extends ConsumerWidget {
               SectionTitle(l10n.khatmWeek),
               WeekChart(khatm: khatm, today: ref.watch(currentDateProvider)),
             ],
+            SectionTitle(l10n.khatmPlan),
+            _PlanCard(khatm: khatm),
             SectionTitle(
               l10n.khatmRecent,
               action: readings.isEmpty
@@ -115,11 +119,11 @@ class _Dashboard extends ConsumerWidget {
             ),
             Card(
               child: readings.isEmpty
-                  ? Padding(
-                      padding: const EdgeInsets.all(AppDimensions.spaceL),
-                      child: Text(
-                        l10n.khatmHistoryEmpty,
-                        textAlign: TextAlign.center,
+                  ? SizedBox(
+                      width: double.infinity,
+                      child: StatusMessage(
+                        icon: Icons.history,
+                        title: l10n.khatmHistoryEmpty,
                       ),
                     )
                   : Column(
@@ -136,7 +140,7 @@ class _Dashboard extends ConsumerWidget {
   }
 }
 
-/// The ring with the figures of the whole journey.
+/// The ring with what is read and what remains.
 class _Summary extends StatelessWidget {
   const _Summary({required this.khatm});
 
@@ -148,7 +152,6 @@ class _Summary extends StatelessWidget {
     final theme = Theme.of(context);
     final journey = khatm.journey;
     final plan = khatm.plan;
-    final active = journey.status == KhatmStatus.active;
 
     return Card(
       child: Padding(
@@ -163,7 +166,7 @@ class _Summary extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      WholeWordsText(
                         journey.title,
                         style: theme.textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.w700,
@@ -192,6 +195,31 @@ class _Summary extends StatelessWidget {
                   formatAyahs(context, plan.ayahsLeft),
                 ),
               ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The dates of the journey and where its pace leads.
+class _PlanCard extends StatelessWidget {
+  const _PlanCard({required this.khatm});
+
+  final KhatmOverview khatm;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final journey = khatm.journey;
+    final plan = khatm.plan;
+    final active = journey.status == KhatmStatus.active;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(AppDimensions.spaceM),
+        child: Column(
+          children: [
             _Fact(
               label: l10n.khatmStartDate,
               value: formatDate(context, journey.startDate),
@@ -322,6 +350,10 @@ class _TodayCard extends StatelessWidget {
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
+            if (started) ...[
+              const SizedBox(height: AppDimensions.spaceS),
+              ProgressLine(fraction: todayFraction(plan)),
+            ],
             if (started && !plan.isFinished) ...[
               const SizedBox(height: AppDimensions.spaceM),
               FilledButton.icon(

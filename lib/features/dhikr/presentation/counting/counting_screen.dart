@@ -9,9 +9,11 @@ import '../../../../core/localization/number_format.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/arabic_text_style.dart';
+import '../../../../core/widgets/confirm_dialog.dart';
 import '../../../../core/widgets/load_error.dart';
 import '../../../../core/widgets/round_icon_button.dart';
 import '../../../../core/widgets/sub_page.dart';
+import '../../../../core/widgets/whole_words_text.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/dhikr_counter.dart';
 import '../../domain/dhikr_counter_overview.dart';
@@ -56,7 +58,7 @@ class CountingScreen extends ConsumerWidget {
             ..invalidate(dhikrCountersProvider)
             ..invalidate(todayCountsProvider),
         ),
-        AsyncValue(hasValue: true) => Center(child: Text(l10n.pageNotFound)),
+        AsyncValue(hasValue: true) => const NotFound(),
         _ => const Center(child: CircularProgressIndicator()),
       },
     );
@@ -96,25 +98,13 @@ Future<void> confirmReset(
   final l10n = AppLocalizations.of(context);
   final controller = ref.read(countingControllerProvider(counter.id).notifier);
   ref.read(autoCounterProvider(counter.id).notifier).stop();
-  final confirmed = await showDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(l10n.resetTitle(counterTitle(l10n, counter))),
-      content: Text(l10n.resetMessage),
-      scrollable: true,
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(l10n.reset),
-        ),
-      ],
-    ),
+  final confirmed = await confirmAction(
+    context,
+    title: l10n.resetTitle(counterTitle(l10n, counter)),
+    message: l10n.resetMessage,
+    action: l10n.reset,
   );
-  if (confirmed ?? false) await controller.reset();
+  if (confirmed) await controller.reset();
 }
 
 /// Sets up automatic counting, or stops it while it runs.
@@ -336,7 +326,7 @@ class _DhikrText extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Flexible(
-              child: Text(
+              child: WholeWordsText(
                 counterTitle(l10n, counter),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleLarge?.copyWith(

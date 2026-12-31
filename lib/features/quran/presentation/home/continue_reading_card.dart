@@ -6,6 +6,7 @@ import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/arabic_text_style.dart';
+import '../../../../core/widgets/whole_words_text.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../ayah_label.dart';
 import '../../domain/ayah_ref.dart';
@@ -60,7 +61,7 @@ class ContinueReadingCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text(
+                    WholeWordsText(
                       last == null
                           ? surahName(context, surah)
                           : ayahLabel(context, content, place),

@@ -617,7 +617,7 @@ abstract class AppLocalizations {
   /// Shown in place of a missing name
   ///
   /// In en, this message translates to:
-  /// **'Unnamed dhikr'**
+  /// **'Un named dhikr'**
   String get unnamedDhikr;
 
   /// Tells unnamed counters apart
@@ -662,7 +662,7 @@ abstract class AppLocalizations {
   /// **'Swipe any way, or tap'**
   String get swipeToCount;
 
-  /// Edit button beside an unnamed dhikr
+  /// Edit button beside an un named dhikr
   ///
   /// In en, this message translates to:
   /// **'Add a name and details'**
@@ -1525,6 +1525,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This dhikr was deleted. Choose another one.'**
   String get homeWidgetMissing;
+
+  /// Leaving a form with unsaved changes
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your changes?'**
+  String get discardTitle;
+
+  /// Leaving a form with unsaved changes
+  ///
+  /// In en, this message translates to:
+  /// **'What you changed here has not been saved.'**
+  String get discardMessage;
+
+  /// Confirms leaving without saving
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// Reader button and sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get quranTextSize;
+
+  /// Reader text size
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller text'**
+  String get quranTextSmaller;
+
+  /// Reader text size
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text'**
+  String get quranTextLarger;
+
+  /// Message with an undo button
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark removed.'**
+  String get quranBookmarkRemoved;
+
+  /// Heading above the dates of a journey
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get khatmPlan;
 }
 
 class _AppLocalizationsDelegate

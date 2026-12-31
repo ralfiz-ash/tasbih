@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_dimensions.dart';
+import '../../core/widgets/progress_line.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../quran/ayah_label.dart';
 import '../quran/domain/quran_content.dart';
@@ -118,6 +119,8 @@ class _Current extends StatelessWidget {
                             ),
                       style: theme.textTheme.bodyMedium,
                     ),
+                    const SizedBox(height: 6),
+                    ProgressLine(fraction: todayFraction(plan)),
                   ],
                 ],
               ),
