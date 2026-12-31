@@ -267,6 +267,18 @@ Checks: `flutter analyze` without issues, 254 tests passed, Android release and 
 simulator builds succeeded. `test/app/polish_test.dart` checks touch areas, labels and
 contrast of eight pages in both themes. Not tried on a device.
 
+## Introduction pages (2026-12-31, branch `feature/on_boarding_pages`)
+
+- Four pages before the name question on the first start: counting styles, Quran and
+  Khatm, goals and progress, widgets and offline use. They can be skipped, swiped and gone back
+- Shown once; people who already have a name do not get them. Settings > Help opens them again
+- Pictures drawn in code with one shared frame and the app's colours, so no image files
+- The name question has the same picture style
+
+Checks: `flutter analyze` without issues, 265 tests passed, Android release build succeeded.
+Rendered in light, dark, Arabic, landscape and on a small screen with double text size. Not
+tried on a device.
+
 ## Open items
 
 - The app icon and launch screen are still Flutter's defaults.

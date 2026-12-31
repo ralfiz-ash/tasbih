@@ -55,9 +55,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomeTitle => 'مرحبًا بك في تسبيح';
 
   @override
-  String get welcomeMessage => 'مسبحة لمتابعة أذكارك.';
-
-  @override
   String get nameQuestion => 'ما الاسم الذي نناديك به؟';
 
   @override
@@ -861,4 +858,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get khatmPlan => 'الخطة';
+
+  @override
+  String get introCountMessage =>
+      'عُدّ أذكارك بالطريقة التي تفضّلها: بالضغط، أو بتحريك حبات المسبحة، أو بالوضع التلقائي. يُحفظ كل عدد، وإدارة قائمتك سهلة.';
+
+  @override
+  String get introGoalsTitle => 'حدّد أهدافك وحلّل تقدّمك';
+
+  @override
+  String get introGoalsMessage =>
+      'حدّد هدفًا يوميًا لأي ذكر، ثم اطّلع في الإحصائيات على اليوم وآخر ٧ أيام و٣٠ يومًا.';
+
+  @override
+  String get introQuranTitle => 'اقرأ القرآن كل يوم واستشعر بركات الله';
+
+  @override
+  String get introQuranMessage =>
+      'اقرأ القرآن في أي وقت دون إنترنت وبحجم النص الذي يناسبك، وخطّط لختم القرآن بتاريخ انتهاء.';
+
+  @override
+  String get introWidgetTitle => 'قريب منك دائمًا';
+
+  @override
+  String get introWidgetMessage =>
+      'عُدّ من أداة على شاشتك الرئيسية. لا يحتاج تسبيح إلى حساب، ويعمل دون إنترنت.';
+
+  @override
+  String get introNext => 'التالي';
+
+  @override
+  String get introSkip => 'تخطٍّ';
+
+  @override
+  String get introStart => 'ابدأ';
+
+  @override
+  String introPage(String page, String total) {
+    return 'الصفحة $page من $total';
+  }
+
+  @override
+  String get settingsHelp => 'المساعدة';
+
+  @override
+  String get showIntroduction => 'ما يقدّمه تسبيح';
 }

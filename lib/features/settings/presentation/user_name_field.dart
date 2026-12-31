@@ -74,6 +74,8 @@ class _UserNameFieldState extends ConsumerState<UserNameField> {
           decoration: InputDecoration(
             labelText: l10n.nameLabel,
             helperText: l10n.namePrivacy,
+            helperMaxLines: 3,
+            errorMaxLines: 3,
             errorText: _error,
           ),
         ),

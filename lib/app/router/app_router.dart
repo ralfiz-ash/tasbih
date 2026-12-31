@@ -9,6 +9,7 @@ import '../../features/dhikr/presentation/counting/counting_screen.dart';
 import '../../features/dhikr/presentation/form/dhikr_form_screen.dart';
 import '../../features/dhikr/presentation/history/history_screen.dart';
 import '../../features/dhikr/presentation/home/dhikr_screen.dart';
+import '../../features/introduction/presentation/introduction_screen.dart';
 import '../../features/khatm/presentation/khatm_dashboard_screen.dart';
 import '../../features/khatm/presentation/khatm_form_screen.dart';
 import '../../features/khatm/presentation/khatm_journeys_screen.dart';
@@ -29,23 +30,37 @@ part 'app_router.g.dart';
 /// state. Read it only after the settings have loaded.
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
-  bool hasName() => ref.read(appSettingsProvider).value?.userName != null;
+  /// The page that the first start still has to show, if any.
+  String? firstPage() {
+    final settings = ref.read(appSettingsProvider).value;
+    if (settings?.userName != null) return null;
+    return settings?.introductionSeen ?? false
+        ? AppRoutes.welcome
+        : AppRoutes.introduction;
+  }
 
-  final nameChanges = ValueNotifier(hasName());
-  ref.listen(appSettingsProvider, (_, _) => nameChanges.value = hasName());
+  final firstPageChanges = ValueNotifier(firstPage());
+  ref.listen(
+    appSettingsProvider,
+    (_, _) => firstPageChanges.value = firstPage(),
+  );
 
   final router = GoRouter(
     initialLocation: AppRoutes.dhikr,
-    refreshListenable: nameChanges,
+    refreshListenable: firstPageChanges,
     redirect: (context, state) {
-      final atWelcome = state.matchedLocation == AppRoutes.welcome;
-      if (!hasName()) return atWelcome ? null : AppRoutes.welcome;
-      return atWelcome ? AppRoutes.dhikr : null;
+      final at = state.matchedLocation;
+      if (firstPage() case final page?) return at == page ? null : page;
+      return at == AppRoutes.welcome ? AppRoutes.dhikr : null;
     },
     errorBuilder: (context, state) => const NotFoundScreen(),
     routes: [
       // The platform may launch the app at '/'.
       GoRoute(path: '/', redirect: (context, state) => AppRoutes.dhikr),
+      GoRoute(
+        path: AppRoutes.introduction,
+        builder: (context, state) => const IntroductionScreen(),
+      ),
       GoRoute(
         path: AppRoutes.welcome,
         builder: (context, state) => const WelcomeScreen(),
@@ -146,7 +161,7 @@ GoRouter appRouter(Ref ref) {
   );
   ref.onDispose(() {
     router.dispose();
-    nameChanges.dispose();
+    firstPageChanges.dispose();
   });
   return router;
 }

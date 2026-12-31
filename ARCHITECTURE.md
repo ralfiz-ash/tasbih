@@ -20,12 +20,13 @@ lib/
     preferences/        Key-value preferences
     reminders/          Reminder types, shared by several features
     router/             Route paths
-    settings/           Name, appearance and language
+    settings/           Name, appearance, language, introduction seen
     text/               Search normalization, number parsing
     theme/              Colours, dimensions, themes
     time/               LocalDate, LocalTime, clock, current date
     widgets/            Shared widgets
-  features/             dhikr, quran, khatm, analytics, announcements, settings
+  features/             dhikr, quran, khatm, analytics, announcements, settings,
+                        introduction
     <feature>/
       data/             Drift, Firebase or preference access; repositories
       domain/           Entities, repository interfaces, use cases
@@ -78,7 +79,9 @@ survives switching tabs. Other pages open above the tabs. The branch order in `a
 destinations in `app_shell.dart`.
 
 `app.dart` waits for the saved settings before it builds the router. While no name
-is saved, the router redirects every route to `/welcome`.
+is saved, the router redirects every route to `/introduction`, and once that was read or
+skipped to `/welcome`. The settings can open `/introduction` again. Its pictures are drawn
+in `introduction_hero.dart` with one shared frame; a new page only adds a subject.
 
 ### Database
 

@@ -46,9 +46,9 @@ final dhikrPresetSeed = [
     sortOrder: 5,
   ),
   DhikrPresetsCompanion.insert(
-    name: 'Allahumma Salli Ala Muhammad',
-    arabicText: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ',
-    transliteration: 'Allāhumma ṣalli ʿalā Muḥammad',
+    name: 'Swallallahu Ala muhammed Swallallahu Alayhivasallam',
+    arabicText: 'صَلَّى اللَّهُ عَلَى مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ',
+    transliteration: '',
     meaning: 'O Allah, send blessings upon Muhammad',
     category: 'salawat',
     sortOrder: 6,

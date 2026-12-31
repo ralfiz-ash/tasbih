@@ -185,7 +185,7 @@ void main() {
         'Allahu Akbar',
         'Astaghfirullah',
         'La ilaha illallah',
-        'Allahumma Salli Ala Muhammad',
+        'Swallallahu Ala muhammed Swallallahu Alayhivasallam'
       ]);
       for (final p in presets) {
         expect(p.arabicText, matches(RegExp(r'[\u0600-\u06FF]')));

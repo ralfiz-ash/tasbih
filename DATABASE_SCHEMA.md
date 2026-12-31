@@ -122,7 +122,7 @@ The Quran text is not in the database; see "Quran content" in
 | updatedAt | moment | |
 
 Keys in use: `calendar.type`, `calendar.adjustment_days`,
-`calendar.arabic_month_names`, `user.name`, `app.appearance`, `app.language`,
+`calendar.arabic_month_names`, `user.name`, `app.introduction_seen`, `app.appearance`, `app.language`,
 `dhikr.counting_style`, `dhikr.default_daily_goal`, `quran.last_read` (surah and ayah), `quran.text_size` and
 `home_widget.applied_counts` (ids of the widget counts recorded last).
 

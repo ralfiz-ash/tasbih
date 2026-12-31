@@ -55,9 +55,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeTitle => 'Welcome to Tasbih';
 
   @override
-  String get welcomeMessage => 'A misbaha to keep track of your dhikr.';
-
-  @override
   String get nameQuestion => 'What should we call you?';
 
   @override
@@ -858,4 +855,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get khatmPlan => 'Plan';
+
+  @override
+  String get introCountMessage =>
+      'Count your dhikr in the style you like: tap, swipe the beads, or let Auto mode count. Every count is saved, and your list is easy to manage.';
+
+  @override
+  String get introGoalsTitle => 'Set goals, analyse your progress';
+
+  @override
+  String get introGoalsMessage =>
+      'Set a daily goal for any dhikr, then see today, 7 days and 30 days at a glance in Analytics.';
+
+  @override
+  String get introQuranTitle =>
+      'Read Quran every day and feel the blessings of Allah';
+
+  @override
+  String get introQuranMessage =>
+      'Read Quran anytime, offline, at a text size that suits you, and plan a Khatm al-Quran with a finish date.';
+
+  @override
+  String get introWidgetTitle => 'Always within reach';
+
+  @override
+  String get introWidgetMessage =>
+      'Count from a widget on your home screen. Tasbih needs no account and works without internet.';
+
+  @override
+  String get introNext => 'Next';
+
+  @override
+  String get introSkip => 'Skip';
+
+  @override
+  String get introStart => 'Get started';
+
+  @override
+  String introPage(String page, String total) {
+    return 'Page $page of $total';
+  }
+
+  @override
+  String get settingsHelp => 'Help';
+
+  @override
+  String get showIntroduction => 'What Tasbih offers';
 }

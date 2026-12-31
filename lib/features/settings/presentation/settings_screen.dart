@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/calendar/calendar_preferences.dart';
@@ -6,6 +9,7 @@ import '../../../core/calendar/calendar_providers.dart';
 import '../../../core/calendar/hijri_calendar_type.dart';
 import '../../../core/error/storage_exception.dart';
 import '../../../core/localization/number_format.dart';
+import '../../../core/router/app_routes.dart';
 import '../../../core/settings/app_settings.dart';
 import '../../../core/settings/app_settings_provider.dart';
 import '../../../core/theme/app_dimensions.dart';
@@ -118,6 +122,18 @@ class SettingsScreen extends ConsumerWidget {
                 ],
               ),
               const _HijriSection(),
+              _Section(
+                title: l10n.settingsHelp,
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.help_outline),
+                    title: Text(l10n.showIntroduction),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () =>
+                        unawaited(context.push(AppRoutes.introduction)),
+                  ),
+                ],
+              ),
             ],
           ),
         ),

@@ -9,6 +9,8 @@ abstract interface class AppSettingsRepository {
   /// Throws InvalidRecordException when [name] is blank or too long.
   Future<void> setUserName(String name);
 
+  Future<void> setIntroductionSeen();
+
   Future<void> setAppearance(AppAppearance appearance);
 
   /// Pass null to follow the device.
@@ -24,6 +26,7 @@ class StoredAppSettingsRepository implements AppSettingsRepository {
   const StoredAppSettingsRepository(this._preferences);
 
   static const userNameKey = 'user.name';
+  static const introductionSeenKey = 'app.introduction_seen';
   static const appearanceKey = 'app.appearance';
   static const languageKey = 'app.language';
   static const defaultDailyGoalKey = 'dhikr.default_daily_goal';
@@ -32,11 +35,18 @@ class StoredAppSettingsRepository implements AppSettingsRepository {
 
   @override
   Stream<AppSettings> watch() => _preferences
-      .watch({userNameKey, appearanceKey, languageKey, defaultDailyGoalKey})
+      .watch({
+        userNameKey,
+        introductionSeenKey,
+        appearanceKey,
+        languageKey,
+        defaultDailyGoalKey,
+      })
       .map((stored) {
         final values = {for (final p in stored) p.key: p.value};
         return AppSettings(
           userName: values[userNameKey],
+          introductionSeen: values[introductionSeenKey] == 'true',
           appearance:
               AppAppearance.values.asNameMap()[values[appearanceKey]] ??
               AppAppearance.system,
@@ -55,6 +65,10 @@ class StoredAppSettingsRepository implements AppSettingsRepository {
     }
     await _preferences.setAll({userNameKey: trimmed});
   }
+
+  @override
+  Future<void> setIntroductionSeen() =>
+      _preferences.setAll({introductionSeenKey: 'true'});
 
   @override
   Future<void> setAppearance(AppAppearance appearance) =>
