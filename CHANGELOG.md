@@ -43,7 +43,8 @@
   finish. Readings are recorded only when confirmed. Journeys can be paused, resumed,
   completed and edited, and the last reading can be undone.
 - Reading history of all journeys.
-- Text size of the Quran in the reader.
+- A mihrab in the middle of the Analytics gauge.
+- Seven text sizes for the Quran, up to 231 %, in the reader and in the settings.
 - Question before unsaved changes to a dhikr are lost, and undo for a removed bookmark.
 - Home screen widgets for Android and iOS: a dhikr with its counts, daily goal and a count
   button (iOS 17 and later), and the last Quran position with the khatm progress.

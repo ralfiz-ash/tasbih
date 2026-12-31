@@ -14,6 +14,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../dhikr/domain/goal_progress.dart';
 import '../domain/dhikr_summary.dart';
 import 'analytics_providers.dart';
+import 'mihrab_icon.dart';
 import 'segmented_gauge.dart';
 
 class AnalyticsScreen extends ConsumerWidget {
@@ -205,11 +206,7 @@ class _GaugeLabel extends StatelessWidget {
                     end: Alignment.bottomCenter,
                     colors: [colors.progressStart, colors.progressEnd],
                   ).createShader,
-                  child: const Icon(
-                    Icons.local_fire_department,
-                    size: 44,
-                    color: Colors.white,
-                  ),
+                  child: const MihrabIcon(size: 48, color: Colors.white),
                 ),
                 FlipSwitcher(
                   child: FittedBox(

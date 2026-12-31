@@ -21,9 +21,9 @@ import '../../domain/ayah_ref.dart';
 import '../../domain/quran_content.dart';
 import '../../domain/quran_text_size.dart';
 import '../../quran_providers.dart';
+import '../../quran_text_size_sheet.dart';
 import 'quran_page.dart';
 import 'reader_bar.dart';
-import 'text_size_sheet.dart';
 
 /// Reads the Quran page by page, starting at [initial] or the first ayah.
 class QuranReaderScreen extends ConsumerWidget {
@@ -174,7 +174,7 @@ class _ReaderState extends ConsumerState<_Reader> {
           RoundIconButton(
             icon: Icons.format_size,
             tooltip: l10n.quranTextSize,
-            onPressed: () => showTextSizeSheet(context),
+            onPressed: () => showQuranTextSizeSheet(context),
           ),
           RoundIconButton(
             icon: Icons.format_list_numbered,

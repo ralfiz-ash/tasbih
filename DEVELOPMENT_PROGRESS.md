@@ -256,13 +256,14 @@ Done:
   before unsaved changes are lost
 - Home lists the last counted dhikr first; editing or resetting does not move a dhikr
 - Names are no longer broken in the middle of a word with large text
-- Quran reader: five text sizes, remembered. The Quran text itself is unchanged
+- Quran reader: seven text sizes, remembered, also in the settings with a preview. Words are
+  never split; a page uses a smaller size if a word would not fit. The text is unchanged
 - Bookmarks: juz and Arabic name, and undo after removing one
 - Khatm: today's reading with a bar comes before the dates
 - Touch areas of New Dhikr, the date and the ayah label are at least 48 pixels high
 - Quran lists build only the rows on screen
 
-Checks: `flutter analyze` without issues, 252 tests passed, Android release and iOS
+Checks: `flutter analyze` without issues, 254 tests passed, Android release and iOS
 simulator builds succeeded. `test/app/polish_test.dart` checks touch areas, labels and
 contrast of eight pages in both themes. Not tried on a device.
 

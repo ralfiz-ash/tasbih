@@ -12,6 +12,9 @@ import '../../../core/theme/app_dimensions.dart';
 import '../../../core/widgets/hijri_date_text.dart';
 import '../../../core/widgets/sub_page.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../quran/domain/quran_text_size.dart';
+import '../../quran/quran_providers.dart';
+import '../../quran/quran_text_size_sheet.dart';
 import 'default_goal_field.dart';
 import 'user_name_field.dart';
 
@@ -82,6 +85,7 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+              const _QuranSection(),
               _Section(
                 title: l10n.settingsAppearance,
                 children: [
@@ -118,6 +122,29 @@ class SettingsScreen extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _QuranSection extends ConsumerWidget {
+  const _QuranSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final size = ref.watch(quranTextSizeProvider).value ?? QuranTextSize.medium;
+
+    return _Section(
+      title: l10n.navQuran,
+      children: [
+        ListTile(
+          leading: const Icon(Icons.format_size),
+          title: Text(l10n.quranTextSize),
+          subtitle: Text(quranTextSizeLabel(context, size)),
+          trailing: const Icon(Icons.edit_outlined),
+          onTap: () => showQuranTextSizeSheet(context, preview: true),
+        ),
+      ],
     );
   }
 }

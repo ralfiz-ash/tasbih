@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tasbih/app/router/app_router.dart';
@@ -196,11 +197,59 @@ void main() {
       QuranTextSize.large,
     );
 
-    for (var i = 0; i < 3; i++) {
+    expect(find.text('115%'), findsOneWidget);
+    while (size() < QuranTextSize.maximum.fontSize) {
       await tester.tap(find.byTooltip('Larger text'));
       await tester.pumpAndSettle();
     }
-    expect(size(), QuranTextSize.huge.fontSize);
+    expect(find.text('231%'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the Quran text size is changed in the settings', (tester) async {
+    final container = await pumpApp(tester);
+    container.read(appRouterProvider).go(AppRoutes.settings);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Text size'));
+    await tester.pumpAndSettle();
+    final sample = find.byWidgetPredicate(
+      (w) => w is Text && w.style?.fontFamily == 'AmiriQuran',
+    );
+    double size() => tester.widget<Text>(sample).style!.fontSize!;
+    expect(size(), QuranTextSize.medium.fontSize);
+    await tester.tap(find.byTooltip('Larger text'));
+    await tester.pumpAndSettle();
+    expect(size(), QuranTextSize.large.fontSize);
+    // In the sheet and in the list behind it.
+    expect(find.text('115%'), findsNWidgets(2));
+  });
+
+  testWidgets('Quran words stay whole at the largest size', (tester) async {
+    tester.view
+      ..physicalSize = const Size(320, 568)
+      ..devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final container = await pumpApp(
+      tester,
+      prepare: (c) =>
+          c.read(quranTextSizeRepositoryProvider).save(QuranTextSize.maximum),
+    );
+    container.read(appRouterProvider).go(AppRoutes.reader(const AyahRef(1, 1)));
+    await tester.pumpAndSettle();
+    final texts = tester.renderObjectList<RenderParagraph>(
+      find.descendant(
+        of: find.byType(QuranPage),
+        matching: find.byType(RichText),
+      ),
+    );
+    for (final text in texts) {
+      expect(
+        text.getMinIntrinsicWidth(double.infinity),
+        lessThanOrEqualTo(text.size.width + 0.5),
+      );
+    }
     expect(tester.takeException(), isNull);
   });
 

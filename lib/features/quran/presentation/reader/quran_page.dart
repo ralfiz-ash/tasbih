@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
@@ -151,12 +153,52 @@ class _QuranPageState extends State<QuranPage> {
     return '\u00A0\u06DD${digits.join()} ';
   }
 
+  /// The widest word of this page at a font size of 100.
+  late final double _widestWord = () {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: [
+          for (final i in _taps.keys) widget.content.textAt(i) + _marker(i),
+        ].join(),
+        style: quranTextStyle.copyWith(fontSize: 100),
+      ),
+      textDirection: TextDirection.rtl,
+    )..layout();
+    final width = painter.minIntrinsicWidth;
+    painter.dispose();
+    return width;
+  }();
+
+  double _lineWidth(BuildContext context) => min(
+    MediaQuery.sizeOf(context).width -
+        MediaQuery.paddingOf(context).horizontal -
+        2 * AppDimensions.spaceL,
+    AppDimensions.maxContentWidth,
+  );
+
+  /// The chosen size, or less where the widest word of the page would not fit on a
+  /// line and would be split.
+  double _fittingFontSize(BuildContext context) {
+    final width = _lineWidth(context);
+    final scaler = MediaQuery.textScalerOf(context);
+    final shown = scaler.scale(widget.fontSize);
+    final fitting = 100 * width / _widestWord;
+    return shown <= fitting
+        ? widget.fontSize
+        : widget.fontSize * fitting / shown;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = AppColors.of(context);
+    final fontSize = _fittingFontSize(context);
+    // With only a few words on a line, justifying would tear them apart.
+    final justified =
+        MediaQuery.textScalerOf(context).scale(fontSize) <
+        _lineWidth(context) / 9;
     final style = quranTextStyle.copyWith(
-      fontSize: widget.fontSize,
+      fontSize: fontSize,
       color: theme.colorScheme.onSurface,
     );
 
@@ -182,13 +224,12 @@ class _QuranPageState extends State<QuranPage> {
                 children: [
                   for (final (number, section) in _sections.indexed) ...[
                     if (section.first == section.surah.firstIndex)
-                      _SurahOpening(
-                        surah: section.surah,
-                        fontSize: widget.fontSize,
-                      ),
+                      _SurahOpening(surah: section.surah, fontSize: fontSize),
                     Text.rich(
                       key: _texts[number],
-                      textAlign: TextAlign.justify,
+                      textAlign: justified
+                          ? TextAlign.justify
+                          : TextAlign.start,
                       style: style,
                       TextSpan(
                         children: [

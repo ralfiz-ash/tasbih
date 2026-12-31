@@ -97,7 +97,11 @@ void main() {
       final before = date();
       await tester.tap(find.text('Settings'));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byTooltip('One day later'));
+      await tester.scrollUntilVisible(
+        find.byTooltip('One day later'),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('One day later'));
       await tester.pumpAndSettle();
